@@ -81,15 +81,16 @@ export function ProfilePreviewModal({
         >
       <div className="mx-auto min-h-dvh w-full max-w-[480px] pb-10">
         {/* ── Top Hero Scene (Message Tree + Avatar OR Photo) ── */}
-        <div className="relative h-[220px] w-full overflow-hidden bg-gradient-to-b from-[#98D4F5] to-[#D4EEFC]">
+        <div className="relative h-[220px] w-full overflow-hidden bg-gradient-to-b from-[#98D4F5] to-[#D4EEFC] dark:from-[#12261C] dark:to-[#0E1A13]">
           {sceneMode === 'scene' ? (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/assets/message-tree.jpg"
                 alt=""
-                className="h-full w-full object-cover object-center opacity-95"
+                className="h-full w-full object-cover object-center opacity-95 dark:brightness-75 dark:contrast-105"
               />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-20 bg-gradient-to-t from-bg via-bg/50 to-transparent dark:block" />
               {/* Avatar standing near the tree */}
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-end gap-1.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -101,7 +102,7 @@ export function ProfilePreviewModal({
               </div>
             </>
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-[#DCECF8]">
+            <div className="flex h-full w-full items-center justify-center bg-[#DCECF8] dark:bg-[#14241B]">
               <Avatar
                 name={data.displayName}
                 scarf={data.scarf}
@@ -117,19 +118,21 @@ export function ProfilePreviewModal({
               type="button"
               onClick={onClose}
               aria-label="Close preview"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line/60 bg-surface/90 text-ink shadow-sm backdrop-blur-md transition active:scale-95"
             >
               <Icon name="back" size={22} />
             </button>
 
             {/* Segmented [Avatar Scene | Photo] Toggle */}
-            <div className="flex items-center gap-1 rounded-full bg-white/90 p-1 shadow-sm backdrop-blur">
+            <div className="flex items-center gap-1 rounded-full border border-line/60 bg-surface/90 p-1 shadow-sm backdrop-blur-md">
               <button
                 type="button"
                 onClick={() => setSceneMode('scene')}
                 aria-label="Tree avatar view"
                 className={`flex h-7 w-9 items-center justify-center rounded-full transition ${
-                  sceneMode === 'scene' ? 'bg-[#DCECF9] text-[#1A5A8A]' : 'text-muted'
+                  sceneMode === 'scene'
+                    ? 'bg-[#DCECF9] text-[#1A5A8A] dark:bg-primary/20 dark:text-primary'
+                    : 'text-muted'
                 }`}
               >
                 <Icon name="me" size={16} />
@@ -139,7 +142,9 @@ export function ProfilePreviewModal({
                 onClick={() => setSceneMode('photo')}
                 aria-label="Photo view"
                 className={`flex h-7 w-9 items-center justify-center rounded-full transition ${
-                  sceneMode === 'photo' ? 'bg-[#DCECF9] text-[#1A5A8A]' : 'text-muted'
+                  sceneMode === 'photo'
+                    ? 'bg-[#DCECF9] text-[#1A5A8A] dark:bg-primary/20 dark:text-primary'
+                    : 'text-muted'
                 }`}
               >
                 <Icon name="eye" size={16} />
@@ -149,7 +154,7 @@ export function ProfilePreviewModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line/60 bg-surface/90 text-ink shadow-sm backdrop-blur-md transition active:scale-95"
               aria-label="Done"
             >
               <Icon name="close" size={18} />
@@ -161,7 +166,7 @@ export function ProfilePreviewModal({
         <div className="relative px-4">
           <div className="flex items-end justify-between gap-3">
             <div className="flex items-end gap-3 min-w-0">
-              <div className="-mt-10 rounded-full border-[4px] border-white bg-surface shadow-md">
+              <div className="-mt-10 rounded-full border-[4px] border-bg bg-surface shadow-md">
                 <Avatar
                   name={data.displayName}
                   scarf={data.scarf}
@@ -181,7 +186,7 @@ export function ProfilePreviewModal({
               <Link
                 href="/me/edit"
                 onClick={onClose}
-                className="mb-1 shrink-0 rounded-full bg-[#0A3B78] px-4 py-2 text-[12px] font-bold text-white shadow-sm transition active:scale-95"
+                className="mb-1 shrink-0 rounded-full bg-[#0A3B78] px-4 py-2 text-[12px] font-bold text-white shadow-sm transition active:scale-95 dark:bg-primary dark:text-on-primary"
               >
                 Customize ✨
               </Link>
@@ -241,10 +246,10 @@ export function ProfilePreviewModal({
           <div className="mt-3 rounded-[22px] border border-line bg-surface p-5 shadow-xs">
             {/* Gender & Age Header */}
             {(data.gender || ageNum) && (
-              <div className="flex items-center justify-around border-b border-[#EEF2F6] pb-3.5 mb-4 text-[15px] font-semibold text-ink">
+              <div className="mb-4 flex items-center justify-around border-b border-line pb-3.5 text-[15px] font-semibold text-ink">
                 {data.gender && (
                   <span className="flex items-center gap-1.5">
-                    <span className="text-[#2596BE]">
+                    <span className="text-[#2596BE] dark:text-[#5AC8FA]">
                       {data.gender === 'Male' ? '♂' : data.gender === 'Female' ? '♀' : '✦'}
                     </span>
                     <span>{data.gender}</span>
@@ -271,7 +276,7 @@ export function ProfilePreviewModal({
                   {data.interests.map((topic) => (
                     <span
                       key={topic}
-                      className="rounded-full border border-[#DCE6EE] bg-white px-3.5 py-1.5 text-[13px] font-medium text-ink"
+                      className="rounded-full border border-line bg-surface-alt px-3.5 py-1.5 text-[13px] font-medium text-ink"
                     >
                       {topic}
                     </span>
@@ -286,11 +291,11 @@ export function ProfilePreviewModal({
                 <p className="font-display text-[14px] font-bold text-muted">
                   {data.accountType === 'graduate' ? 'Alma mater' : 'University'}
                 </p>
-                <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#DCE6EE] bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink">
+                <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-line bg-surface-alt px-3.5 py-1.5 text-[13px] font-semibold text-ink">
                   <UniversityLogo university={uni ?? data.university} size={18} />
                   <span>{uni?.name || data.university}</span>
                   {!data.schoolVerified && data.isOwnProfile && (
-                    <span className="rounded-full bg-surface-alt px-2 py-0.5 text-[10px] font-bold text-muted">
+                    <span className="rounded-full bg-surface px-2 py-0.5 text-[10px] font-bold text-muted">
                       Unverified
                     </span>
                   )}
@@ -300,19 +305,19 @@ export function ProfilePreviewModal({
           </div>
 
           {/* ── Achievements Card ── */}
-          <div className="mt-3 rounded-[22px] bg-white p-5 shadow-xs">
+          <div className="mt-3 rounded-[22px] border border-line bg-surface p-5 shadow-xs">
             <div className="flex items-center justify-between">
               <p className="font-display text-[16px] font-bold text-ink">
                 Achievements · <span className="text-muted">{(data.papersSent ?? 0) > 0 ? 2 : 1}</span>
               </p>
             </div>
             <div className="mt-3 flex items-center gap-3">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFF4D6] border border-[#F5C542]/40">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F5C542]/40 bg-[#FFF4D6] dark:bg-[#F5C542]/15">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/icons/rewards/flame.svg" alt="Campus Pioneer" className="h-9 w-9 object-contain" />
               </div>
               {(data.papersSent ?? 0) > 0 && (
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E5F4EC] border border-primary/20">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/25 bg-[#E5F4EC] dark:bg-primary/15">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/icons/paper.png" alt="First Paper Sent" className="h-8 w-8 object-contain" />
                 </div>
@@ -321,30 +326,30 @@ export function ProfilePreviewModal({
           </div>
 
           {/* ── Rewards / Gifts Received Card ── */}
-          <div className="mt-3 rounded-[22px] bg-white p-5 shadow-xs">
+          <div className="mt-3 rounded-[22px] border border-line bg-surface p-5 shadow-xs">
             <p className="font-display text-[16px] font-bold text-ink">Gifts received</p>
             <div className="mt-3 grid grid-cols-3 gap-2.5">
-              <div className="flex flex-col items-center rounded-2xl border border-[#EEF2F6] p-3">
+              <div className="flex flex-col items-center rounded-2xl border border-line bg-surface-alt/40 p-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/icons/rewards/flower.svg" alt="Flower" className="h-9 w-9 object-contain" />
                 <span className="mt-1.5 text-[12px] font-semibold text-muted">Flower</span>
-                <span className="mt-1 rounded-full bg-[#38AEE6] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                <span className="mt-1 rounded-full bg-[#38AEE6] px-2.5 py-0.5 text-[11px] font-bold text-white dark:bg-primary dark:text-on-primary">
                   {Math.max(1, data.streak ?? 0)}
                 </span>
               </div>
-              <div className="flex flex-col items-center rounded-2xl border border-[#EEF2F6] p-3">
+              <div className="flex flex-col items-center rounded-2xl border border-line bg-surface-alt/40 p-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/icons/rewards/bird-seed.svg" alt="Bird Seed" className="h-9 w-9 object-contain" />
                 <span className="mt-1.5 text-[12px] font-semibold text-muted">Bird Seed</span>
-                <span className="mt-1 rounded-full bg-[#38AEE6] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                <span className="mt-1 rounded-full bg-[#38AEE6] px-2.5 py-0.5 text-[11px] font-bold text-white dark:bg-primary dark:text-on-primary">
                   1
                 </span>
               </div>
-              <div className="flex flex-col items-center rounded-2xl border border-[#EEF2F6] p-3">
+              <div className="flex flex-col items-center rounded-2xl border border-line bg-surface-alt/40 p-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/icons/rewards/chest.svg" alt="Chest" className="h-9 w-9 object-contain" />
                 <span className="mt-1.5 text-[12px] font-semibold text-muted">Chest</span>
-                <span className="mt-1 rounded-full bg-[#38AEE6] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                <span className="mt-1 rounded-full bg-[#38AEE6] px-2.5 py-0.5 text-[11px] font-bold text-white dark:bg-primary dark:text-on-primary">
                   {Math.floor((data.streak ?? 0) / 5)}
                 </span>
               </div>

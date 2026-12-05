@@ -48,7 +48,7 @@ export function ProfileView({
   return (
     <main className="min-h-dvh bg-bg pb-6">
       {/* ── Top Sky/Mint Gradient Header ── */}
-      <div className="bg-gradient-to-b from-[#CFEAF8] via-[#E1F3FC] to-[#EAF7F0] px-5 pb-16 pt-[max(1.25rem,env(safe-area-inset-top))] dark:from-[#162720] dark:via-[#192D24] dark:to-[#0E1A13]">
+      <div className="bg-gradient-to-b from-[#CFEAF8] via-[#E1F3FC] to-[#EAF7F0] px-5 pb-16 pt-[max(1.25rem,env(safe-area-inset-top))] dark:from-[#12261C] dark:via-[#162C21] dark:to-[#0E1A13]">
         <header className="flex items-center justify-between gap-2">
           <h1 className="truncate font-display text-[24px] font-bold text-ink">
             {profile.display_name}
@@ -60,7 +60,7 @@ export function ProfileView({
               type="button"
               onClick={() => setRewardOpen(true)}
               aria-label={`${coins} gold coins`}
-              className="flex h-10 items-center gap-1.5 rounded-full bg-surface/95 px-3 text-label font-bold text-ink shadow-xs transition active:scale-95"
+              className="flex h-10 items-center gap-1.5 rounded-full border border-line/60 bg-surface/95 px-3 text-label font-bold text-ink shadow-xs transition active:scale-95"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/icons/rewards/coin.svg" alt="" className="h-[18px] w-[18px] object-contain" />
@@ -71,7 +71,7 @@ export function ProfileView({
             <Link
               href="/notifications"
               aria-label={unreadNotifications ? `Notifications, ${unreadNotifications} new` : 'Notifications'}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full bg-surface/95 text-ink shadow-xs transition active:scale-95"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-line/60 bg-surface/95 text-ink shadow-xs transition active:scale-95"
             >
               <Icon name="bell" size={20} />
               {unreadNotifications > 0 && (
@@ -83,7 +83,7 @@ export function ProfileView({
             <Link
               href="/settings"
               aria-label="Settings"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface/95 text-ink shadow-xs transition active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line/60 bg-surface/95 text-ink shadow-xs transition active:scale-95"
             >
               <Icon name="settings" size={20} />
             </Link>
@@ -96,7 +96,7 @@ export function ProfileView({
         {/* Centered Overlapping Avatar */}
         <div className="flex justify-center">
           <div className="relative -mt-12">
-            <div className="rounded-full border-[4px] border-[#42B0E6] bg-surface p-0.5 shadow-md">
+            <div className="rounded-full border-[4px] border-[#42B0E6] bg-surface p-0.5 shadow-md dark:border-primary/80">
               <Avatar
                 name={profile.display_name}
                 scarf={profile.scarf}
@@ -137,7 +137,7 @@ export function ProfileView({
           <button
             type="button"
             onClick={() => setPreviewOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E1F0FA] px-3.5 py-1.5 text-[13px] font-bold text-[#1A5A8A] transition active:scale-95"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E1F0FA] px-3.5 py-1.5 text-[13px] font-bold text-[#1A5A8A] transition active:scale-95 dark:border dark:border-line dark:bg-surface-alt dark:text-primary"
           >
             <span>Preview</span>
             <Icon name="eye" size={16} />
@@ -179,7 +179,7 @@ export function ProfileView({
           <button
             type="button"
             onClick={() => setRewardOpen(true)}
-            className="rounded-full bg-[#FFD23F] px-4 py-2 text-[13px] font-bold text-ink shadow-xs transition hover:brightness-95 active:scale-95"
+            className="rounded-full bg-[#FFD23F] px-4 py-2 text-[13px] font-bold text-[#0E2A1B] shadow-xs transition hover:brightness-95 active:scale-95"
           >
             Get more
           </button>

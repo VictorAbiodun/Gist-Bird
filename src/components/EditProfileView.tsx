@@ -162,7 +162,7 @@ export function EditProfileView({ profile }: { profile: Profile }) {
         <Link
           href="/me"
           aria-label="Back to profile"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-ink transition active:bg-black/5"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-ink transition active:bg-surface-alt"
         >
           <Icon name="back" size={24} />
         </Link>
@@ -172,7 +172,7 @@ export function EditProfileView({ profile }: { profile: Profile }) {
         <button
           type="button"
           onClick={() => setPreviewOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#DCECF9] px-3.5 py-1.5 text-[13px] font-bold text-[#1A5A8A] transition active:scale-95"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#DCECF9] px-3.5 py-1.5 text-[13px] font-bold text-[#1A5A8A] transition active:scale-95 dark:border dark:border-line dark:bg-surface-alt dark:text-primary"
         >
           <span>Preview</span>
           <Icon name="eye" size={16} />
@@ -180,7 +180,7 @@ export function EditProfileView({ profile }: { profile: Profile }) {
       </header>
 
       {savedToast && (
-        <div className="mx-5 mb-3 rounded-full bg-primary px-4 py-2 text-center text-[13px] font-bold text-white shadow-sm">
+        <div className="mx-5 mb-3 rounded-full bg-primary px-4 py-2 text-center text-[13px] font-bold text-on-primary shadow-sm">
           Profile updated
         </div>
       )}
@@ -199,8 +199,8 @@ export function EditProfileView({ profile }: { profile: Profile }) {
           className="flex flex-col items-center gap-2 transition active:scale-95"
         >
           <div
-            className={`flex h-[84px] w-[84px] items-center justify-center overflow-hidden rounded-[18px] bg-[#E8EFF5] p-1.5 ${
-              !form.photoUrl ? 'ring-2 ring-[#42B0E6]' : ''
+            className={`flex h-[84px] w-[84px] items-center justify-center overflow-hidden rounded-[18px] border border-line bg-[#E8EFF5] p-1.5 dark:bg-surface-alt ${
+              !form.photoUrl ? 'ring-2 ring-[#42B0E6] dark:ring-primary' : ''
             }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -221,7 +221,7 @@ export function EditProfileView({ profile }: { profile: Profile }) {
         >
           <div
             className={`flex h-[84px] w-[84px] items-center justify-center overflow-hidden rounded-full border-2 border-line bg-surface ${
-              form.photoUrl ? 'ring-2 ring-[#42B0E6]' : ''
+              form.photoUrl ? 'ring-2 ring-[#42B0E6] dark:ring-primary' : ''
             }`}
           >
             {form.photoUrl ? (
@@ -242,9 +242,9 @@ export function EditProfileView({ profile }: { profile: Profile }) {
         />
       </div>
 
-      {/* ── Rounded White Profile Fields Card ── */}
+      {/* ── Rounded Profile Fields Card ── */}
       <div className="px-4">
-        <div className="divide-y divide-[#EEF2F6] overflow-hidden rounded-[22px] bg-surface shadow-[0_2px_12px_rgba(15,35,52,0.05)]">
+        <div className="divide-y divide-line overflow-hidden rounded-[22px] border border-line bg-surface shadow-xs">
           {/* Username */}
           <ProfileRow
             label="Username"
@@ -284,21 +284,25 @@ export function EditProfileView({ profile }: { profile: Profile }) {
             <Icon name="chev" size={18} className="shrink-0 text-muted" />
           </button>
 
-          {/* University name (replacing Languages spoken) */}
-          <button
-            type="button"
-            onClick={() => openEditor('university')}
-            className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition active:bg-surface-alt/50"
-          >
-            <div className="min-w-0 flex-1">
-              <p className="font-display text-[15px] font-bold text-ink">University name</p>
-              <p className="mt-1 flex items-center gap-1.5 truncate text-[13px] italic text-muted">
-                {form.university && <UniversityLogo university={form.university} size={16} />}
-                <span className="truncate">{form.university || 'Add your university…'}</span>
-              </p>
-            </div>
-            <Icon name="chev" size={18} className="shrink-0 text-muted" />
-          </button>
+          {/* University name (hidden for general users) */}
+          {profile.account_type !== 'general' && (
+            <button
+              type="button"
+              onClick={() => openEditor('university')}
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition active:bg-surface-alt/50"
+            >
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-[15px] font-bold text-ink">
+                  {profile.account_type === 'graduate' ? 'Alma mater' : 'University name'}
+                </p>
+                <p className="mt-1 flex items-center gap-1.5 truncate text-[13px] italic text-muted">
+                  {form.university && <UniversityLogo university={form.university} size={16} />}
+                  <span className="truncate">{form.university || 'Add your university…'}</span>
+                </p>
+              </div>
+              <Icon name="chev" size={18} className="shrink-0 text-muted" />
+            </button>
+          )}
 
           {/* Country */}
           <ProfileRow
@@ -348,7 +352,7 @@ export function EditProfileView({ profile }: { profile: Profile }) {
           onClick={() => !pending && setActiveField(null)}
         >
           <div
-            className="w-full max-w-[460px] rounded-t-[26px] bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-[26px]"
+            className="w-full max-w-[460px] rounded-t-[26px] border-t border-line bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-[26px] sm:border"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -586,14 +590,16 @@ export function EditProfileView({ profile }: { profile: Profile }) {
           avatar: form.avatar,
           photoUrl: form.photoUrl,
           scarf: form.scarf,
-          university: form.university,
+          university: profile.school_verified ? form.university : undefined,
+          accountType: profile.account_type,
+          schoolVerified: profile.school_verified,
           country: form.country,
           age: form.age,
           gender: form.gender,
           bio: form.starter,
           interests: form.interests,
           spotName,
-          isOwnProfile: false,
+          isOwnProfile: true,
         }}
       />
     </main>

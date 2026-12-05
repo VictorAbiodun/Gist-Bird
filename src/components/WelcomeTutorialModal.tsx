@@ -20,19 +20,19 @@ const SLIDES: Slide[] = [
     tag: '1 · Random Letters',
     title: 'Send a letter, let it fly.',
     body: 'Write anything real on paper and Chief Coo flies it to someone random across campus or anywhere on Gist Bird.',
-    image: '/mascot/wave.jpg',
+    image: '/mascot/wave.png',
   },
   {
     tag: '2 · Match & Encrypt',
     title: 'They accept, you flock together.',
     body: 'When they open your paper and say hi, a private end-to-end encrypted chat opens. Send texts or voice notes — chats auto-clear every 48 hours.',
-    image: '/mascot/cool.jpg',
+    image: '/mascot/cool.png',
   },
   {
     tag: '3 · Direct @username Chats',
     title: 'Already know someone? Wing it straight.',
     body: 'Jump to the Chats tab anytime to search friends by @username and text them right away. Spread your wings and happy chirping!',
-    image: '/mascot/curious.jpg',
+    image: '/mascot/curious.png',
   },
 ];
 
@@ -112,12 +112,12 @@ export function WelcomeTutorialModal({
             </div>
 
             <div className="mt-4 flex flex-col items-center text-center">
-              <div className="flex h-36 w-36 items-center justify-center overflow-hidden rounded-3xl border border-line bg-bg p-2">
+              <div className="flex h-36 w-36 items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={current.image}
                   alt=""
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-contain drop-shadow-sm"
                 />
               </div>
 

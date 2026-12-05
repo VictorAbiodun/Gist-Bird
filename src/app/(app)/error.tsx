@@ -19,11 +19,11 @@ export default function AppError({
     <main className="flex min-h-[calc(100dvh-88px)] flex-col items-center justify-center gap-4 bg-bg px-6 text-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/mascot/curious.jpg"
+        src="/mascot/curious.png"
         alt="Chief Coo"
         width={140}
         height={126}
-        className="rounded-2xl shadow-sm"
+        className="h-36 w-auto object-contain drop-shadow-sm"
       />
       <div className="space-y-1.5">
         <h1 className="font-display text-[22px] font-bold text-ink">

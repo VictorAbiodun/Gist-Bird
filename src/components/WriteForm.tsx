@@ -207,7 +207,7 @@ export function WriteForm({
         {left <= 0 && (
           <div className="flex flex-col items-center gap-3 rounded-[20px] border-[1.5px] border-line bg-surface p-5 text-center shadow-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/mascot/curious.jpg" alt="" width={100} height={90} className="mx-auto rounded-xl" />
+            <img src="/mascot/curious.png" alt="" width={100} height={90} className="mx-auto h-24 w-auto object-contain" />
             <div>
               <p className="font-display text-[17px] font-bold text-ink">No papers left!</p>
               <p className="mt-1 text-[13px] leading-relaxed text-muted">

@@ -12,7 +12,7 @@ export default function LoginPage() {
           <div className="flex items-center gap-3.5">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface p-1 shadow-xs">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/mascot/wave.jpg" alt="" className="h-full w-full rounded-xl object-cover" />
+              <img src="/mascot/wave.png" alt="" className="h-full w-full object-contain" />
             </div>
             <div>
               <h1 className="font-display text-[26px] font-extrabold leading-tight text-ink">

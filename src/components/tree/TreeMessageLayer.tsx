@@ -232,7 +232,7 @@ export function TreeMessageLayer({
       {envelopes.length === 0 && campusFilter === 'all' && showOnboarding && (
         <div className="pointer-events-auto absolute inset-x-5 top-1/3 z-[35] mx-auto max-w-[340px] rounded-2xl border border-line bg-surface/95 p-5 text-center shadow-lg backdrop-blur-md">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/mascot/wave.jpg" alt="" width={100} height={90} className="mx-auto rounded-xl" />
+          <img src="/mascot/wave.png" alt="" width={100} height={90} className="mx-auto h-24 w-auto object-contain" />
           <h3 className="mt-3 font-display text-[17px] font-bold text-ink">Welcome to the Tree! 🌳</h3>
           <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
             Write a paper and Chief Coo will fly it to someone on campus. If they like it, you start chatting!

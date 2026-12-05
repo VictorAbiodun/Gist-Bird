@@ -3,13 +3,13 @@
  * Source: Figma "Naija Paper Bird — Pilot Design (Redeemer's)"
  */
 export const MASCOT = {
-  wave: '/mascot/wave.jpg',
-  cool: '/mascot/cool.jpg',
-  curious: '/mascot/curious.jpg',
-  fly: '/mascot/fly.jpg',
+  wave: '/mascot/wave.png',
+  cool: '/mascot/cool.png',
+  curious: '/mascot/curious.png',
+  fly: '/mascot/fly.png',
 } as const;
 export type Pose = keyof typeof MASCOT;
-export const HOME_BIRD = '/images/home-bird.jpg';
+export const HOME_BIRD = '/images/home-bird.png';
 
 /**
  * 30 student profile avatar badges

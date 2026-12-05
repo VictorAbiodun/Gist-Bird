@@ -5,11 +5,11 @@ export default function NotFound() {
     <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-bg px-6 text-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/mascot/curious.jpg"
+        src="/mascot/curious.png"
         alt="Chief Coo"
         width={140}
         height={126}
-        className="rounded-2xl shadow-sm"
+        className="h-36 w-auto object-contain drop-shadow-sm"
       />
       <div className="space-y-1">
         <h1 className="font-display text-[24px] font-bold text-ink">Nothing on this branch</h1>

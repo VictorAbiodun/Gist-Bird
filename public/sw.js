@@ -1,6 +1,6 @@
 // Service Worker for Gist Bird — reliable network-first navigation + cache-first assets
-const CACHE_NAME = 'gist-bird-v5';
-const PAGE_CACHE = 'gist-bird-pages-v5';
+const CACHE_NAME = 'gist-bird-v6';
+const PAGE_CACHE = 'gist-bird-pages-v6';
 
 const PRECACHE_URLS = [
   '/offline',
@@ -16,11 +16,11 @@ const PRECACHE_URLS = [
   '/emojis/shy.svg',
   '/emojis/side-eye.svg',
   '/emojis/moon.svg',
-  '/mascot/wave.jpg',
-  '/mascot/cool.jpg',
-  '/mascot/curious.jpg',
-  '/mascot/fly.jpg',
-  '/images/home-bird.jpg',
+  '/mascot/wave.png',
+  '/mascot/cool.png',
+  '/mascot/curious.png',
+  '/mascot/fly.png',
+  '/images/home-bird.png',
   '/assets/message-tree.jpg',
 ];
 

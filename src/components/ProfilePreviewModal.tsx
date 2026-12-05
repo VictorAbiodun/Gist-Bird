@@ -10,6 +10,7 @@ import { VerifiedBadge } from './VerifiedBadge';
 import { UniversityLogo } from './UniversityLogo';
 import { extractAgeNumber, findUniversity } from '@/lib/universities';
 import { startOrOpenDirectChat } from '@/app/actions/directChat';
+import { trackEvent } from '@/lib/analytics';
 import type { AccountType } from '@/lib/types';
 
 export interface ProfilePreviewData {
@@ -53,6 +54,7 @@ export function ProfilePreviewModal({
     try {
       const res = await startOrOpenDirectChat(data.userId);
       if (res.chatId) {
+        trackEvent('direct_chat_started', { source: 'profile_preview' });
         onClose();
         router.push(`/chat/${res.chatId}`);
       }

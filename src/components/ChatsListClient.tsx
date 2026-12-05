@@ -14,6 +14,7 @@ import { ProfilePreviewModal, type ProfilePreviewData } from './ProfilePreviewMo
 import { fetchFriendProfilePreview } from '@/app/actions/profilePreview';
 import { searchUsersByUsername, startOrOpenDirectChat } from '@/app/actions/directChat';
 import { findUniversity } from '@/lib/universities';
+import { trackEvent } from '@/lib/analytics';
 import type { ChatRow, UserSearchResult } from '@/lib/types';
 
 function formatWhatsAppTime(iso: string): string {
@@ -174,6 +175,7 @@ export function ChatsListClient({
         setDmError(res.error ?? 'Could not open chat.');
         return;
       }
+      trackEvent('direct_chat_started', { source: 'chats_search' });
       router.push(`/chat/${res.chatId}`);
     } finally {
       setStartingChatUserId(null);
@@ -386,9 +388,8 @@ export function ChatsListClient({
                       }}
                       disabled={isLoadingPreview}
                       aria-label={`View ${c.other_name}'s profile`}
-                      className={`relative shrink-0 rounded-full transition active:scale-95 ${
-                        isLoadingPreview ? 'opacity-60 animate-pulse' : ''
-                      }`}
+                      className={`relative shrink-0 rounded-full transition active:scale-95 ${isLoadingPreview ? 'opacity-60 animate-pulse' : ''
+                        }`}
                     >
                       <Avatar
                         name={c.other_name}
@@ -421,9 +422,8 @@ export function ChatsListClient({
                             />
                           </div>
                           <span
-                            className={`shrink-0 text-[11.5px] font-medium ${
-                              unread > 0 ? 'font-bold text-primary' : 'text-muted'
-                            }`}
+                            className={`shrink-0 text-[11.5px] font-medium ${unread > 0 ? 'font-bold text-primary' : 'text-muted'
+                              }`}
                           >
                             {mounted ? formatWhatsAppTime(c.last_at) : ''}
                           </span>
@@ -431,9 +431,8 @@ export function ChatsListClient({
 
                         <div className="mt-0.5 flex items-center justify-between gap-2">
                           <p
-                            className={`truncate text-[13.5px] leading-snug ${
-                              unread > 0 ? 'font-semibold text-ink' : 'text-muted'
-                            }`}
+                            className={`truncate text-[13.5px] leading-snug ${unread > 0 ? 'font-semibold text-ink' : 'text-muted'
+                              }`}
                           >
                             {c.last ?? 'Say hi!'}
                           </p>

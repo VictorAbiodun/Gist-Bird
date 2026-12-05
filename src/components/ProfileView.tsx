@@ -8,6 +8,7 @@ import { VerifiedBadge } from './VerifiedBadge';
 import { DailyRewardModal } from './DailyRewardModal';
 import { ProfilePreviewModal } from './ProfilePreviewModal';
 import { UniversityLogo } from './UniversityLogo';
+import { trackEvent } from '@/lib/analytics';
 import type { Profile } from '@/lib/types';
 import type { RewardStatus } from '@/lib/rewards';
 import type { BirdStats } from '@/lib/bird';
@@ -37,6 +38,7 @@ export function ProfileView({
   const [papersLeft, setPapersLeft] = useState(rewardStatus.papersLeft);
   const [streak, setStreak] = useState(rewardStatus.streak);
   const [canClaim, setCanClaim] = useState(rewardStatus.canClaimToday);
+  const [inviteCopied, setInviteCopied] = useState(false);
 
   const memberSince = profile.created_at
     ? new Date(profile.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
@@ -44,6 +46,36 @@ export function ProfileView({
 
   const handle = `@${(profile.user_tag || profile.display_name).toLowerCase().replace(/[^a-z0-9_]/g, '') || 'bird'}`;
   const displayAvatar = profile.photo_url || profile.avatar;
+
+  const handleInvite = async () => {
+    const baseUrl =
+      typeof window !== 'undefined' ? window.location.origin : 'https://gist-bird.vercel.app';
+    const inviteUrl = `${baseUrl}/welcome`;
+    const shareText = `Join me on Gist Bird! Find me as ${handle} to send letters or chat: ${inviteUrl}`;
+
+    trackEvent('invite_shared');
+
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Gist Bird',
+          text: `Join me on Gist Bird! Find me as ${handle} to send letters or chat.`,
+          url: inviteUrl,
+        });
+        return;
+      } catch {
+        // User cancelled or native share unsupported; fallback to clipboard
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareText);
+      setInviteCopied(true);
+      setTimeout(() => setInviteCopied(false), 2500);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
 
   return (
     <main className="min-h-dvh bg-bg pb-6">
@@ -276,6 +308,22 @@ export function ProfileView({
               Daily Rewards
               {canClaim && <span className="h-2 w-2 rounded-full bg-coral" />}
             </span>
+            <Icon name="chev" size={18} className="text-muted" />
+          </button>
+
+          {/* Invite Friends */}
+          <button
+            type="button"
+            onClick={handleInvite}
+            className="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition active:bg-surface-alt"
+          >
+            <Icon name="share" size={20} className="shrink-0 text-primary" />
+            <div className="min-w-0 flex-1">
+              <p className="font-bold text-ink">Invite friends</p>
+              <p className="truncate text-[12px] text-muted">
+                {inviteCopied ? 'Link copied!' : `Share ${handle} & invite friends`}
+              </p>
+            </div>
             <Icon name="chev" size={18} className="text-muted" />
           </button>
 

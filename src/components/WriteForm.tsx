@@ -10,6 +10,7 @@ import { PROMPTS, MAX_PAPER, MIN_PAPER } from '@/lib/copy';
 import { CONTACT_NOTICE, hasContactInfo } from '@/lib/contentFilter';
 import { PICKABLE_SPOTS } from '@/lib/campus';
 import { sendPaper } from '@/app/actions/papers';
+import { trackEvent } from '@/lib/analytics';
 
 export function WriteForm({
   initialBody = '',
@@ -59,7 +60,10 @@ export function WriteForm({
     start(async () => {
       const r = await sendPaper({ body, origin });
       if (r.error) setError(r.error);
-      else router.push(`/flight/${r.id}`);
+      else {
+        trackEvent('paper_sent', { origin });
+        router.push(`/flight/${r.id}`);
+      }
     });
   }
 

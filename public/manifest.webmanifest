@@ -1,7 +1,7 @@
 {
   "name": "Gist Bird",
   "short_name": "Gist Bird",
-  "description": "Send a paper across campus. Chief Coo carries it.",
+  "description": "Send random letters across campus and chat directly with friends by @username.",
   "start_url": "/home",
   "display": "standalone",
   "background_color": "#F3FBF5",

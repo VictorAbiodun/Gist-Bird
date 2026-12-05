@@ -20,6 +20,7 @@ import {
   toggleFeedRepost,
 } from '@/app/actions/feed';
 import { fetchFriendProfilePreview } from '@/app/actions/profilePreview';
+import { trackEvent } from '@/lib/analytics';
 import type { FeedAuthor, FeedPost, FeedScope, Profile } from '@/lib/types';
 
 interface FeedClientProps {
@@ -137,6 +138,7 @@ export function FeedClient({ initialPosts, profile }: FeedClientProps) {
         bookmarked_by_me: false,
       };
       setPosts((prev) => [newPost, ...prev]);
+      trackEvent('feed_post_created', { is_quote: Boolean(quoteOfId) });
       showToast('Posted!');
       router.refresh();
     }

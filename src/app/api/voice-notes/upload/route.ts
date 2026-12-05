@@ -33,13 +33,18 @@ export async function POST(request: Request) {
     }
 
     const admin = createAdminClient();
-    const { data: chat } = await admin
-      .from('chats')
-      .select('id, user_a, user_b')
-      .eq('id', chatId)
-      .maybeSingle();
+    const [{ data: chat }, { data: flockMember }] = await Promise.all([
+      admin.from('chats').select('id, user_a, user_b').eq('id', chatId).maybeSingle(),
+      admin
+        .from('flock_members')
+        .select('user_id')
+        .eq('flock_id', chatId)
+        .eq('user_id', user.id)
+        .maybeSingle(),
+    ]);
 
-    if (!chat || (chat.user_a !== user.id && chat.user_b !== user.id)) {
+    const isChatMember = Boolean(chat && (chat.user_a === user.id || chat.user_b === user.id));
+    if (!isChatMember && !flockMember) {
       return NextResponse.json({ error: 'Chat not found.' }, { status: 403 });
     }
 

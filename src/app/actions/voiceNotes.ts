@@ -14,12 +14,18 @@ async function assertChatParticipant(
   userId: string
 ): Promise<boolean> {
   if (!uuidSchema.safeParse(chatId).success) return false;
-  const { data: chat } = await admin
-    .from('chats')
-    .select('id, user_a, user_b')
-    .eq('id', chatId)
-    .maybeSingle();
-  return Boolean(chat && (chat.user_a === userId || chat.user_b === userId));
+  const [{ data: chat }, { data: flockMember }] = await Promise.all([
+    admin.from('chats').select('id, user_a, user_b').eq('id', chatId).maybeSingle(),
+    admin
+      .from('flock_members')
+      .select('user_id')
+      .eq('flock_id', chatId)
+      .eq('user_id', userId)
+      .maybeSingle(),
+  ]);
+  return Boolean(
+    (chat && (chat.user_a === userId || chat.user_b === userId)) || flockMember
+  );
 }
 
 export async function uploadVoiceNote(

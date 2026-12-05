@@ -13,7 +13,7 @@ import { PermissionsModalHost } from './PermissionsModalHost';
 import { E2eeKeySync } from './E2eeKeySync';
 import { initNavDirectionListener } from '@/lib/navDirection';
 
-const HIDE_BAR = ['/chat/', '/feed/', '/write', '/flight/', '/paper/', '/report', '/me/edit', '/settings/'];
+const HIDE_BAR = ['/chat/', '/flock/', '/feed/', '/write', '/flight/', '/paper/', '/report', '/me/edit', '/settings/'];
 
 export function AppShell({
   inbox = 0,
@@ -55,10 +55,14 @@ export function AppShell({
           filter: `user_id=eq.${userId}`,
         },
         (payload) => {
-          const row = payload.new as { kind?: string; data?: { chat_id?: string } };
+          const row = payload.new as { kind?: string; data?: { chat_id?: string; flock_id?: string } };
           if (row.kind === 'new_message') {
             const activeChatId = row.data?.chat_id;
-            if (!activeChatId || path !== `/chat/${activeChatId}`) {
+            const activeFlockId = row.data?.flock_id;
+            const viewingThisRoom =
+              (activeChatId && path === `/chat/${activeChatId}`) ||
+              (activeFlockId && path === `/flock/${activeFlockId}`);
+            if (!viewingThisRoom) {
               setLiveChats((c) => c + 1);
             }
           } else if (row.kind === 'paper_landed') {

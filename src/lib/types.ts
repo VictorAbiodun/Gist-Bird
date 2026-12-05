@@ -131,3 +131,47 @@ export interface FeedPost {
   reposted_by_me: boolean;
   bookmarked_by_me: boolean;
 }
+
+export interface FlockMember {
+  user_id: string;
+  display_name: string;
+  user_tag: string | null;
+  avatar: string | null;
+  photo_url: string | null;
+  scarf: Scarf;
+  role: 'admin' | 'member';
+  account_type?: AccountType;
+  school_verified?: boolean;
+}
+
+export interface FlockMessage {
+  id: number;
+  flock_id: string;
+  sender_id: string;
+  body: string;
+  created_at: string;
+}
+
+export interface FlockRow {
+  id: string;
+  name: string;
+  description: string | null;
+  scarf: Scarf;
+  member_count: number;
+  last: string | null;
+  last_sender_name: string | null;
+  last_at: string;
+}
+
+export interface FlockDetail {
+  id: string;
+  name: string;
+  description: string | null;
+  scarf: Scarf;
+  creator_id: string;
+  created_at: string;
+  me: string;
+  my_role: 'admin' | 'member';
+  members: FlockMember[];
+  messages: FlockMessage[];
+}

@@ -56,9 +56,9 @@ describe('E2EE Web Crypto (ECDH P-256 + HKDF-SHA256 + AES-256-GCM)', () => {
 
     const wire = await encryptText(aliceKey, 'Original message', alice.fingerprint);
     const parts = wire.split(':');
-    // Flip a character inside the ciphertext segment
-    const lastChar = parts[4].slice(-1);
-    parts[4] = parts[4].slice(0, -1) + (lastChar === 'A' ? 'B' : 'A');
+    // Flip the leading character inside the ciphertext byte stream (not trailing base64 padding bits)
+    const firstChar = parts[4][0];
+    parts[4] = (firstChar === 'A' ? 'B' : 'A') + parts[4].slice(1);
     const tampered = parts.join(':');
 
     const res = await decryptText(bobKey, tampered);

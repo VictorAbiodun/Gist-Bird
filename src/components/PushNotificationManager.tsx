@@ -153,6 +153,7 @@ export function PushNotificationManager({ userId }: PushNotificationManagerProps
             body?: string | null;
             data?: {
               chat_id?: string;
+              flock_id?: string;
               sender_name?: string;
               sender_avatar?: string;
               body?: string;
@@ -162,7 +163,8 @@ export function PushNotificationManager({ userId }: PushNotificationManagerProps
 
           if (note.kind === 'new_message') {
             const chatId = note.data?.chat_id;
-            const targetUrl = chatId ? `/chat/${chatId}` : '/chats';
+            const flockId = note.data?.flock_id;
+            const targetUrl = chatId ? `/chat/${chatId}` : flockId ? `/flock/${flockId}` : '/chats';
 
             // Skip if user is already reading that exact chat in the foreground
             if (

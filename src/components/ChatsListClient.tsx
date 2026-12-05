@@ -11,6 +11,7 @@ import { Icon } from './Icon';
 import { VerifiedBadge } from './VerifiedBadge';
 import { UniversityLogo } from './UniversityLogo';
 import { ProfilePreviewModal, type ProfilePreviewData } from './ProfilePreviewModal';
+import { CreateFlockModal, type ExistingContactOption } from './CreateFlockModal';
 import { fetchFriendProfilePreview } from '@/app/actions/profilePreview';
 import { searchUsersByUsername, startOrOpenDirectChat } from '@/app/actions/directChat';
 import { findUniversity } from '@/lib/universities';
@@ -23,7 +24,7 @@ import {
   isE2eePayload,
   parseVoicePayload,
 } from '@/lib/e2ee';
-import type { ChatRow, UserSearchResult } from '@/lib/types';
+import { SCARF_HEX, type ChatRow, type FlockRow, type UserSearchResult } from '@/lib/types';
 
 function formatWhatsAppTime(iso: string): string {
   const d = new Date(iso);
@@ -44,18 +45,26 @@ function formatWhatsAppTime(iso: string): string {
 
 export function ChatsListClient({
   chats: initialChats,
+  flocks: initialFlocks = [],
   previews = {},
   unreadByChat: initialUnreadByChat = {},
+  unreadByFlock: initialUnreadByFlock = {},
   userId,
 }: {
   chats: ChatRow[];
+  flocks?: FlockRow[];
   previews?: Record<string, ProfilePreviewData>;
   unreadByChat?: Record<string, number>;
+  unreadByFlock?: Record<string, number>;
   userId?: string;
 }) {
   const router = useRouter();
   const [chats, setChats] = useState<ChatRow[]>(initialChats);
+  const [flocks, setFlocks] = useState<FlockRow[]>(initialFlocks);
   const [unreadByChat, setUnreadByChat] = useState<Record<string, number>>(initialUnreadByChat);
+  const [unreadByFlock, setUnreadByFlock] = useState<Record<string, number>>(initialUnreadByFlock);
+  const [tab, setTab] = useState<'all' | 'direct' | 'flocks'>('all');
+  const [createFlockOpen, setCreateFlockOpen] = useState(false);
   const [previewCache, setPreviewCache] = useState<Record<string, ProfilePreviewData>>(previews);
   const [selectedPreview, setSelectedPreview] = useState<ProfilePreviewData | null>(null);
   const [loadingPreviewId, setLoadingPreviewId] = useState<string | null>(null);
@@ -75,6 +84,10 @@ export function ChatsListClient({
   useEffect(() => {
     setChats(initialChats);
   }, [initialChats]);
+
+  useEffect(() => {
+    setFlocks(initialFlocks);
+  }, [initialFlocks]);
 
   // Decrypt E2EE last message previews cleanly on device
   useEffect(() => {
@@ -132,7 +145,18 @@ export function ChatsListClient({
     setUnreadByChat(initialUnreadByChat);
   }, [initialUnreadByChat]);
 
-  // Live Realtime updates on the Chats list when a new message arrives
+  useEffect(() => {
+    setUnreadByFlock(initialUnreadByFlock);
+  }, [initialUnreadByFlock]);
+
+  const formatFlockPreview = useCallback((f: FlockRow): string => {
+    if (!f.last) return `${f.member_count} members · Say hi to the flock!`;
+    const voice = parseVoicePayload(f.last);
+    const body = voice ? `🎤 Voice note (${formatVoiceDuration(voice.durationSec)})` : f.last;
+    return f.last_sender_name ? `${f.last_sender_name}: ${body}` : body;
+  }, []);
+
+  // Live Realtime updates on the Chats list when a new DM or Flock message arrives
   useEffect(() => {
     if (!userId) return;
     const supabase = createClient();
@@ -151,28 +175,53 @@ export function ChatsListClient({
             kind?: string;
             body?: string;
             created_at?: string;
-            data?: { chat_id?: string; body?: string };
+            data?: { chat_id?: string; flock_id?: string; sender_name?: string; body?: string };
           };
           if (row.kind !== 'new_message') return;
-          const chatId = row.data?.chat_id;
-          if (!chatId) return;
           const nextBody = row.data?.body ?? row.body ?? 'New message';
           const nextTime = row.created_at ?? new Date().toISOString();
 
-          setChats((prev) => {
-            const idx = prev.findIndex((c) => c.id === chatId);
-            if (idx === -1) return prev;
-            const updated: ChatRow = {
-              ...prev[idx],
-              last: nextBody,
-              last_at: nextTime,
-            };
-            return [updated, ...prev.filter((c) => c.id !== chatId)];
-          });
-          setUnreadByChat((prev) => ({
-            ...prev,
-            [chatId]: (prev[chatId] ?? 0) + 1,
-          }));
+          const chatId = row.data?.chat_id;
+          if (chatId) {
+            setChats((prev) => {
+              const idx = prev.findIndex((c) => c.id === chatId);
+              if (idx === -1) return prev;
+              const updated: ChatRow = {
+                ...prev[idx],
+                last: nextBody,
+                last_at: nextTime,
+              };
+              return [updated, ...prev.filter((c) => c.id !== chatId)];
+            });
+            setUnreadByChat((prev) => ({
+              ...prev,
+              [chatId]: (prev[chatId] ?? 0) + 1,
+            }));
+            return;
+          }
+
+          const flockId = row.data?.flock_id;
+          if (flockId) {
+            const rawSender = row.data?.sender_name?.split(' · ')[0] ?? null;
+            setFlocks((prev) => {
+              const idx = prev.findIndex((f) => f.id === flockId);
+              if (idx === -1) {
+                router.refresh();
+                return prev;
+              }
+              const updated: FlockRow = {
+                ...prev[idx],
+                last: nextBody,
+                last_sender_name: rawSender,
+                last_at: nextTime,
+              };
+              return [updated, ...prev.filter((f) => f.id !== flockId)];
+            });
+            setUnreadByFlock((prev) => ({
+              ...prev,
+              [flockId]: (prev[flockId] ?? 0) + 1,
+            }));
+          }
         }
       )
       .subscribe();
@@ -180,7 +229,7 @@ export function ChatsListClient({
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [userId]);
+  }, [userId, router]);
 
   // Debounced Instagram-style global @username search
   useEffect(() => {
@@ -260,40 +309,150 @@ export function ChatsListClient({
     );
   }, [chats, query, formatChatPreview]);
 
+  const filteredFlocks = useMemo(() => {
+    const q = query.trim().replace(/^@+/, '').toLowerCase();
+    if (!q) return flocks;
+    return flocks.filter(
+      (f) =>
+        f.name.toLowerCase().includes(q) ||
+        formatFlockPreview(f).toLowerCase().includes(q)
+    );
+  }, [flocks, query, formatFlockPreview]);
+
+  type CombinedItem =
+    | { kind: 'chat'; sortAt: number; chat: ChatRow }
+    | { kind: 'flock'; sortAt: number; flock: FlockRow };
+
+  const visibleItems = useMemo<CombinedItem[]>(() => {
+    const chatItems: CombinedItem[] =
+      tab === 'flocks'
+        ? []
+        : filteredChats.map((chat) => ({
+            kind: 'chat',
+            sortAt: new Date(chat.last_at).getTime() || 0,
+            chat,
+          }));
+    const flockItems: CombinedItem[] =
+      tab === 'direct'
+        ? []
+        : filteredFlocks.map((flock) => ({
+            kind: 'flock',
+            sortAt: new Date(flock.last_at).getTime() || 0,
+            flock,
+          }));
+    return [...chatItems, ...flockItems].sort((a, b) => b.sortAt - a.sortAt);
+  }, [tab, filteredChats, filteredFlocks]);
+
+  const existingContacts = useMemo<ExistingContactOption[]>(() => {
+    const seen = new Set<string>();
+    const list: ExistingContactOption[] = [];
+    for (const c of chats) {
+      if (seen.has(c.other_id)) continue;
+      seen.add(c.other_id);
+      list.push({
+        id: c.other_id,
+        display_name: c.other_name,
+        user_tag: c.other_user_tag ?? null,
+        avatar: c.other_avatar ?? null,
+        scarf: c.other_scarf,
+        account_type: c.other_account_type,
+        school_verified: c.other_school_verified,
+      });
+    }
+    return list;
+  }, [chats]);
+
+  const totalFlockUnread = useMemo(
+    () => flocks.reduce((acc, f) => acc + (unreadByFlock[f.id] ?? 0), 0),
+    [flocks, unreadByFlock]
+  );
+
   const isSearching = query.trim().length > 0;
 
   return (
     <>
-      {/* Instagram-style Search by @username or conversation */}
+      {/* Instagram-style Search by @username + New Flock CTA */}
       <div className="px-4 pb-2 pt-2">
-        <div className="flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2.5 shadow-2xs focus-within:border-primary transition-colors">
-          <Icon name="search" size={16} className="shrink-0 opacity-75" />
-          <input
-            type="search"
-            enterKeyHint="search"
-            autoCapitalize="none"
-            autoCorrect="off"
-            spellCheck={false}
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setDmError(null);
-            }}
-            placeholder="Search @username or messages…"
-            aria-label="Search people by username or messages"
-            className="min-w-0 flex-1 bg-transparent text-[16px] sm:text-[14.5px] text-ink placeholder:text-muted focus:outline-none"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label="Clear search"
-              className="text-muted hover:text-ink"
-            >
-              <Icon name="close" size={15} />
-            </button>
-          )}
+        <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2.5 shadow-2xs focus-within:border-primary transition-colors">
+            <Icon name="search" size={16} className="shrink-0 opacity-75" />
+            <input
+              type="search"
+              enterKeyHint="search"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setDmError(null);
+              }}
+              placeholder="Search @username, flocks, messages…"
+              aria-label="Search people by username, flocks, or messages"
+              className="min-w-0 flex-1 bg-transparent text-[16px] sm:text-[14.5px] text-ink placeholder:text-muted focus:outline-none"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Clear search"
+                className="text-muted hover:text-ink"
+              >
+                <Icon name="close" size={15} />
+              </button>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setCreateFlockOpen(true)}
+            aria-label="Create a new Flock group chat"
+            className="inline-flex h-[42px] shrink-0 items-center gap-1.5 rounded-full bg-primary px-3.5 text-[12.5px] font-bold text-on-primary shadow-xs transition active:scale-95"
+          >
+            <span className="text-[15px] leading-none">+</span>
+            <span>Flock</span>
+          </button>
         </div>
+
+        {/* Filter tabs: All | Direct | Flocks */}
+        <div className="mt-2.5 flex items-center gap-1.5">
+          {(
+            [
+              { id: 'all', label: 'All' },
+              { id: 'direct', label: 'Direct' },
+              { id: 'flocks', label: 'Flocks' },
+            ] as const
+          ).map((item) => {
+            const active = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setTab(item.id)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-bold transition active:scale-95 ${
+                  active
+                    ? 'bg-ink text-bg'
+                    : 'border border-line bg-surface text-muted hover:text-ink'
+                }`}
+              >
+                <span>{item.label}</span>
+                {item.id === 'flocks' && flocks.length > 0 && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+                      active ? 'bg-bg/20 text-bg' : 'bg-surface-alt text-ink'
+                    }`}
+                  >
+                    {flocks.length}
+                  </span>
+                )}
+                {item.id === 'flocks' && totalFlockUnread > 0 && !active && (
+                  <span className="h-2 w-2 rounded-full bg-primary" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
         {dmError && (
           <p className="mt-1.5 px-2 text-[12px] font-semibold text-danger">{dmError}</p>
         )}
@@ -401,32 +560,121 @@ export function ChatsListClient({
         </section>
       )}
 
-      {/* Existing Conversations */}
-      {chats.length === 0 && !isSearching ? (
-        <Empty
-          pose="wave"
-          title="No chats yet"
-          action={
-            <LinkButton href="/home" className="w-full">
-              Check the tree
-            </LinkButton>
-          }
-        >
-          Search someone by @username above to start texting right away, or accept a random paper from the tree.
-        </Empty>
-      ) : filteredChats.length === 0 && isSearching ? (
+      {/* Existing Conversations & Flocks */}
+      {visibleItems.length === 0 && !isSearching ? (
+        tab === 'flocks' ? (
+          <Empty
+            pose="cool"
+            title="No Flocks yet"
+            action={
+              <button
+                type="button"
+                onClick={() => setCreateFlockOpen(true)}
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-btn bg-primary px-5 text-body font-bold text-on-primary transition active:scale-[0.97]"
+              >
+                + Create a Flock
+              </button>
+            }
+          >
+            Gather your campus friends or study group in one Flock. Messages auto-clear every 48 hours.
+          </Empty>
+        ) : (
+          <Empty
+            pose="wave"
+            title="No chats yet"
+            action={
+              <div className="space-y-2.5">
+                <LinkButton href="/home" className="w-full">
+                  Check the tree
+                </LinkButton>
+                <button
+                  type="button"
+                  onClick={() => setCreateFlockOpen(true)}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-btn border border-line bg-surface px-5 text-body font-bold text-ink transition active:scale-[0.97]"
+                >
+                  + Start a Flock group
+                </button>
+              </div>
+            }
+          >
+            Search someone by @username above, create a Flock group, or accept a random paper from the tree.
+          </Empty>
+        )
+      ) : visibleItems.length === 0 && isSearching ? (
         <p className="px-5 py-6 text-center text-[13px] text-muted">
-          No existing chats matching &ldquo;{query}&rdquo;
+          No existing chats or flocks matching &ldquo;{query}&rdquo;
         </p>
       ) : (
         <>
           {isSearching && (
             <p className="px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-muted">
-              Your Chats
+              Your Chats &amp; Flocks
             </p>
           )}
           <ul className="pt-0.5">
-            {filteredChats.map((c, idx) => {
+            {visibleItems.map((item, idx) => {
+              if (item.kind === 'flock') {
+                const f = item.flock;
+                const unread = unreadByFlock[f.id] ?? 0;
+                return (
+                  <motion.li
+                    key={`flock-${f.id}`}
+                    layout
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      delay: Math.min(idx * 0.025, 0.18),
+                      duration: 0.2,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <Link
+                      href={`/flock/${f.id}`}
+                      className="flex items-center gap-3.5 px-4 py-3 transition-colors duration-150 hover:bg-surface-alt/40 active:bg-surface-alt/70"
+                    >
+                      <div className="relative flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full text-white shadow-xs" style={{ background: SCARF_HEX[f.scarf] }}>
+                        <Icon name="bird" size={24} />
+                        <span className="absolute -bottom-0.5 -right-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full border-2 border-bg bg-ink px-1 text-[10px] font-extrabold text-bg">
+                          {f.member_count}
+                        </span>
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <div className="flex min-w-0 items-center gap-1.5">
+                            <p className="truncate font-display text-[16px] font-bold leading-snug text-ink">
+                              {f.name}
+                            </p>
+                            <span className="shrink-0 rounded-full bg-surface-alt px-2 py-0.5 text-[10px] font-bold text-primary">
+                              Flock
+                            </span>
+                          </div>
+                          <span
+                            className={`shrink-0 text-[11.5px] font-medium ${unread > 0 ? 'font-bold text-primary' : 'text-muted'}`}
+                          >
+                            {mounted ? formatWhatsAppTime(f.last_at) : ''}
+                          </span>
+                        </div>
+
+                        <div className="mt-0.5 flex items-center justify-between gap-2">
+                          <p
+                            className={`truncate text-[13.5px] leading-snug ${unread > 0 ? 'font-semibold text-ink' : 'text-muted'}`}
+                          >
+                            {formatFlockPreview(f)}
+                          </p>
+                          {unread > 0 && (
+                            <span className="inline-flex h-5 min-w-[20px] shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-bold leading-none text-on-primary">
+                              {unread > 99 ? '99+' : unread}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.li>
+                );
+              }
+
+              const c = item.chat;
               const unread = unreadByChat[c.id] ?? 0;
               const isLoadingPreview = loadingPreviewId === c.other_id;
               const isOnline = onlineUsers.has(c.other_id);
@@ -525,6 +773,12 @@ export function ChatsListClient({
           data={selectedPreview}
         />
       )}
+
+      <CreateFlockModal
+        open={createFlockOpen}
+        onClose={() => setCreateFlockOpen(false)}
+        existingContacts={existingContacts}
+      />
     </>
   );
 }

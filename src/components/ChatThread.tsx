@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -180,7 +180,7 @@ export function ChatThread({
   const [hasOlderMessages, setHasOlderMessages] = useState(initial.length >= 250);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [pendingClearAt, setPendingClearAt] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const tempIdRef = useRef(-1);
 
   // E2EE key state & decrypted plaintext cache
   const [chatKey, setChatKey] = useState<CryptoKey | null>(null);
@@ -364,7 +364,17 @@ export function ChatThread({
         body: q.body,
         created_at: q.createdAt,
       }));
-      if (data) setMessages([...(data as Message[]).slice().reverse(), ...remaining]);
+      if (data) {
+        const serverMsgs = (data as Message[]).slice().reverse();
+        const serverIds = new Set(serverMsgs.map((m) => m.id));
+        const remIds = new Set(remaining.map((r) => r.id));
+        setMessages((prev) => {
+          const inFlight = prev.filter(
+            (m) => m.id < 0 && !remIds.has(m.id) && !serverIds.has(m.id)
+          );
+          return [...serverMsgs, ...remaining, ...inFlight];
+        });
+      }
     } catch {
       // ignore
     } finally {
@@ -452,6 +462,10 @@ export function ChatThread({
                 const stableKey = clientKeysRef.current.get(oldId) ?? `msg-${oldId}`;
                 clientKeysRef.current.set(msg.id, stableKey);
                 initialIdsRef.current.add(msg.id);
+                setDecryptedMap((dm) => {
+                  if (dm[oldId] === undefined) return dm;
+                  return { ...dm, [msg.id]: dm[oldId] };
+                });
                 setReplyMap((rm) => {
                   if (!rm[oldId]) return rm;
                   const next = { ...rm, [msg.id]: rm[oldId] };
@@ -693,7 +707,8 @@ export function ChatThread({
     const clearTime = clearedAt ? new Date(clearedAt).getTime() : 0;
     return messages.filter((m) => {
       if (delSet.has(m.id)) return false;
-      if (clearTime && new Date(m.created_at).getTime() <= clearTime) return false;
+      // Never hide in-flight/optimistic messages due to client/server clock skew on clearedAt
+      if (m.id > 0 && clearTime && new Date(m.created_at).getTime() <= clearTime) return false;
       return true;
     });
   }, [messages, deletedForMe, clearedAt]);
@@ -904,7 +919,8 @@ export function ChatThread({
     if (!options?.skipContactCheck && locked && hasContactInfo(trimmed)) return;
     setError(undefined);
 
-    const tempId = -Date.now();
+    tempIdRef.current -= 1;
+    const tempId = tempIdRef.current;
     const createdAt = new Date().toISOString();
     const replyToId = replyingTo && replyingTo.id > 0 ? replyingTo.id : undefined;
 
@@ -950,52 +966,50 @@ export function ChatThread({
       return;
     }
 
-    start(async () => {
-      try {
-        const r = await sendMessage({ chatId, body: wireBody, replyToId });
-        if (r.error) {
-          setMessages((m) => m.filter((x) => x.id !== tempId));
-          if (body === text) setText(trimmed);
-          setError(r.error);
-          return;
-        }
-        if (r.messageId) {
-          const confirmedId = r.messageId;
-          const stableKey = clientKeysRef.current.get(tempId) ?? `msg-${tempId}`;
-          clientKeysRef.current.set(confirmedId, stableKey);
-          initialIdsRef.current.add(confirmedId);
-
-          setDecryptedMap((prev) => ({ ...prev, [confirmedId]: trimmed }));
-
-          if (replyToId) {
-            setReplyMap((prev) => {
-              const next = { ...prev, [confirmedId]: replyToId };
-              delete next[tempId];
-              return next;
-            });
-            channelRef.current
-              ?.send({
-                type: 'broadcast',
-                event: 'reply_link',
-                payload: { messageId: confirmedId, replyToId },
-              })
-              .catch(() => { });
-          }
-
-          setMessages((prev) => {
-            // If Realtime already replaced tempId with confirmedId, leave it as-is
-            if (prev.some((x) => x.id === confirmedId)) {
-              return prev.filter((x) => x.id !== tempId);
-            }
-            return prev.map((x) => (x.id === tempId ? { ...x, id: confirmedId } : x));
-          });
-        }
-        playSendSound();
-      } catch {
-        // Network failure mid-flight: queue locally instead of dropping the message
-        enqueueMessage({ tempId, chatId, body: wireBody, createdAt, replyToId });
+    try {
+      const r = await sendMessage({ chatId, body: wireBody, replyToId });
+      if (r.error) {
+        setMessages((m) => m.filter((x) => x.id !== tempId));
+        if (body === text) setText(trimmed);
+        setError(r.error);
+        return;
       }
-    });
+      if (r.messageId) {
+        const confirmedId = r.messageId;
+        const stableKey = clientKeysRef.current.get(tempId) ?? `msg-${tempId}`;
+        clientKeysRef.current.set(confirmedId, stableKey);
+        initialIdsRef.current.add(confirmedId);
+
+        setDecryptedMap((prev) => ({ ...prev, [confirmedId]: trimmed }));
+
+        if (replyToId) {
+          setReplyMap((prev) => {
+            const next = { ...prev, [confirmedId]: replyToId };
+            delete next[tempId];
+            return next;
+          });
+          channelRef.current
+            ?.send({
+              type: 'broadcast',
+              event: 'reply_link',
+              payload: { messageId: confirmedId, replyToId },
+            })
+            .catch(() => { });
+        }
+
+        setMessages((prev) => {
+          // If Realtime already replaced tempId with confirmedId, leave it as-is
+          if (prev.some((x) => x.id === confirmedId)) {
+            return prev.filter((x) => x.id !== tempId);
+          }
+          return prev.map((x) => (x.id === tempId ? { ...x, id: confirmedId } : x));
+        });
+      }
+      playSendSound();
+    } catch {
+      // Network failure mid-flight: queue locally instead of dropping the message
+      enqueueMessage({ tempId, chatId, body: wireBody, createdAt, replyToId });
+    }
   }
 
   const sendRef = useRef<typeof send | null>(null);
@@ -2079,7 +2093,7 @@ export function ChatThread({
                   <button
                     type="submit"
                     aria-label="Send"
-                    disabled={pending || uploadingVoice || hasContact}
+                    disabled={uploadingVoice || hasContact}
                     className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-primary text-on-primary active:scale-95 disabled:bg-line disabled:text-muted transition"
                   >
                     <Icon name="sent" size={20} />

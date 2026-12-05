@@ -148,7 +148,10 @@ export async function sendMessage(input: {
                 url: `/chat/${parsed.data.chatId}`,
                 tag: `chat-${parsed.data.chatId}`,
               });
-              await Promise.allSettled(subs.map((sub) => webpush.sendNotification(sub, payload)));
+              await Promise.race([
+                Promise.allSettled(subs.map((sub) => webpush.sendNotification(sub, payload))),
+                new Promise((resolve) => setTimeout(resolve, 1200)),
+              ]);
             }
           }
         }

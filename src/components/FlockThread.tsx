@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -54,7 +54,7 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
   const [addResults, setAddResults] = useState<UserSearchResult[]>([]);
   const [addingId, setAddingId] = useState<string | null>(null);
   const [previewData, setPreviewData] = useState<ProfilePreviewData | null>(null);
-  const [pending, start] = useTransition();
+  const tempIdRef = useRef(-1);
 
   // Voice Note recording state
   const [recording, setRecording] = useState(false);
@@ -245,7 +245,8 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
     if (!options?.skipContactCheck && hasContactInfo(trimmed)) return;
     setError(undefined);
 
-    const tempId = -Date.now();
+    tempIdRef.current -= 1;
+    const tempId = tempIdRef.current;
     const optimistic: FlockMessage = {
       id: tempId,
       flock_id: detail.id,
@@ -262,7 +263,7 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
     }
     setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 30);
 
-    start(async () => {
+    try {
       const res = await sendFlockMessage({ flockId: detail.id, body: trimmed });
       if (res.error) {
         setMessages((prev) => prev.filter((x) => x.id !== tempId));
@@ -279,7 +280,11 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
         });
       }
       playSendSound();
-    });
+    } catch {
+      setMessages((prev) => prev.filter((x) => x.id !== tempId));
+      if (body === text) setText(trimmed);
+      setError('Could not send message. Please try again.');
+    }
   }
 
   const sendRef = useRef(send);
@@ -823,7 +828,7 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
               <button
                 type="submit"
                 aria-label="Send"
-                disabled={pending || uploadingVoice || blockedContact}
+                disabled={uploadingVoice || blockedContact}
                 className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-primary text-on-primary active:scale-95 disabled:bg-line disabled:text-muted transition"
               >
                 <Icon name="sent" size={20} />

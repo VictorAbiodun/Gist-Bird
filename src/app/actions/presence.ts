@@ -11,13 +11,17 @@ export async function touchLastSeen(): Promise<void> {
     } = await supabase.auth.getUser();
     if (!user) return;
 
+    const now = new Date().toISOString();
     const admin = createAdminClient();
-    await admin.auth.admin.updateUserById(user.id, {
-      user_metadata: {
-        ...(user.user_metadata ?? {}),
-        last_seen_at: new Date().toISOString(),
-      },
-    });
+    await Promise.allSettled([
+      admin.from('profiles').update({ last_seen_at: now }).eq('id', user.id),
+      admin.auth.admin.updateUserById(user.id, {
+        user_metadata: {
+          ...(user.user_metadata ?? {}),
+          last_seen_at: now,
+        },
+      }),
+    ]);
   } catch {
     // non-critical
   }

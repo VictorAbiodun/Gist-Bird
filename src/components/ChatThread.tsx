@@ -20,6 +20,7 @@ import {
   togglePinMessage,
   clearChatForMe,
   toggleMuteChat,
+  loadOlderMessages,
 } from '@/app/actions/chat';
 import { Icon } from './Icon';
 import { useIsUserOnline } from '@/lib/presenceStore';
@@ -153,6 +154,8 @@ export function ChatThread({
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [showScrollFab, setShowScrollFab] = useState(false);
   const [hasNewBelow, setHasNewBelow] = useState(false);
+  const [hasOlderMessages, setHasOlderMessages] = useState(initial.length >= 250);
+  const [loadingOlder, setLoadingOlder] = useState(false);
   const [pendingClearAt, setPendingClearAt] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
@@ -1185,6 +1188,36 @@ export function ChatThread({
               <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Started with this paper</p>
               <p className="mt-1 line-clamp-3 text-label italic text-ink">&ldquo;{paperBody}&rdquo;</p>
             </div>
+
+            {hasOlderMessages && messages.length > 0 && (
+              <div className="mb-3 flex justify-center">
+                <button
+                  type="button"
+                  disabled={loadingOlder}
+                  onClick={async () => {
+                    const firstPositive = messages.find((m) => m.id > 0);
+                    if (!firstPositive || loadingOlder) return;
+                    setLoadingOlder(true);
+                    try {
+                      const res = await loadOlderMessages({ chatId, beforeId: firstPositive.id });
+                      setHasOlderMessages(res.hasMore);
+                      if (res.messages.length > 0) {
+                        res.messages.forEach((m) => initialIdsRef.current.add(m.id));
+                        setMessages((prev) => {
+                          const seen = new Set(prev.map((x) => x.id));
+                          return [...res.messages.filter((x) => !seen.has(x.id)), ...prev];
+                        });
+                      }
+                    } finally {
+                      setLoadingOlder(false);
+                    }
+                  }}
+                  className="rounded-full border border-line bg-surface px-4 py-1.5 text-[12px] font-bold text-primary shadow-xs transition active:scale-95 disabled:opacity-50"
+                >
+                  {loadingOlder ? 'Loading…' : 'Load older messages'}
+                </button>
+              </div>
+            )}
 
             {visibleMessages.map((m, index) => {
               const isMine = m.sender_id === me;

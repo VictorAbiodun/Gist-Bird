@@ -28,13 +28,28 @@ export const getInbox = cache(async (): Promise<InboxItem[]> => {
 
     if (papersData && papersData.length > 0) {
       const authorIds = Array.from(new Set(papersData.map((p) => p.author_id)));
-      const { data: usersData } = await admin.auth.admin.listUsers({ perPage: 1000 });
       const uniMap = new Map<string, string>();
-      for (const u of usersData?.users || []) {
-        if (authorIds.includes(u.id) && u.user_metadata?.university) {
-          uniMap.set(u.id, String(u.user_metadata.university));
+
+      // Fast path: read university directly from profiles (post-0008 migration)
+      const { data: profUnis, error: profErr } = await admin
+        .from('profiles')
+        .select('id, university')
+        .in('id', authorIds);
+
+      if (!profErr && profUnis) {
+        for (const p of profUnis) {
+          if (p.university) uniMap.set(p.id, String(p.university));
+        }
+      } else {
+        // Fallback if 0008 migration hasn't been pushed yet
+        const { data: usersData } = await admin.auth.admin.listUsers({ perPage: 1000 });
+        for (const u of usersData?.users || []) {
+          if (authorIds.includes(u.id) && u.user_metadata?.university) {
+            uniMap.set(u.id, String(u.user_metadata.university));
+          }
         }
       }
+
       const paperAuthorMap = new Map(papersData.map((p) => [p.id, p.author_id]));
       return items.map((item) => {
         const authorId = paperAuthorMap.get(item.id);
@@ -77,6 +92,15 @@ export async function getUserLastSeen(userId: string): Promise<string | null> {
   if (!userId) return null;
   try {
     const admin = createAdminClient();
+    const { data: prof, error: profErr } = await admin
+      .from('profiles')
+      .select('last_seen_at')
+      .eq('id', userId)
+      .maybeSingle();
+    if (!profErr && typeof prof?.last_seen_at === 'string') {
+      return prof.last_seen_at;
+    }
+
     const { data } = await admin.auth.admin.getUserById(userId);
     const meta = (data?.user?.user_metadata ?? {}) as Record<string, unknown>;
     if (typeof meta.last_seen_at === 'string') {

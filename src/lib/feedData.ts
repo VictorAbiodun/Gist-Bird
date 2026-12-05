@@ -65,33 +65,53 @@ async function hydratePosts(
     ])
   );
 
-  const [{ data: profilesData }, { data: authUsersData }] = await Promise.all([
-    admin
-      .from('profiles')
-      .select('id, display_name, scarf, avatar')
-      .in('id', authorIds),
-    admin.auth.admin.listUsers({ perPage: 1000 }),
-  ]);
-
-  const metaMap = new Map<string, Record<string, unknown>>();
-  for (const u of authUsersData?.users ?? []) {
-    if (authorIds.includes(u.id)) {
-      metaMap.set(u.id, (u.user_metadata ?? {}) as Record<string, unknown>);
-    }
-  }
-
   const authorMap = new Map<string, FeedAuthor>();
-  for (const p of profilesData ?? []) {
-    const meta = metaMap.get(p.id) ?? {};
-    authorMap.set(p.id, {
-      id: p.id,
-      display_name: p.display_name,
-      scarf: p.scarf as Scarf,
-      avatar: p.avatar,
-      user_tag: typeof meta.user_tag === 'string' ? meta.user_tag : undefined,
-      photo_url: typeof meta.photo_url === 'string' ? meta.photo_url : undefined,
-      university: typeof meta.university === 'string' ? meta.university : undefined,
-    });
+  const { data: richProfiles, error: richErr } = await admin
+    .from('profiles')
+    .select('id, display_name, scarf, avatar, university, user_tag, photo_url')
+    .in('id', authorIds);
+
+  if (!richErr && richProfiles) {
+    for (const p of richProfiles) {
+      authorMap.set(p.id, {
+        id: p.id,
+        display_name: p.display_name,
+        scarf: p.scarf as Scarf,
+        avatar: p.avatar,
+        user_tag: typeof p.user_tag === 'string' ? p.user_tag : undefined,
+        photo_url: typeof p.photo_url === 'string' ? p.photo_url : undefined,
+        university: typeof p.university === 'string' ? p.university : undefined,
+      });
+    }
+  } else {
+    // Fallback if 0008 migration hasn't been pushed yet
+    const [{ data: profilesData }, { data: authUsersData }] = await Promise.all([
+      admin
+        .from('profiles')
+        .select('id, display_name, scarf, avatar')
+        .in('id', authorIds),
+      admin.auth.admin.listUsers({ perPage: 1000 }),
+    ]);
+
+    const metaMap = new Map<string, Record<string, unknown>>();
+    for (const u of authUsersData?.users ?? []) {
+      if (authorIds.includes(u.id)) {
+        metaMap.set(u.id, (u.user_metadata ?? {}) as Record<string, unknown>);
+      }
+    }
+
+    for (const p of profilesData ?? []) {
+      const meta = metaMap.get(p.id) ?? {};
+      authorMap.set(p.id, {
+        id: p.id,
+        display_name: p.display_name,
+        scarf: p.scarf as Scarf,
+        avatar: p.avatar,
+        user_tag: typeof meta.user_tag === 'string' ? meta.user_tag : undefined,
+        photo_url: typeof meta.photo_url === 'string' ? meta.photo_url : undefined,
+        university: typeof meta.university === 'string' ? meta.university : undefined,
+      });
+    }
   }
 
   const likesCountMap = new Map<string, number>();
@@ -176,6 +196,7 @@ export async function getFeedPosts(options: {
   userId?: string;
   userUniversity?: string;
   limit?: number;
+  offset?: number;
 }): Promise<FeedPost[]> {
   try {
     const supabase = createClient();
@@ -187,7 +208,8 @@ export async function getFeedPosts(options: {
     }
 
     const admin = createAdminClient();
-    const limit = options.limit ?? 50;
+    const limit = options.limit ?? 30;
+    const offset = options.offset ?? 0;
     const scope = options.scope ?? 'all';
     const blocked = await getBlockedUserIds(uid);
 
@@ -197,7 +219,7 @@ export async function getFeedPosts(options: {
         .select('post_id')
         .eq('user_id', uid)
         .order('created_at', { ascending: false })
-        .limit(limit);
+        .range(offset, offset + limit - 1);
       const ids = (bm ?? []).map((b) => b.post_id as string);
       if (ids.length === 0) return [];
 
@@ -211,12 +233,13 @@ export async function getFeedPosts(options: {
       return hydratePosts(filtered, uid);
     }
 
+    const fetchSize = scope === 'campus' ? limit * 3 : limit;
     const { data: posts, error } = await admin
       .from('feed_posts')
       .select('id, author_id, body, university, reply_to_id, quote_of_id, created_at')
       .is('reply_to_id', null)
       .order('created_at', { ascending: false })
-      .limit(scope === 'campus' ? 150 : limit);
+      .range(offset, offset + fetchSize - 1);
 
     if (error || !posts) return [];
 
@@ -229,7 +252,45 @@ export async function getFeedPosts(options: {
       );
     }
 
-    return hydratePosts(filtered.slice(0, limit), uid);
+    const hydrated = await hydratePosts(filtered.slice(0, limit), uid);
+
+    // Attach latest reposter badge if someone else reposted a post in this slice
+    if (hydrated.length > 0 && offset === 0) {
+      const ids = hydrated.map((p) => p.id);
+      const { data: recentReposts } = await admin
+        .from('feed_reposts')
+        .select('post_id, user_id, created_at')
+        .in('post_id', ids)
+        .order('created_at', { ascending: false });
+
+      if (recentReposts && recentReposts.length > 0) {
+        const reposterIds = Array.from(new Set(recentReposts.map((r) => r.user_id as string)));
+        const { data: reposterProfiles } = await admin
+          .from('profiles')
+          .select('id, display_name')
+          .in('id', reposterIds);
+        const nameMap = new Map(
+          (reposterProfiles ?? []).map((p) => [p.id as string, p.display_name as string])
+        );
+        const firstRepostByPost = new Map<string, { id: string; display_name: string }>();
+        for (const r of recentReposts) {
+          const pid = r.post_id as string;
+          const rid = r.user_id as string;
+          if (!firstRepostByPost.has(pid) && !blocked.has(rid)) {
+            firstRepostByPost.set(pid, {
+              id: rid,
+              display_name: rid === uid ? 'You' : nameMap.get(rid) || 'Someone',
+            });
+          }
+        }
+        return hydrated.map((p) => ({
+          ...p,
+          reposted_by: firstRepostByPost.get(p.id) ?? null,
+        }));
+      }
+    }
+
+    return hydrated;
   } catch (err) {
     console.warn('getFeedPosts error:', err);
     return [];

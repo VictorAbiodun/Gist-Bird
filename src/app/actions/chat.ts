@@ -472,5 +472,29 @@ export async function toggleMuteChat(chatId: string): Promise<{ isMuted: boolean
   }
 }
 
+export async function loadOlderMessages(input: {
+  chatId: string;
+  beforeId: number;
+}): Promise<{ messages: { id: number; chat_id: string; sender_id: string; body: string; created_at: string }[]; hasMore: boolean }> {
+  try {
+    const client = createClient();
+    const { data, error } = await client
+      .from('messages')
+      .select('id, chat_id, sender_id, body, created_at')
+      .eq('chat_id', input.chatId)
+      .lt('id', input.beforeId)
+      .order('id', { ascending: false })
+      .limit(100);
+
+    if (error || !data) return { messages: [], hasMore: false };
+    return {
+      messages: data.slice().reverse(),
+      hasMore: data.length >= 100,
+    };
+  } catch {
+    return { messages: [], hasMore: false };
+  }
+}
+
 
 

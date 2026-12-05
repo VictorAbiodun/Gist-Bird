@@ -5,6 +5,21 @@ import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { friendlyError } from '@/lib/errors';
+import { getFeedPosts } from '@/lib/feedData';
+import type { FeedPost, FeedScope } from '@/lib/types';
+
+export async function loadMoreFeedPosts(input: {
+  scope: FeedScope;
+  offset: number;
+  userUniversity?: string;
+}): Promise<FeedPost[]> {
+  return getFeedPosts({
+    scope: input.scope,
+    offset: Math.max(0, input.offset),
+    userUniversity: input.userUniversity,
+    limit: 30,
+  });
+}
 
 const postSchema = z.object({
   body: z.string().trim().min(1, 'Write something first.').max(5000, 'Post is too long (max 5,000 characters).'),

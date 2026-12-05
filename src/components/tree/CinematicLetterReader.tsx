@@ -275,18 +275,15 @@ export function CinematicLetterReader({
               damping: 26,
               stiffness: 240,
             }}
-            className="relative z-30 w-full max-w-[420px] max-h-[88vh] overflow-hidden rounded-[28px] border-[1.5px] border-[#E8DEC8] shadow-[0_24px_60px_rgba(20,35,25,0.35),0_4px_16px_rgba(20,35,25,0.12)] flex flex-col"
-            style={{
-              background: 'linear-gradient(180deg, #FFFDF8 0%, #FAF6EE 100%)',
-            }}
+            className="relative z-30 flex max-h-[88vh] w-full max-w-[420px] flex-col overflow-hidden rounded-[28px] border-[1.5px] border-[#E8DEC8] bg-[#FFFDF8] shadow-[0_24px_60px_rgba(20,35,25,0.35),0_4px_16px_rgba(20,35,25,0.12)] dark:border-line dark:bg-surface"
           >
             {/* Top Parchment Seal Ribbon */}
-            <div className="flex items-center justify-between border-b border-[#EFE5D0] px-5 py-3 bg-[#FAF4E6]/60 backdrop-blur-xs">
+            <div className="flex items-center justify-between border-b border-[#EFE5D0] bg-[#FAF4E6]/60 px-5 py-3 backdrop-blur-xs dark:border-line dark:bg-surface-alt/70">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100/90 text-sm shadow-xs">
-                  💌
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100/90 text-sm shadow-xs dark:bg-primary/20">
+                  <Icon name="mail" size={15} className="text-primary" />
                 </span>
-                <span className="font-display text-[11px] font-bold tracking-widest uppercase text-emerald-800">
+                <span className="font-display text-[11px] font-bold tracking-widest uppercase text-emerald-800 dark:text-primary">
                   Delivered by Chief Coo
                 </span>
               </div>
@@ -298,7 +295,7 @@ export function CinematicLetterReader({
                 aria-label="Close letter"
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-alt/80 text-muted transition-colors hover:bg-line hover:text-ink active:scale-95"
               >
-                <Icon name="x" size={16} />
+                <Icon name="close" size={16} />
               </button>
             </div>
 

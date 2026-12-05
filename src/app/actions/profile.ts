@@ -48,11 +48,24 @@ export async function saveProfile(input: ProfileInput): Promise<{ error?: string
 
   // Persist bird name & extended profile metadata via admin client
   const admin = createAdminClient();
-  if (v.birdName) {
-    await admin
+  const profileUpdates: Record<string, string | null> = {};
+  if (v.birdName) profileUpdates.bird_name = v.birdName.trim();
+  if (v.university !== undefined) profileUpdates.university = v.university || null;
+  if (v.userTag !== undefined) profileUpdates.user_tag = v.userTag.replace(/^@+/, '') || null;
+  if (v.photoUrl !== undefined) profileUpdates.photo_url = v.photoUrl || null;
+
+  if (Object.keys(profileUpdates).length > 0) {
+    const { error: profErr } = await admin
       .from('profiles')
-      .update({ bird_name: v.birdName.trim() })
+      .update(profileUpdates)
       .eq('id', user.id);
+    if (profErr && v.birdName) {
+      // Fallback if 0008 migration columns haven't been pushed yet
+      await admin
+        .from('profiles')
+        .update({ bird_name: v.birdName.trim() })
+        .eq('id', user.id);
+    }
   }
 
   const metaUpdates: Record<string, string> = {};

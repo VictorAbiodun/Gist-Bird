@@ -14,6 +14,7 @@ import { findUniversity, normalizeUniText } from '@/lib/universities';
 import {
   createFeedPost,
   deleteFeedPost,
+  loadMoreFeedPosts,
   toggleFeedBookmark,
   toggleFeedLike,
   toggleFeedRepost,
@@ -32,6 +33,8 @@ export function FeedClient({ initialPosts, profile }: FeedClientProps) {
   const [composeOpen, setComposeOpen] = useState(false);
   const [quoteTarget, setQuoteTarget] = useState<FeedPost | null>(null);
   const [hasNewPosts, setHasNewPosts] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(initialPosts.length >= 30);
   const [toast, setToast] = useState<string | null>(null);
   const [authorPreview, setAuthorPreview] = useState<ProfilePreviewData | null>(null);
 
@@ -202,6 +205,27 @@ export function FeedClient({ initialPosts, profile }: FeedClientProps) {
     }
   };
 
+  const handleLoadMore = async () => {
+    if (loadingMore || !hasMore) return;
+    setLoadingMore(true);
+    try {
+      const more = await loadMoreFeedPosts({
+        scope,
+        offset: posts.length,
+        userUniversity: profile.university,
+      });
+      if (more.length < 30) setHasMore(false);
+      if (more.length > 0) {
+        setPosts((prev) => {
+          const seen = new Set(prev.map((p) => p.id));
+          return [...prev, ...more.filter((p) => !seen.has(p.id))];
+        });
+      }
+    } finally {
+      setLoadingMore(false);
+    }
+  };
+
   const handleSelectAuthor = (author: FeedAuthor) => {
     setAuthorPreview({
       displayName: author.display_name,
@@ -365,6 +389,18 @@ export function FeedClient({ initialPosts, profile }: FeedClientProps) {
               onSelectAuthor={handleSelectAuthor}
             />
           ))}
+          {hasMore && (
+            <div className="flex justify-center py-5">
+              <button
+                type="button"
+                disabled={loadingMore}
+                onClick={handleLoadMore}
+                className="rounded-full border border-line bg-surface px-5 py-2 text-[13px] font-bold text-primary shadow-xs transition active:scale-95 disabled:opacity-50"
+              >
+                {loadingMore ? 'Loading…' : 'Load older posts'}
+              </button>
+            </div>
+          )}
         </div>
       )}
 

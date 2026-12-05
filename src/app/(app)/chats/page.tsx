@@ -4,6 +4,8 @@ import { Header } from '@/components/ui';
 import { ChatsListClient } from '@/components/ChatsListClient';
 import { PullToRefresh } from '@/components/PullToRefresh';
 
+export const dynamic = 'force-dynamic';
+
 export default async function Chats() {
   const [chats, flocks, profile] = await Promise.all([
     getChats(),

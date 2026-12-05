@@ -156,21 +156,52 @@ export function ChatsListClient({
     return f.last_sender_name ? `${f.last_sender_name}: ${body}` : body;
   }, []);
 
-  // Live Realtime updates on the Chats list when a new DM or Flock message arrives
+  // Live Realtime updates on the Chats list when a new DM/Flock message arrives or is marked read
   useEffect(() => {
     if (!userId) return;
     const supabase = createClient();
+
+    const syncUnreadBreakdown = async () => {
+      try {
+        const cutoff = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
+        const { data } = await supabase
+          .from('notifications')
+          .select('data')
+          .eq('user_id', userId)
+          .eq('kind', 'new_message')
+          .is('read_at', null)
+          .gte('created_at', cutoff)
+          .limit(1000);
+        if (!data) return;
+        const nextChats: Record<string, number> = {};
+        const nextFlocks: Record<string, number> = {};
+        for (const row of data) {
+          const d = (row.data ?? {}) as { chat_id?: string; flock_id?: string };
+          if (d.chat_id) nextChats[d.chat_id] = (nextChats[d.chat_id] ?? 0) + 1;
+          else if (d.flock_id) nextFlocks[d.flock_id] = (nextFlocks[d.flock_id] ?? 0) + 1;
+        }
+        setUnreadByChat(nextChats);
+        setUnreadByFlock(nextFlocks);
+      } catch {
+        // ignore transient network errors
+      }
+    };
+
     const channel = supabase
       .channel(`chats-list:${userId}`)
       .on(
         'postgres_changes',
         {
-          event: 'INSERT',
+          event: '*',
           schema: 'public',
           table: 'notifications',
           filter: `user_id=eq.${userId}`,
         },
         (payload) => {
+          if (payload.eventType === 'UPDATE' || payload.eventType === 'DELETE') {
+            void syncUnreadBreakdown();
+            return;
+          }
           const row = payload.new as {
             kind?: string;
             body?: string;
@@ -185,7 +216,10 @@ export function ChatsListClient({
           if (chatId) {
             setChats((prev) => {
               const idx = prev.findIndex((c) => c.id === chatId);
-              if (idx === -1) return prev;
+              if (idx === -1) {
+                router.refresh();
+                return prev;
+              }
               const updated: ChatRow = {
                 ...prev[idx],
                 last: nextBody,
@@ -197,6 +231,10 @@ export function ChatsListClient({
               ...prev,
               [chatId]: (prev[chatId] ?? 0) + 1,
             }));
+            // Refresh in background so encrypted previews decrypt cleanly from real message body
+            if (nextBody.includes('Encrypted message')) {
+              router.refresh();
+            }
             return;
           }
 
@@ -226,7 +264,21 @@ export function ChatsListClient({
       )
       .subscribe();
 
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void syncUnreadBreakdown();
+        router.refresh();
+      }
+    };
+    const handleUnreadSync = () => {
+      void syncUnreadBreakdown();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('gistbird:unread-sync', handleUnreadSync);
+
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('gistbird:unread-sync', handleUnreadSync);
       supabase.removeChannel(channel);
     };
   }, [userId, router]);
@@ -630,6 +682,11 @@ export function ChatsListClient({
                   >
                     <Link
                       href={`/flock/${f.id}`}
+                      onClick={() => {
+                        if (unread > 0) {
+                          setUnreadByFlock((prev) => ({ ...prev, [f.id]: 0 }));
+                        }
+                      }}
                       className="flex items-center gap-3.5 px-4 py-3 transition-colors duration-150 hover:bg-surface-alt/40 active:bg-surface-alt/70"
                     >
                       <div className="relative flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full text-white shadow-xs" style={{ background: SCARF_HEX[f.scarf] }}>
@@ -720,6 +777,11 @@ export function ChatsListClient({
 
                     <Link
                       href={`/chat/${c.id}`}
+                      onClick={() => {
+                        if (unread > 0) {
+                          setUnreadByChat((prev) => ({ ...prev, [c.id]: 0 }));
+                        }
+                      }}
                       className="flex min-w-0 flex-1 items-center gap-3 py-0.5"
                     >
                       <div className="min-w-0 flex-1">

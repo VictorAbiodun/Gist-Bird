@@ -438,6 +438,31 @@ export function ChatThread({
       }).catch(() => { });
     };
 
+    const syncLatestMessages = async () => {
+      try {
+        const cutoffIso = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
+        const { data } = await supabase
+          .from('messages')
+          .select('*')
+          .eq('chat_id', chatId)
+          .gte('created_at', cutoffIso)
+          .order('id', { ascending: false })
+          .limit(250);
+        if (!data) return;
+        const fresh = (data as Message[]).slice().reverse();
+        const freshIds = new Set(fresh.map((m) => m.id));
+        const freshMineBodies = new Set(fresh.filter((m) => m.sender_id === me).map((m) => m.body));
+        setMessages((prev) => {
+          const inFlight = prev.filter(
+            (m) => m.id < 0 && !freshIds.has(m.id) && !freshMineBodies.has(m.body)
+          );
+          return [...fresh, ...inFlight];
+        });
+      } catch {
+        // ignore transient network errors
+      }
+    };
+
     const ch = supabase
       .channel(`chat:${chatId}`)
       .on(
@@ -554,12 +579,22 @@ export function ChatThread({
       .subscribe((status) => {
         if (status === 'SUBSCRIBED') {
           dispatchRead();
+          void syncLatestMessages();
         }
       });
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void syncLatestMessages();
+        dispatchRead();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
 
     channelRef.current = ch;
 
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
       channelRef.current = null;
       if (clearOtherTypingTimerRef.current) clearTimeout(clearOtherTypingTimerRef.current);
       if (stopTypingTimerRef.current) clearTimeout(stopTypingTimerRef.current);

@@ -128,6 +128,31 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
   // Live Realtime messages & typing indicators
   useEffect(() => {
     const supabase = createClient();
+    const syncLatestFlockMessages = async () => {
+      try {
+        const cutoffIso = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
+        const { data } = await supabase
+          .from('flock_messages')
+          .select('*')
+          .eq('flock_id', detail.id)
+          .gte('created_at', cutoffIso)
+          .order('id', { ascending: false })
+          .limit(250);
+        if (!data) return;
+        const fresh = (data as FlockMessage[]).slice().reverse();
+        const freshIds = new Set(fresh.map((m) => m.id));
+        const freshMineBodies = new Set(fresh.filter((m) => m.sender_id === detail.me).map((m) => m.body));
+        setMessages((prev) => {
+          const inFlight = prev.filter(
+            (m) => m.id < 0 && !freshIds.has(m.id) && !freshMineBodies.has(m.body)
+          );
+          return [...fresh, ...inFlight];
+        });
+      } catch {
+        // ignore transient network errors
+      }
+    };
+
     const ch = supabase
       .channel(`flock:${detail.id}`)
       .on(
@@ -175,10 +200,25 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
           return next;
         });
       })
-      .subscribe();
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+          void syncLatestFlockMessages();
+        }
+      });
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void syncLatestFlockMessages();
+        markFlockRead(detail.id)
+          .then(() => window.dispatchEvent(new Event('gistbird:unread-sync')))
+          .catch(() => {});
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
 
     channelRef.current = ch;
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
       channelRef.current = null;
       supabase.removeChannel(ch);
     };

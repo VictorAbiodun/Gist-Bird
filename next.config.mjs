@@ -6,7 +6,7 @@ const nextConfig = {
       bodySizeLimit: '10mb',
     },
     staleTimes: {
-      dynamic: 60,
+      dynamic: 0,
       static: 180,
     },
   },

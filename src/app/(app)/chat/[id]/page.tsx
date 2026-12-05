@@ -5,6 +5,8 @@ import { ChatThread } from '@/components/ChatThread';
 import { MESSAGE_TTL_MS } from '@/lib/security';
 import type { Message } from '@/lib/types';
 
+export const dynamic = 'force-dynamic';
+
 export default async function ChatPage({ params }: { params: { id: string } }) {
   const chat = await getChat(params.id);
   if (!chat) notFound();

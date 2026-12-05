@@ -55,7 +55,7 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
     return list.map((u) => ({
       value: u.name,
       label: u.name,
-      sublabel: u.shortName,
+      sublabel: u.type ? `${u.shortName} · ${u.type}` : u.shortName,
       icon: <UniversityLogo university={u} size={20} />,
     }));
   }, [uniSearch]);
@@ -234,11 +234,11 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
                 ? 'Which university did you graduate from?'
                 : 'Which university are you in?'}
             </h1>
-            <p className="text-muted">Scroll through Nigerian universities or search to pick yours.</p>
+            <p className="text-muted">Scroll through Nigerian universities, polytechnics, and colleges or search yours.</p>
             <input
               value={uniSearch}
               onChange={(e) => setUniSearch(e.target.value)}
-              placeholder="Search university (e.g. Redeemer's, Covenant, UNILAG)…"
+              placeholder="Search school (e.g. UNILAG, YABATECH, FCE)…"
               className={`${inputCls()} h-[46px] text-[14px]`}
             />
             {uniOptions.length > 0 ? (

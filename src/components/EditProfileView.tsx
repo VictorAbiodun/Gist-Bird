@@ -54,7 +54,7 @@ export function EditProfileView({ profile }: { profile: Profile }) {
     return list.map((u) => ({
       value: u.name,
       label: u.name,
-      sublabel: u.shortName,
+      sublabel: u.type ? `${u.shortName} · ${u.type}` : u.shortName,
       icon: <UniversityLogo university={u} size={20} />,
     }));
   }, [uniQuery]);
@@ -488,7 +488,7 @@ export function EditProfileView({ profile }: { profile: Profile }) {
                 <input
                   value={uniQuery}
                   onChange={(e) => setUniQuery(e.target.value)}
-                  placeholder="Search Nigerian university…"
+                  placeholder="Search university, polytechnic, or college…"
                   className={`${inputCls()} h-[44px] text-[14px]`}
                 />
                 {uniOptions.length > 0 ? (

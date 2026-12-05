@@ -1,390 +1,23 @@
 [
   {
-    "id": "abubakar-tafawa-balewa-university-bauchi",
-    "name": "Abubakar Tafawa Balewa University, Bauchi",
-    "shortName": "ATBU",
-    "ownership": "Federal",
-    "web": "http://www.atbu.edu.ng",
-    "year": "1988",
-    "logoUrl": "/crests/narr/ATBU.jpg"
-  },
-  {
-    "id": "ahmadu-bello-university-zaria",
-    "name": "Ahmadu Bello University, Zaria",
-    "shortName": "ABU",
-    "ownership": "Federal",
-    "web": "http://www.abu.edu.ng",
-    "year": "1962",
-    "logoUrl": "/crests/narr/ABU.jpg"
-  },
-  {
-    "id": "bayero-university-kano",
-    "name": "Bayero University, Kano",
-    "shortName": "BUK",
-    "ownership": "Federal",
-    "web": "http://www.buk.edu.ng",
-    "year": "1975",
-    "logoUrl": "/crests/narr/BUK.jpg"
-  },
-  {
-    "id": "federal-university-gashua-yobe",
-    "name": "Federal University Gashua, Yobe",
-    "shortName": "FUGA",
-    "ownership": "Federal",
-    "web": "http://www.fugashua.edu.ng",
-    "year": "2013",
-    "logoUrl": "/crests/narr/FUGA.jpg"
-  },
-  {
-    "id": "federal-university-of-petroleum-resources-effurun",
-    "name": "Federal University of Petroleum Resources, Effurun",
-    "shortName": "FUPRE",
-    "ownership": "Federal",
-    "web": "http://www.fupre.edu.ng",
-    "year": "2007",
-    "logoUrl": "/crests/narr/FUPRE.jpg"
-  },
-  {
-    "id": "federal-university-of-technology-akure",
-    "name": "Federal University of Technology, Akure",
-    "shortName": "FUTA",
-    "ownership": "Federal",
-    "web": "http://www.futa.edu.ng",
-    "year": "1981",
-    "logoUrl": "/crests/narr/FUTA.jpg"
-  },
-  {
-    "id": "federal-university-of-technology-minna",
-    "name": "Federal University of Technology, Minna",
-    "shortName": "FUTMINNA",
-    "ownership": "Federal",
-    "web": "http://www.futminna.edu.ng",
-    "year": "1982",
-    "logoUrl": "/crests/narr/FUTMINNA.jpg"
-  },
-  {
-    "id": "federal-university-of-technology-owerri",
-    "name": "Federal University of Technology, Owerri",
-    "shortName": "FUTO",
-    "ownership": "Federal",
-    "web": "http://www.futo.edu.ng",
-    "year": "1980",
-    "logoUrl": "/crests/narr/FUTO.jpg"
-  },
-  {
-    "id": "federal-university-dutse-jigawa-state",
-    "name": "Federal University, Dutse, Jigawa State",
-    "shortName": "FUD",
-    "ownership": "Federal",
-    "web": "http://www.fud.edu.ng/",
-    "year": "2011",
-    "logoUrl": "/crests/narr/FUD.jpg"
-  },
-  {
-    "id": "federal-university-dutsin-ma-katsina",
-    "name": "Federal University, Dutsin-Ma, Katsina",
-    "shortName": "FUDMA",
-    "ownership": "Federal",
-    "web": "http://www.fudutsinma.edu.ng",
-    "year": "2011",
-    "logoUrl": "/crests/narr/FUDMA.jpg"
-  },
-  {
-    "id": "federal-university-kashere-gombe-state",
-    "name": "Federal University, Kashere, Gombe State",
-    "shortName": "FUK",
-    "ownership": "Federal",
-    "web": "http://www.fukashere.edu.ng",
-    "year": "2011",
-    "logoUrl": "/crests/narr/FUK.jpg"
-  },
-  {
-    "id": "federal-university-lafia-nasarawa-state",
-    "name": "Federal University, Lafia, Nasarawa State",
-    "shortName": "FULAFIA",
-    "ownership": "Federal",
-    "web": "http://www.fulafia.edu.ng",
-    "year": "2011",
-    "logoUrl": "/crests/narr/FULAFIA.jpg"
-  },
-  {
-    "id": "federal-university-lokoja-kogi-state",
-    "name": "Federal University, Lokoja, Kogi State",
-    "shortName": "FUL",
-    "ownership": "Federal",
-    "web": "http://www.fulokoja.edu.ng",
-    "year": "2011",
-    "logoUrl": "/crests/narr/FUL.jpg"
-  },
-  {
-    "id": "alex-ekwueme-university-ndufu-alike-ebonyi-state",
-    "name": "Alex Ekwueme University, Ndufu-Alike, Ebonyi State",
-    "shortName": "FUNAI",
-    "ownership": "Federal",
-    "web": "http://www.funai.edu.ng",
-    "year": "2011",
-    "logoUrl": "/crests/narr/FUNAI.jpg"
-  },
-  {
-    "id": "federal-university-otuoke-bayelsa",
-    "name": "Federal University, Otuoke, Bayelsa",
-    "shortName": "FUO",
-    "ownership": "Federal",
-    "web": "http://www.fuotuoke.edu.ng/",
-    "year": "2011",
-    "logoUrl": "/crests/narr/FUO.jpg"
-  },
-  {
-    "id": "federal-university-oye-ekiti-ekiti-state",
-    "name": "Federal University, Oye-Ekiti, Ekiti State",
-    "shortName": "FUOYE",
-    "ownership": "Federal",
-    "web": "http://www.fuoye.edu.ng/",
-    "year": "2011",
-    "logoUrl": "/crests/narr/FUOYE.jpg"
-  },
-  {
-    "id": "federal-university-wukari-taraba-state",
-    "name": "Federal University, Wukari, Taraba State",
-    "shortName": "FUWUKARI",
-    "ownership": "Federal",
-    "web": "http://www.fuwukari.edu.ng/",
-    "year": "2011",
-    "logoUrl": "/crests/narr/FUWUKARI.jpg"
-  },
-  {
-    "id": "federal-university-birnin-kebbi",
-    "name": "Federal University, Birnin Kebbi",
-    "shortName": "FUBK",
-    "ownership": "Federal",
-    "web": "http://www.fubk.edu.ng",
-    "year": "2013",
-    "logoUrl": "/crests/narr/FUBK.jpg"
-  },
-  {
-    "id": "federal-university-gusau-zamfara",
-    "name": "Federal University, Gusau Zamfara",
-    "shortName": "FUGUS",
-    "ownership": "Federal",
-    "web": "http://www.fugusau.edu.ng",
-    "year": "2013",
-    "logoUrl": "/crests/narr/FUGUS.jpg"
-  },
-  {
-    "id": "michael-okpara-university-of-agricultural-umudike",
-    "name": "Michael Okpara University of Agricultural Umudike",
-    "shortName": "MOUAU",
-    "ownership": "Federal",
-    "web": "http://www.mouau.edu.ng",
+    "id": "abdu-gusau-polytechnic-talata-mafara",
+    "name": "Abdu Gusau Polytechnic, Talata Mafara",
+    "shortName": "AGP",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "www.abdugusaupolymafara.com.ng/",
     "year": "1992",
-    "logoUrl": "/crests/narr/MOUAU.jpg"
+    "logoUrl": "/crests/narr/AGP.jpg"
   },
   {
-    "id": "modibbo-adama-university-of-technology-yola",
-    "name": "Modibbo Adama University of Technology, Yola",
-    "shortName": "MAUTECH",
-    "ownership": "Federal",
-    "web": "http://www.mautech.edu.ng",
-    "year": "1981",
-    "logoUrl": "/crests/narr/MAUTECH.jpg"
-  },
-  {
-    "id": "national-open-university-of-nigeria-lagos",
-    "name": "National Open University of Nigeria, Lagos",
-    "shortName": "NOUN",
-    "ownership": "Federal",
-    "web": "http://www.nou.edu.ng",
-    "year": "2002",
-    "logoUrl": "/crests/narr/NOUN.jpg"
-  },
-  {
-    "id": "nigeria-police-academy-wudil",
-    "name": "Nigeria Police Academy Wudil",
-    "shortName": "POLAC",
-    "ownership": "Federal",
-    "web": "http://polac.edu.ng/",
-    "year": "2013",
-    "logoUrl": "/crests/narr/POLAC.jpg"
-  },
-  {
-    "id": "nigerian-defence-academy-kaduna",
-    "name": "Nigerian Defence Academy Kaduna",
-    "shortName": "NDA",
-    "ownership": "Federal",
-    "web": "http://www.nda.edu.ng",
-    "year": "1985",
-    "logoUrl": "/crests/narr/NDA.jpg"
-  },
-  {
-    "id": "nnamdi-azikiwe-university-awka",
-    "name": "Nnamdi Azikiwe University, Awka",
-    "shortName": "UNIZIK",
-    "ownership": "Federal",
-    "web": "http://www.unizik.edu.ng",
+    "id": "abia-state-polytechnic-aba",
+    "name": "Abia State Polytechnic, Aba,",
+    "shortName": "ABIAPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "abiastatepolytechnic.edu.ng/",
     "year": "1992",
-    "logoUrl": "/crests/narr/UNIZIK.jpg"
-  },
-  {
-    "id": "obafemi-awolowo-university-ile-ife",
-    "name": "Obafemi Awolowo University,Ile-Ife",
-    "shortName": "OAU",
-    "ownership": "Federal",
-    "web": "http://www.oauife.edu.ng",
-    "year": "1962",
-    "logoUrl": "/crests/narr/OAU.jpg"
-  },
-  {
-    "id": "university-of-abuja-gwagwalada",
-    "name": "University of Abuja, Gwagwalada",
-    "shortName": "UNIABUJA",
-    "ownership": "Federal",
-    "web": "http://www.uniabuja.edu.ng",
-    "year": "1988",
-    "logoUrl": "/crests/narr/UNIABUJA.jpg"
-  },
-  {
-    "id": "federal-university-of-agriculture-abeokuta",
-    "name": "Federal University of Agriculture, Abeokuta",
-    "shortName": "FUNAAB",
-    "ownership": "Federal",
-    "web": "http://www.unaab.edu.ng",
-    "year": "1988",
-    "logoUrl": "/crests/narr/FUNAAB.jpg"
-  },
-  {
-    "id": "university-of-agriculture-makurdi",
-    "name": "University of Agriculture, Makurdi",
-    "shortName": "UAM",
-    "ownership": "Federal",
-    "web": "http://www.uam.edu.ng",
-    "year": "1988",
-    "logoUrl": "/crests/narr/UAM.jpg"
-  },
-  {
-    "id": "university-of-benin",
-    "name": "University of Benin",
-    "shortName": "UNIBEN",
-    "ownership": "Federal",
-    "web": "http://www.uniben.edu.ng",
-    "year": "1970",
-    "logoUrl": "/crests/narr/UNIBEN.jpg"
-  },
-  {
-    "id": "university-of-calabar",
-    "name": "University of Calabar",
-    "shortName": "UNICAL",
-    "ownership": "Federal",
-    "web": "http://www.unical.edu.ng",
-    "year": "1975",
-    "logoUrl": "/crests/narr/UNICAL.jpg"
-  },
-  {
-    "id": "university-of-ibadan",
-    "name": "University of Ibadan",
-    "shortName": "UI",
-    "ownership": "Federal",
-    "web": "http://www.ui.edu.ng",
-    "year": "1948",
-    "logoUrl": "/crests/narr/UI.jpg"
-  },
-  {
-    "id": "university-of-ilorin",
-    "name": "University of Ilorin",
-    "shortName": "UIL",
-    "ownership": "Federal",
-    "web": "http://www.unilorin.edu.ng",
-    "year": "1975",
-    "logoUrl": "/crests/narr/UIL.jpg"
-  },
-  {
-    "id": "university-of-jos",
-    "name": "University of Jos",
-    "shortName": "UNIJOS",
-    "ownership": "Federal",
-    "web": "http://www.unijos.edu.ng",
-    "year": "1975",
-    "logoUrl": "/crests/narr/UNIJOS.jpg"
-  },
-  {
-    "id": "university-of-lagos",
-    "name": "University of Lagos",
-    "shortName": "UNILAG",
-    "ownership": "Federal",
-    "web": "http://www.unilag.edu.ng",
-    "year": "1962",
-    "logoUrl": "/crests/narr/UNILAG.jpg"
-  },
-  {
-    "id": "university-of-maiduguri",
-    "name": "University of Maiduguri",
-    "shortName": "UNIMAID",
-    "ownership": "Federal",
-    "web": "http://www.unimaid.edu.ng",
-    "year": "1975",
-    "logoUrl": "/crests/narr/UNIMAID.jpg"
-  },
-  {
-    "id": "university-of-nigeria-nsukka",
-    "name": "University of Nigeria, Nsukka",
-    "shortName": "UNN",
-    "ownership": "Federal",
-    "web": "http://www.unn.edu.ng",
-    "year": "1960",
-    "logoUrl": "/crests/narr/UNN.jpg"
-  },
-  {
-    "id": "university-of-port-harcourt",
-    "name": "University of Port-Harcourt",
-    "shortName": "UNIPORT",
-    "ownership": "Federal",
-    "web": "http://www.uniport.edu.ng",
-    "year": "1975",
-    "logoUrl": "/crests/narr/UNIPORT.jpg"
-  },
-  {
-    "id": "university-of-uyo",
-    "name": "University of Uyo",
-    "shortName": "UNIUYO",
-    "ownership": "Federal",
-    "web": "http://www.uniuyo.edu.ng",
-    "year": "1991",
-    "logoUrl": "/crests/narr/UNIUYO.jpg"
-  },
-  {
-    "id": "usumanu-danfodiyo-university",
-    "name": "Usumanu Danfodiyo University",
-    "shortName": "UDU",
-    "ownership": "Federal",
-    "web": "http://www.udusok.edu.ng",
-    "year": "1975",
-    "logoUrl": "/crests/narr/UDU.jpg"
-  },
-  {
-    "id": "nigerian-maritime-university-okerenkoko-delta-state",
-    "name": "Nigerian Maritime University Okerenkoko, Delta State",
-    "shortName": "NMU",
-    "ownership": "Federal",
-    "web": "",
-    "year": "2018",
-    "logoUrl": "/crests/narr/NMU.jpg"
-  },
-  {
-    "id": "air-force-institute-of-technology-kaduna",
-    "name": "Air Force Institute of Technology, Kaduna",
-    "shortName": "AFIT",
-    "ownership": "Federal",
-    "web": "https://afit.edu.ng",
-    "year": "2018",
-    "logoUrl": "/crests/narr/AFIT.jpg"
-  },
-  {
-    "id": "nigerian-army-university-biu",
-    "name": "Nigerian Army University Biu",
-    "shortName": "NAUB",
-    "ownership": "Federal",
-    "web": "https://naub.edu.ng/",
-    "year": "2018",
-    "logoUrl": "/crests/narr/NAUB.jpg"
+    "logoUrl": "/crests/narr/ABIAPOLY.jpg"
   },
   {
     "id": "abia-state-university-uturu",
@@ -393,421 +26,38 @@
     "ownership": "State",
     "web": "http://www.absu.edu.ng",
     "year": "1981",
-    "logoUrl": "/crests/narr/ABSU.jpg"
+    "logoUrl": "/crests/narr/ABSU.jpg",
+    "type": "University"
   },
   {
-    "id": "adamawa-state-university-mubi",
-    "name": "Adamawa State University Mubi",
-    "shortName": "ADSU",
+    "id": "abraham-adesanya-polytechnic-dogbolu-akanran-ibadan-road-atikori-ijebu-igbo",
+    "name": "Abraham Adesanya Polytechnic, Dogbolu/Akanran Ibadan Road, Atikori, Ijebu Igbo,",
+    "shortName": "ZACAS",
+    "type": "Polytechnic",
     "ownership": "State",
-    "web": "http://www.adsu.edu.ng",
-    "year": "2002",
-    "logoUrl": "/crests/narr/ADSU.jpg"
-  },
-  {
-    "id": "adekunle-ajasin-university-akungba",
-    "name": "Adekunle Ajasin University, Akungba",
-    "shortName": "AAUA",
-    "ownership": "State",
-    "web": "http://www.aaua.edu.ng",
-    "year": "1999",
-    "logoUrl": "/crests/narr/AAUA.jpg"
-  },
-  {
-    "id": "akwa-ibom-state-university-ikot-akpaden",
-    "name": "Akwa Ibom State University, Ikot Akpaden",
-    "shortName": "AKSU",
-    "ownership": "State",
-    "web": "http://www.aksu.edu.ng",
-    "year": "2010",
-    "logoUrl": "/crests/narr/AKSU.jpg"
-  },
-  {
-    "id": "ambrose-alli-university-ekpoma",
-    "name": "Ambrose Alli University, Ekpoma",
-    "shortName": "AAU",
-    "ownership": "State",
-    "web": "http://www.aauekpoma.edu.ng",
-    "year": "1980",
-    "logoUrl": "/crests/narr/AAU.jpg"
-  },
-  {
-    "id": "chukwuemeka-odumegwu-ojukwu-university-uli",
-    "name": "Chukwuemeka Odumegwu Ojukwu University, Uli",
-    "shortName": "COOU",
-    "ownership": "State",
-    "web": "http://coou.edu.ng/",
-    "year": "2000",
-    "logoUrl": "/crests/narr/COOU.jpg"
-  },
-  {
-    "id": "bauchi-state-university-gadau",
-    "name": "Bauchi State University, Gadau",
-    "shortName": "BASUG",
-    "ownership": "State",
-    "web": "http://www.basug.edu.ng",
-    "year": "2011",
-    "logoUrl": "/crests/narr/BASUG.jpg"
-  },
-  {
-    "id": "benue-state-university-makurdi",
-    "name": "Benue State University, Makurdi",
-    "shortName": "BSU",
-    "ownership": "State",
-    "web": "http://www.bsum.edu.ng",
-    "year": "1992",
-    "logoUrl": "/crests/narr/BSU.jpg"
-  },
-  {
-    "id": "yobe-state-university-damaturu",
-    "name": "Yobe State University, Damaturu",
-    "shortName": "YSU",
-    "ownership": "State",
-    "web": "http://www.ysu.edu.ng",
-    "year": "2006",
-    "logoUrl": "/crests/narr/YSU.jpg"
-  },
-  {
-    "id": "cross-river-state-university-of-technology-calabar",
-    "name": "Cross River State University of Technology, Calabar",
-    "shortName": "CRUTECH",
-    "ownership": "State",
-    "web": "http://www.crutech.edu.ng",
+    "web": "www.zacas.com.ng/",
     "year": "2004",
-    "logoUrl": "/crests/narr/CRUTECH.jpg"
+    "logoUrl": "/crests/narr/ZACAS.jpg"
   },
   {
-    "id": "delta-state-university-abraka",
-    "name": "Delta State University Abraka",
-    "shortName": "DELSU",
-    "ownership": "State",
-    "web": "http://www.delsu.edu.ng",
-    "year": "1992",
-    "logoUrl": "/crests/narr/DELSU.jpg"
+    "id": "abubakar-tafawa-balewa-university-bauchi",
+    "name": "Abubakar Tafawa Balewa University, Bauchi",
+    "shortName": "ATBU",
+    "ownership": "Federal",
+    "web": "http://www.atbu.edu.ng",
+    "year": "1988",
+    "logoUrl": "/crests/narr/ATBU.jpg",
+    "type": "University"
   },
   {
-    "id": "ebonyi-state-university-abakaliki",
-    "name": "Ebonyi State University, Abakaliki",
-    "shortName": "EBSU",
+    "id": "abubakar-tatari-ali-polytechnic-bauchi",
+    "name": "Abubakar Tatari Ali Polytechnic, Bauchi,",
+    "shortName": "ATAPOLY",
+    "type": "Polytechnic",
     "ownership": "State",
-    "web": "http://www.ebsu.edu.ng",
-    "year": "2000",
-    "logoUrl": "/crests/narr/EBSU.jpg"
-  },
-  {
-    "id": "ekiti-state-university",
-    "name": "Ekiti State University",
-    "shortName": "EKSU",
-    "ownership": "State",
-    "web": "http://www.eksu.edu.ng",
-    "year": "1982",
-    "logoUrl": "/crests/narr/EKSU.jpg"
-  },
-  {
-    "id": "enugu-state-university-of-science-and-technology-enugu",
-    "name": "Enugu State University of Science and Technology, Enugu",
-    "shortName": "ESUT",
-    "ownership": "State",
-    "web": "http://www.esut.edu.ng",
-    "year": "1982",
-    "logoUrl": "/crests/narr/ESUT.jpg"
-  },
-  {
-    "id": "gombe-state-univeristy-gombe",
-    "name": "Gombe State Univeristy, Gombe",
-    "shortName": "GSU",
-    "ownership": "State",
-    "web": "http://www.gomsu.org",
-    "year": "2004",
-    "logoUrl": "/crests/narr/GSU.jpg"
-  },
-  {
-    "id": "ibrahim-badamasi-babangida-university-lapai",
-    "name": "Ibrahim Badamasi Babangida University, Lapai",
-    "shortName": "IBBU",
-    "ownership": "State",
-    "web": "http://www.ibbu.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/IBBU.jpg"
-  },
-  {
-    "id": "ignatius-ajuru-university-of-education-rumuolumeni",
-    "name": "Ignatius Ajuru University of Education,Rumuolumeni",
-    "shortName": "IAUE",
-    "ownership": "State",
-    "web": "http://www.iaue.edu.ng",
-    "year": "2010",
-    "logoUrl": "/crests/narr/IAUE.jpg"
-  },
-  {
-    "id": "imo-state-university-owerri",
-    "name": "Imo State University, Owerri",
-    "shortName": "IMSU",
-    "ownership": "State",
-    "web": "http://www.imsu.edu.ng",
-    "year": "1992",
-    "logoUrl": "/crests/narr/IMSU.jpg"
-  },
-  {
-    "id": "sule-lamido-university-kafin-hausa-jigawa",
-    "name": "Sule Lamido University, Kafin Hausa, Jigawa",
-    "shortName": "SLU",
-    "ownership": "State",
-    "web": "http://www.slu.edu.ng",
-    "year": "2013",
-    "logoUrl": "/crests/narr/SLU.jpg"
-  },
-  {
-    "id": "kaduna-state-university-kaduna",
-    "name": "Kaduna State University, Kaduna",
-    "shortName": "KASU",
-    "ownership": "State",
-    "web": "http://www.kasu.edu.ng",
-    "year": "2004",
-    "logoUrl": "/crests/narr/KASU.jpg"
-  },
-  {
-    "id": "kano-university-of-science-technology-wudil",
-    "name": "Kano University of Science & Technology, Wudil",
-    "shortName": "KUT",
-    "ownership": "State",
-    "web": "http://www.kustportal.edu.ng",
-    "year": "2000",
-    "logoUrl": "/crests/narr/KUT.jpg"
-  },
-  {
-    "id": "kebbi-state-university-of-science-and-technology-aliero",
-    "name": "Kebbi State University of Science and Technology, Aliero",
-    "shortName": "KSUSTA",
-    "ownership": "State",
-    "web": "http://www.ksusta.edu.ng",
-    "year": "2006",
-    "logoUrl": "/crests/narr/KSUSTA.jpg"
-  },
-  {
-    "id": "kogi-state-university-anyigba",
-    "name": "Kogi State University Anyigba",
-    "shortName": "KSU",
-    "ownership": "State",
-    "web": "http://www.ksu.edu.ng",
-    "year": "1999",
-    "logoUrl": "/crests/narr/KSU.jpg"
-  },
-  {
-    "id": "kwara-state-university-ilorin",
-    "name": "Kwara State University, Ilorin",
-    "shortName": "KWASU",
-    "ownership": "State",
-    "web": "http://www.kwasu.edu.ng",
-    "year": "2009",
-    "logoUrl": "/crests/narr/KWASU.jpg"
-  },
-  {
-    "id": "ladoke-akintola-university-of-technology-ogbomoso",
-    "name": "Ladoke Akintola University of Technology, Ogbomoso",
-    "shortName": "LAUTECH",
-    "ownership": "State",
-    "web": "http://www.lautech.edu.ng",
-    "year": "1990",
-    "logoUrl": "/crests/narr/LAUTECH.jpg"
-  },
-  {
-    "id": "ondo-state-university-of-science-and-technology-okitipupa",
-    "name": "Ondo State University of Science and Technology Okitipupa",
-    "shortName": "OSUSTECH",
-    "ownership": "State",
-    "web": "http://www.osustech.edu.ng",
-    "year": "2008",
-    "logoUrl": "/crests/narr/OSUSTECH.jpg"
-  },
-  {
-    "id": "river-state-university",
-    "name": "River State University",
-    "shortName": "RSU",
-    "ownership": "State",
-    "web": "http://www.rsu.edu.ng",
-    "year": "1979",
-    "logoUrl": "/crests/narr/RSU.jpg"
-  },
-  {
-    "id": "olabisi-onabanjo-university-ago-iwoye",
-    "name": "Olabisi Onabanjo University, Ago Iwoye",
-    "shortName": "OSU",
-    "ownership": "State",
-    "web": "http://www.oouagoiwoye.edu.ng",
-    "year": "1982",
-    "logoUrl": "/crests/narr/OSU.jpg"
-  },
-  {
-    "id": "lagos-state-university-ojo",
-    "name": "Lagos State University, Ojo",
-    "shortName": "LASU",
-    "ownership": "State",
-    "web": "http://www.lasu.edu.ng",
-    "year": "1983",
-    "logoUrl": "/crests/narr/LASU.jpg"
-  },
-  {
-    "id": "niger-delta-university-yenagoa",
-    "name": "Niger Delta University Yenagoa",
-    "shortName": "NDU",
-    "ownership": "State",
-    "web": "http://www.ndu.edu.ng",
-    "year": "2000",
-    "logoUrl": "/crests/narr/NDU.jpg"
-  },
-  {
-    "id": "nasarawa-state-university-keffi",
-    "name": "Nasarawa State University Keffi",
-    "shortName": "NSUK",
-    "ownership": "State",
-    "web": "http://www.nsuk.edu.ng",
-    "year": "2002",
-    "logoUrl": "/crests/narr/NSUK.jpg"
-  },
-  {
-    "id": "plateau-state-university-bokkos",
-    "name": "Plateau State University Bokkos",
-    "shortName": "PLASU",
-    "ownership": "State",
-    "web": "http://www.plasu.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/PLASU.jpg"
-  },
-  {
-    "id": "tai-solarin-university-of-education-ijebu-ode",
-    "name": "Tai Solarin University of Education Ijebu Ode",
-    "shortName": "TASUED",
-    "ownership": "State",
-    "web": "http://www.tasued.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/TASUED.jpg"
-  },
-  {
-    "id": "umar-musa-yar-adua-university-katsina",
-    "name": "Umar Musa Yar' Adua University Katsina",
-    "shortName": "UMYU",
-    "ownership": "State",
-    "web": "http://www.umyu.edu.ng",
-    "year": "2006",
-    "logoUrl": "/crests/narr/UMYU.jpg"
-  },
-  {
-    "id": "osun-state-university-osogbo",
-    "name": "Osun State University Osogbo",
-    "shortName": "UNIOSUN",
-    "ownership": "State",
-    "web": "http://www.uniosun.edu.ng",
-    "year": "2006",
-    "logoUrl": "/crests/narr/UNIOSUN.jpg"
-  },
-  {
-    "id": "taraba-state-university-jalingo",
-    "name": "Taraba State University, Jalingo",
-    "shortName": "TSU",
-    "ownership": "State",
-    "web": "http://www.tsuniversity.edu.ng",
-    "year": "2008",
-    "logoUrl": "/crests/narr/TSU.jpg"
-  },
-  {
-    "id": "sokoto-state-university",
-    "name": "Sokoto State University",
-    "shortName": "SSU",
-    "ownership": "State",
-    "web": "http://www.ssu.edu.ng",
-    "year": "2009",
-    "logoUrl": "/crests/narr/SSU.jpg"
-  },
-  {
-    "id": "yusuf-maitama-sule-university-kano",
-    "name": "Yusuf Maitama Sule University Kano",
-    "shortName": "YUMSUK",
-    "ownership": "State",
-    "web": "http://www.nwu.edu.ng",
-    "year": "2012",
-    "logoUrl": "/crests/narr/YUMSUK.jpg"
-  },
-  {
-    "id": "oyo-state-technical-university-ibadan",
-    "name": "Oyo State Technical University Ibadan",
-    "shortName": "TECH-U",
-    "ownership": "State",
-    "web": "https://tech-u.edu.ng/",
-    "year": "2012",
-    "logoUrl": "/crests/narr/TECH-U.jpg"
-  },
-  {
-    "id": "ondo-state-university-of-medical-sciences",
-    "name": "Ondo State University of Medical Sciences",
-    "shortName": "UNIMED",
-    "ownership": "State",
-    "web": "http://www.unimed.edu.ng",
-    "year": "2015",
-    "logoUrl": "/crests/narr/UNIMED.jpg"
-  },
-  {
-    "id": "edo-university-iyamo",
-    "name": "Edo University Iyamo",
-    "shortName": "EUI",
-    "ownership": "State",
-    "web": "http://www.edouniversity.edu.ng/",
-    "year": "2016",
-    "logoUrl": "/crests/narr/EUI.jpg"
-  },
-  {
-    "id": "eastern-palm-university-ogboko-imo-state",
-    "name": "Eastern Palm University Ogboko, Imo State",
-    "shortName": "EPU",
-    "ownership": "State",
-    "web": "https://www.epu.edu.ng/",
-    "year": "2016",
-    "logoUrl": "/crests/narr/EPU.jpg"
-  },
-  {
-    "id": "university-of-africa-toru-orua-bayelsa-state",
-    "name": "University of Africa Toru Orua, Bayelsa State",
-    "shortName": "UAT",
-    "ownership": "State",
-    "web": "https://www.uat.edu.ng/public/",
-    "year": "2016",
-    "logoUrl": "/crests/narr/UAT.jpg"
-  },
-  {
-    "id": "bornu-state-university-maiduguri",
-    "name": "Bornu State University, Maiduguri",
-    "shortName": "BSUMAID",
-    "ownership": "State",
-    "web": "https://www.bosu.edu.ng",
-    "year": "2016",
-    "logoUrl": "/crests/narr/BSUMAID.jpg"
-  },
-  {
-    "id": "moshood-abiola-university-of-science-and-technology-abeokuta",
-    "name": "Moshood Abiola University of Science and Technology Abeokuta",
-    "shortName": "MAUSTECH",
-    "ownership": "State",
-    "web": "https://www.mapoly.edu.ng",
-    "year": "2017",
-    "logoUrl": "/crests/narr/MAUSTECH.jpg"
-  },
-  {
-    "id": "gombe-state-university-of-science-and-technology",
-    "name": "Gombe State University of Science and Technology",
-    "shortName": "GSUST",
-    "ownership": "State",
-    "web": "https://www.gsu.edu.ng",
-    "year": "2017",
-    "logoUrl": "/crests/narr/GSUST.jpg"
-  },
-  {
-    "id": "zamfara-state-university",
-    "name": "Zamfara State University",
-    "shortName": "ZSU",
-    "ownership": "State",
-    "web": "",
-    "year": "2018",
-    "logoUrl": "/crests/narr/ZSU.jpg"
+    "web": "atapoly-bauchi.edu.ng",
+    "year": "1988",
+    "logoUrl": "/crests/narr/ATAPOLY.jpg"
   },
   {
     "id": "achievers-university-owo",
@@ -816,7 +66,54 @@
     "ownership": "Private",
     "web": "http://www.achievers.edu.ng",
     "year": "2007",
-    "logoUrl": "/crests/narr/AUO.jpg"
+    "logoUrl": "/crests/narr/AUO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "adamawa-state-college-of-education-hong",
+    "name": "Adamawa State College of Education, Hong",
+    "shortName": "ADSCOEH",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/ADSCOEH.jpg"
+  },
+  {
+    "id": "adamawa-state-polytechnic-yola",
+    "name": "Adamawa State Polytechnic, Yola,",
+    "shortName": "AD-POL",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "https://adamawastatepoly.edu.ng/",
+    "year": "1991",
+    "logoUrl": "/crests/narr/AD-POL.jpg"
+  },
+  {
+    "id": "adamawa-state-university-mubi",
+    "name": "Adamawa State University Mubi",
+    "shortName": "ADSU",
+    "ownership": "State",
+    "web": "http://www.adsu.edu.ng",
+    "year": "2002",
+    "logoUrl": "/crests/narr/ADSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "adamu-augie-college-of-education-argungu",
+    "name": "Adamu Augie College of Education, Argungu",
+    "shortName": "ADACOED",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/ADACOED.jpg"
+  },
+  {
+    "id": "adekunle-ajasin-university-akungba",
+    "name": "Adekunle Ajasin University, Akungba",
+    "shortName": "AAUA",
+    "ownership": "State",
+    "web": "http://www.aaua.edu.ng",
+    "year": "1999",
+    "logoUrl": "/crests/narr/AAUA.jpg",
+    "type": "University"
   },
   {
     "id": "adeleke-university-ede",
@@ -825,601 +122,25 @@
     "ownership": "Private",
     "web": "http://www.adelekeuniversity.edu.ng",
     "year": "2011",
-    "logoUrl": "/crests/narr/AUE.jpg"
-  },
-  {
-    "id": "afe-babalola-university-ado-ekiti-ekiti-state",
-    "name": "Afe Babalola University, Ado-Ekiti - Ekiti State",
-    "shortName": "ABUAD",
-    "ownership": "Private",
-    "web": "http://www.abuad.edu.ng",
-    "year": "2009",
-    "logoUrl": "/crests/narr/ABUAD.jpg"
-  },
-  {
-    "id": "african-university-of-science-technology-abuja",
-    "name": "African University of Science & Technology, Abuja",
-    "shortName": "AUST",
-    "ownership": "Private",
-    "web": "http://aust.edu.ng",
-    "year": "2007",
-    "logoUrl": "/crests/narr/AUST.jpg"
-  },
-  {
-    "id": "ajayi-crowther-university-ibadan",
-    "name": "Ajayi Crowther University, Ibadan",
-    "shortName": "ACU",
-    "ownership": "Private",
-    "web": "http://www.acu.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/ACU.jpg"
-  },
-  {
-    "id": "al-hikmah-university-ilorin",
-    "name": "Al-Hikmah University, Ilorin",
-    "shortName": "HUI",
-    "ownership": "Private",
-    "web": "https://www.alhikmah.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/HUI.jpg"
-  },
-  {
-    "id": "al-qalam-university-katsina",
-    "name": "Al-Qalam University, Katsina",
-    "shortName": "AUK",
-    "ownership": "Private",
-    "web": "http://www.auk.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/AUK.jpg"
-  },
-  {
-    "id": "american-university-of-nigeria-yola",
-    "name": "American University of Nigeria, Yola",
-    "shortName": "AUN",
-    "ownership": "Private",
-    "web": "http://www.aun.edu.ng",
-    "year": "2003",
-    "logoUrl": "/crests/narr/AUN.jpg"
-  },
-  {
-    "id": "augustine-university",
-    "name": "Augustine University",
-    "shortName": "AUI",
-    "ownership": "Private",
-    "web": "http://www.augustineuniversity.edu.ng/",
-    "year": "2015",
-    "logoUrl": "/crests/narr/AUI.jpg"
-  },
-  {
-    "id": "babcock-university-ilishan-remo",
-    "name": "Babcock University,Ilishan-Remo",
-    "shortName": "BABCOCK",
-    "ownership": "Private",
-    "web": "http://www.babcock.edu.ng",
-    "year": "1999",
-    "logoUrl": "/crests/narr/BABCOCK.jpg"
-  },
-  {
-    "id": "baze-university",
-    "name": "Baze University",
-    "shortName": "BAZE",
-    "ownership": "Private",
-    "web": "http://www.bazeuniversity.edu.ng",
-    "year": "2011",
-    "logoUrl": "/crests/narr/BAZE.jpg"
-  },
-  {
-    "id": "bells-university-of-technology-otta",
-    "name": "Bells University of Technology, Otta",
-    "shortName": "BUT",
-    "ownership": "Private",
-    "web": "http://www.bellsuniversity.org",
-    "year": "2005",
-    "logoUrl": "/crests/narr/BUT.jpg"
-  },
-  {
-    "id": "benson-idahosa-university-benin-city",
-    "name": "Benson Idahosa University, Benin City",
-    "shortName": "BIU",
-    "ownership": "Private",
-    "web": "http://www.idahosauniversity.com",
-    "year": "2002",
-    "logoUrl": "/crests/narr/BIU.jpg"
-  },
-  {
-    "id": "bingham-university-new-karu",
-    "name": "Bingham University, New Karu",
-    "shortName": "BHU",
-    "ownership": "Private",
-    "web": "http://www.binghamuni.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/BHU.jpg"
-  },
-  {
-    "id": "bowen-university-iwo",
-    "name": "Bowen University, Iwo",
-    "shortName": "BOWEN",
-    "ownership": "Private",
-    "web": "http://www.bowenuniversity-edu.org",
-    "year": "2001",
-    "logoUrl": "/crests/narr/BOWEN.jpg"
-  },
-  {
-    "id": "caleb-university-lagos",
-    "name": "Caleb University, Lagos",
-    "shortName": "CUL",
-    "ownership": "Private",
-    "web": "http://www.calebuniversity.edu.ng",
-    "year": "2007",
-    "logoUrl": "/crests/narr/CUL.jpg"
-  },
-  {
-    "id": "caritas-university-enugu",
-    "name": "Caritas University, Enugu",
-    "shortName": "CAU",
-    "ownership": "Private",
-    "web": "http://www.caritasuni.edu.ng/",
-    "year": "2005",
-    "logoUrl": "/crests/narr/CAU.jpg"
-  },
-  {
-    "id": "chrisland-university",
-    "name": "Chrisland University",
-    "shortName": "CHRISLAND",
-    "ownership": "Private",
-    "web": "http://www.chrislanduniversity.edu.ng",
-    "year": "2015",
-    "logoUrl": "/crests/narr/CHRISLAND.jpg"
-  },
-  {
-    "id": "covenant-university-ota",
-    "name": "Covenant University Ota",
-    "shortName": "CUOTA",
-    "ownership": "Private",
-    "web": "http://www.covenantuniversity.edu.ng/",
-    "year": "2002",
-    "logoUrl": "/crests/narr/CUOTA.jpg"
-  },
-  {
-    "id": "crawford-university-igbesa",
-    "name": "Crawford University Igbesa",
-    "shortName": "CUI",
-    "ownership": "Private",
-    "web": "http://www.crawforduniversity.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/CUI.jpg"
-  },
-  {
-    "id": "crescent-university",
-    "name": "Crescent University",
-    "shortName": "CUAB",
-    "ownership": "Private",
-    "web": "http://www.crescent-university.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/CUAB.jpg"
-  },
-  {
-    "id": "edwin-clark-university-kaigbodo",
-    "name": "Edwin Clark University, Kaigbodo",
-    "shortName": "ECU",
-    "ownership": "Private",
-    "web": "http://www.edwinclarkuniversity.edu.ng/",
-    "year": "2015",
-    "logoUrl": "/crests/narr/ECU.jpg"
-  },
-  {
-    "id": "elizade-university-ilara-mokin",
-    "name": "Elizade University, Ilara-Mokin",
-    "shortName": "EUI",
-    "ownership": "Private",
-    "web": "http://www.elizadeuniversity.edu.ng",
-    "year": "2012",
-    "logoUrl": "/crests/narr/EUI.jpg"
-  },
-  {
-    "id": "evangel-university-akaeze",
-    "name": "Evangel University, Akaeze",
-    "shortName": "EUA",
-    "ownership": "Private",
-    "web": "http://www.evangeluniversity.edu.ng",
-    "year": "2012",
-    "logoUrl": "/crests/narr/EUA.jpg"
-  },
-  {
-    "id": "fountain-unveristy-oshogbo",
-    "name": "Fountain Unveristy, Oshogbo",
-    "shortName": "FUO",
-    "ownership": "Private",
-    "web": "http://www.fountainuniversity.edu.ng",
-    "year": "2007",
-    "logoUrl": "/crests/narr/FUO.jpg"
-  },
-  {
-    "id": "godfrey-okoye-university-ugwuomu-nike-enugu-state",
-    "name": "Godfrey Okoye University, Ugwuomu-Nike - Enugu State",
-    "shortName": "GOU",
-    "ownership": "Private",
-    "web": "http://www.gouni.edu.ng",
-    "year": "2009",
-    "logoUrl": "/crests/narr/GOU.jpg"
-  },
-  {
-    "id": "gregory-university-uturu",
-    "name": "Gregory University, Uturu",
-    "shortName": "GUU",
-    "ownership": "Private",
-    "web": "http://www.gregoryuniversity.com",
-    "year": "2012",
-    "logoUrl": "/crests/narr/GUU.jpg"
-  },
-  {
-    "id": "hallmark-university-ijebi-itele-ogun",
-    "name": "Hallmark University, Ijebi Itele, Ogun",
-    "shortName": "HU",
-    "ownership": "Private",
-    "web": "http://www.hallmark.edu.ng",
-    "year": "2015",
-    "logoUrl": "/crests/narr/HU.jpg"
-  },
-  {
-    "id": "hezekiah-university-umudi",
-    "name": "Hezekiah University, Umudi",
-    "shortName": "UNIHEZ",
-    "ownership": "Private",
-    "web": "http://hezekiah.edu.ng/",
-    "year": "2015",
-    "logoUrl": "/crests/narr/UNIHEZ.jpg"
-  },
-  {
-    "id": "igbinedion-university-okada",
-    "name": "Igbinedion University Okada",
-    "shortName": "IUO",
-    "ownership": "Private",
-    "web": "http://www.iuokada.edu.ng",
-    "year": "1999",
-    "logoUrl": "/crests/narr/IUO.jpg"
-  },
-  {
-    "id": "joseph-ayo-babalola-university-ikeji-arakeji",
-    "name": "Joseph Ayo Babalola University, Ikeji-Arakeji",
-    "shortName": "JABU",
-    "ownership": "Private",
-    "web": "http://www.jabu.edu.ng",
-    "year": "2006",
-    "logoUrl": "/crests/narr/JABU.jpg"
-  },
-  {
-    "id": "kings-university-ode-omu",
-    "name": "Kings University, Ode Omu",
-    "shortName": "UNIKINGS",
-    "ownership": "Private",
-    "web": "http://www.kingsuniversity.edu.ng/",
-    "year": "2015",
-    "logoUrl": "/crests/narr/UNIKINGS.jpg"
-  },
-  {
-    "id": "kwararafa-university-wukari",
-    "name": "Kwararafa University, Wukari",
-    "shortName": "KWU",
-    "ownership": "Private",
-    "web": "http://www.wukarijubileeuniversity.org",
-    "year": "2005",
-    "logoUrl": "/crests/narr/KWU.jpg"
-  },
-  {
-    "id": "landmark-university-omu-aran",
-    "name": "Landmark University, Omu-Aran.",
-    "shortName": "LMU",
-    "ownership": "Private",
-    "web": "http://www.lmu.edu.ng",
-    "year": "2011",
-    "logoUrl": "/crests/narr/LMU.jpg"
-  },
-  {
-    "id": "lead-city-university-ibadan",
-    "name": "Lead City University, Ibadan",
-    "shortName": "LCU",
-    "ownership": "Private",
-    "web": "http://www.lcu.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/LCU.jpg"
-  },
-  {
-    "id": "madonna-university-okija",
-    "name": "Madonna University, Okija",
-    "shortName": "MUO",
-    "ownership": "Private",
-    "web": "http://www.madonnauniversity.edu.ng",
-    "year": "1999",
-    "logoUrl": "/crests/narr/MUO.jpg"
-  },
-  {
-    "id": "mcpherson-university-seriki-sotayo-ajebo",
-    "name": "Mcpherson University, Seriki Sotayo, Ajebo",
-    "shortName": "MCU",
-    "ownership": "Private",
-    "web": "http://www.mcu.edu.ng",
-    "year": "2012",
-    "logoUrl": "/crests/narr/MCU.jpg"
-  },
-  {
-    "id": "micheal-cecilia-ibru-university",
-    "name": "Micheal & Cecilia Ibru University",
-    "shortName": "MCIU",
-    "ownership": "Private",
-    "web": "http://mciu.edu.ng/",
-    "year": "2015",
-    "logoUrl": "/crests/narr/MCIU.jpg"
-  },
-  {
-    "id": "mountain-top-university",
-    "name": "Mountain Top University",
-    "shortName": "MTU",
-    "ownership": "Private",
-    "web": "http://www.mountaintopuniversity.org/",
-    "year": "2015",
-    "logoUrl": "/crests/narr/MTU.jpg"
-  },
-  {
-    "id": "nile-university-of-nigeria-abuja",
-    "name": "Nile University of Nigeria, Abuja",
-    "shortName": "NTNU",
-    "ownership": "Private",
-    "web": "http://www.ntnu.edu.ng",
-    "year": "2009",
-    "logoUrl": "/crests/narr/NTNU.jpg"
-  },
-  {
-    "id": "novena-university-ogume",
-    "name": "Novena University, Ogume",
-    "shortName": "NUO",
-    "ownership": "Private",
-    "web": "http://www.novenauniversity.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/NUO.jpg"
-  },
-  {
-    "id": "obong-university-obong-ntak",
-    "name": "Obong University, Obong Ntak",
-    "shortName": "OUO",
-    "ownership": "Private",
-    "web": "http://www.obonguniversity.net",
-    "year": "2007",
-    "logoUrl": "/crests/narr/OUO.jpg"
-  },
-  {
-    "id": "oduduwa-university-ipetumodu-osun-state",
-    "name": "Oduduwa University, Ipetumodu - Osun State",
-    "shortName": "OUI",
-    "ownership": "Private",
-    "web": "http://www.oduduwauniversity.edu.ng",
-    "year": "2009",
-    "logoUrl": "/crests/narr/OUI.jpg"
-  },
-  {
-    "id": "pan-atlantic-university-lagos",
-    "name": "Pan-Atlantic University, Lagos",
-    "shortName": "PAU",
-    "ownership": "Private",
-    "web": "http://www.pau.edu.ng",
-    "year": "2002",
-    "logoUrl": "/crests/narr/PAU.jpg"
-  },
-  {
-    "id": "paul-university-awka-anambra-state",
-    "name": "Paul University, Awka - Anambra State",
-    "shortName": "PUA",
-    "ownership": "Private",
-    "web": "http://www.pauluniversity.edu.ng",
-    "year": "2009",
-    "logoUrl": "/crests/narr/PUA.jpg"
-  },
-  {
-    "id": "redeemer-s-university-ede",
-    "name": "Redeemer's University, Ede",
-    "shortName": "RUN",
-    "ownership": "Private",
-    "web": "http://www.run.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/RUN.jpg"
-  },
-  {
-    "id": "renaissance-university-enugu",
-    "name": "Renaissance University, Enugu",
-    "shortName": "RNU",
-    "ownership": "Private",
-    "web": "http://www.renaissanceuniversityng.com",
-    "year": "2005",
-    "logoUrl": "/crests/narr/RNU.jpg"
-  },
-  {
-    "id": "rhema-university-obeama-asa-rivers-state",
-    "name": "Rhema University, Obeama-Asa - Rivers State",
-    "shortName": "RURivers",
-    "ownership": "Private",
-    "web": "http://www.rhemauniversity.edu.ng",
-    "year": "2009",
-    "logoUrl": "/crests/narr/RURivers.jpg"
-  },
-  {
-    "id": "ritman-university-ikot-ekpene-akwa-ibom",
-    "name": "Ritman University, Ikot Ekpene, Akwa Ibom",
-    "shortName": "RU",
-    "ownership": "Private",
-    "web": "http://www.ritmanuniversity.edu.ng",
-    "year": "2015",
-    "logoUrl": "/crests/narr/RU.jpg"
-  },
-  {
-    "id": "salem-university-lokoja",
-    "name": "Salem University, Lokoja",
-    "shortName": "SU",
-    "ownership": "Private",
-    "web": "http://www.salemuniversity.org",
-    "year": "2007",
-    "logoUrl": "/crests/narr/SU.jpg"
-  },
-  {
-    "id": "samuel-adegboyega-university-ogwa",
-    "name": "Samuel Adegboyega University, Ogwa.",
-    "shortName": "SAU",
-    "ownership": "Private",
-    "web": "http://www.sau.edu.ng",
-    "year": "2011",
-    "logoUrl": "/crests/narr/SAU.jpg"
-  },
-  {
-    "id": "southwestern-university-oku-owa",
-    "name": "Southwestern University, Oku Owa",
-    "shortName": "SUNOGWA",
-    "ownership": "Private",
-    "web": "http://www.southwesternuniversity.edu.ng",
-    "year": "2012",
-    "logoUrl": "/crests/narr/SUNOGWA.jpg"
-  },
-  {
-    "id": "summit-university",
-    "name": "Summit University",
-    "shortName": "SUNO",
-    "ownership": "Private",
-    "web": "http://www.summituniversity.edu.ng",
-    "year": "2015",
-    "logoUrl": "/crests/narr/SUNO.jpg"
-  },
-  {
-    "id": "tansian-university-umunya",
-    "name": "Tansian University, Umunya",
-    "shortName": "TANU",
-    "ownership": "Private",
-    "web": "http://tansianuniversity.edu.ng/",
-    "year": "2007",
-    "logoUrl": "/crests/narr/TANU.jpg"
-  },
-  {
-    "id": "university-of-mkar-mkar",
-    "name": "University of Mkar, Mkar",
-    "shortName": "NKST",
-    "ownership": "Private",
-    "web": "http://www.unimkar.edu.ng",
-    "year": "2005",
-    "logoUrl": "/crests/narr/NKST.jpg"
-  },
-  {
-    "id": "veritas-university-abuja",
-    "name": "Veritas University, Abuja",
-    "shortName": "VUNA",
-    "ownership": "Private",
-    "web": "http://www.veritas.edu.ng",
-    "year": "2007",
-    "logoUrl": "/crests/narr/VUNA.jpg"
-  },
-  {
-    "id": "wellspring-university-evbuobanosa-edo-state",
-    "name": "Wellspring University, Evbuobanosa - Edo State",
-    "shortName": "WU",
-    "ownership": "Private",
-    "web": "http://www.wellspringuniversity.net",
-    "year": "2009",
-    "logoUrl": "/crests/narr/WU.jpg"
-  },
-  {
-    "id": "wesley-university-of-science-technology-ondo",
-    "name": "Wesley University. of Science & Technology, Ondo",
-    "shortName": "WUSTO",
-    "ownership": "Private",
-    "web": "http://www.wusto.edu.ng",
-    "year": "2007",
-    "logoUrl": "/crests/narr/WUSTO.jpg"
-  },
-  {
-    "id": "western-delta-university-oghara-delta-state",
-    "name": "Western Delta University, Oghara Delta State",
-    "shortName": "WDU",
-    "ownership": "Private",
-    "web": "http://wdu.edu.ng",
-    "year": "2007",
-    "logoUrl": "/crests/narr/WDU.jpg"
-  },
-  {
-    "id": "christopher-university-mowe",
-    "name": "Christopher University Mowe",
-    "shortName": "CU",
-    "ownership": "Private",
-    "web": "http://www.christopheruniversity.edu.ng/",
-    "year": "2015",
-    "logoUrl": "/crests/narr/CU.jpg"
-  },
-  {
-    "id": "kola-daisi-university-ibadan-oyo-state",
-    "name": "Kola Daisi University Ibadan, Oyo State",
-    "shortName": "KDU",
-    "ownership": "Private",
-    "web": "http://www.koladaisiuniversity.edu.ng/",
-    "year": "2016",
-    "logoUrl": "/crests/narr/KDU.jpg"
-  },
-  {
-    "id": "anchor-university-ayobo-lagos-state",
-    "name": "Anchor University Ayobo Lagos State",
-    "shortName": "AUL",
-    "ownership": "Private",
-    "web": "http://www.aul.edu.ng/",
-    "year": "2016",
-    "logoUrl": "/crests/narr/AUL.jpg"
-  },
-  {
-    "id": "dominican-university-ibadan-oyo-state",
-    "name": "Dominican University Ibadan Oyo State",
-    "shortName": "DU",
-    "ownership": "Private",
-    "web": "http://www.dui.edu.ng/",
-    "year": "2016",
-    "logoUrl": "/crests/narr/DU.jpg"
-  },
-  {
-    "id": "legacy-university-okija-anambra-state",
-    "name": "Legacy University, Okija Anambra State",
-    "shortName": "LUO",
-    "ownership": "Private",
-    "web": "http://www.legacyuniversity.edu.ng/",
-    "year": "2016",
-    "logoUrl": "/crests/narr/LUO.jpg"
-  },
-  {
-    "id": "arthur-javis-university-akpoyubo-cross-river-state",
-    "name": "Arthur Javis University Akpoyubo Cross river State",
-    "shortName": "AJU",
-    "ownership": "Private",
-    "web": "http://www.arthurjarvisuniversity.edu.ng/",
-    "year": "2016",
-    "logoUrl": "/crests/narr/AJU.jpg"
-  },
-  {
-    "id": "crown-hill-university-eiyenkorin-kwara-state",
-    "name": "Crown Hill University Eiyenkorin, Kwara State",
-    "shortName": "CHU",
-    "ownership": "Private",
-    "web": "http://www.crownhilluniversity.edu.ng",
-    "year": "2016",
-    "logoUrl": "/crests/narr/CHU.jpg"
-  },
-  {
-    "id": "coal-city-university-enugu-state",
-    "name": "Coal City University Enugu State",
-    "shortName": "CCU",
-    "ownership": "Private",
-    "web": "http://www.portal.ccu.edu.ng",
-    "year": "2016",
-    "logoUrl": "/crests/narr/CCU.jpg"
-  },
-  {
-    "id": "clifford-university-owerrinta-abia-state",
-    "name": "Clifford University Owerrinta Abia State",
-    "shortName": "CLU",
-    "ownership": "Private",
-    "web": "http://www.clifforduni.edu.ng/",
-    "year": "2016",
-    "logoUrl": "/crests/narr/CLU.jpg"
+    "logoUrl": "/crests/narr/AUE.jpg",
+    "type": "University"
+  },
+  {
+    "id": "adeniran-ogunsanya-college-of-education-otto-ijanikin",
+    "name": "Adeniran Ogunsanya College of Education, Otto/Ijanikin",
+    "shortName": "AOCOED",
+    "type": "College",
+    "ownership": "State",
+    "web": "www.aocoed.edu.ng",
+    "logoUrl": "/crests/narr/AOCOED.jpg"
+  },
+  {
+    "id": "adeyemi-college-of-education-ondo",
+    "name": "Adeyemi College of Education, Ondo",
+    "shortName": "ACEONDO",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/ACEONDO.jpg"
   },
   {
     "id": "admiralty-university-ibusa-delta-state",
@@ -1428,34 +149,249 @@
     "ownership": "Private",
     "web": "http://www.adun.edu.ng",
     "year": "2017",
-    "logoUrl": "/crests/narr/ADUN.jpg"
+    "logoUrl": "/crests/narr/ADUN.jpg",
+    "type": "University"
   },
   {
-    "id": "spiritan-university-nneochi-abia-state",
-    "name": "Spiritan University, Nneochi Abia State",
-    "shortName": "SUN",
+    "id": "afe-babalola-university-ado-ekiti-ekiti-state",
+    "name": "Afe Babalola University, Ado-Ekiti - Ekiti State",
+    "shortName": "ABUAD",
     "ownership": "Private",
-    "web": "http://www.spiritanuniversity.edu.ng",
-    "year": "2017",
-    "logoUrl": "/crests/narr/SUN.jpg"
+    "web": "http://www.abuad.edu.ng",
+    "year": "2009",
+    "logoUrl": "/crests/narr/ABUAD.jpg",
+    "type": "University"
   },
   {
-    "id": "precious-cornerstone-university-oyo",
-    "name": "Precious Cornerstone University, Oyo",
-    "shortName": "PCU",
+    "id": "african-thinkers-community-of-inquiry-enugu",
+    "name": "African Thinkers Community of Inquiry, Enugu",
+    "shortName": "ATCOICOED",
+    "type": "College",
     "ownership": "Private",
-    "web": "http://www.pcu.edu.ng",
-    "year": "2017",
-    "logoUrl": "/crests/narr/PCU.jpg"
+    "logoUrl": "/crests/narr/ATCOICOED.jpg"
   },
   {
-    "id": "pamo-university-of-medical-sciences-portharcourt",
-    "name": "PAMO University of Medical Sciences, Portharcourt",
-    "shortName": "PUMS",
+    "id": "african-university-of-science-technology-abuja",
+    "name": "African University of Science & Technology, Abuja",
+    "shortName": "AUST",
     "ownership": "Private",
-    "web": "http://www.pums.edu.ng",
+    "web": "http://aust.edu.ng",
+    "year": "2007",
+    "logoUrl": "/crests/narr/AUST.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ahmadu-bello-university-zaria",
+    "name": "Ahmadu Bello University, Zaria",
+    "shortName": "ABU",
+    "ownership": "Federal",
+    "web": "http://www.abu.edu.ng",
+    "year": "1962",
+    "logoUrl": "/crests/narr/ABU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "air-force-institute-of-technology-kaduna",
+    "name": "Air Force Institute of Technology, Kaduna",
+    "shortName": "AFIT",
+    "ownership": "Federal",
+    "web": "https://afit.edu.ng",
+    "year": "2018",
+    "logoUrl": "/crests/narr/AFIT.jpg",
+    "type": "University"
+  },
+  {
+    "id": "airforce-institute-of-technology-afit-naf-base-kaduna",
+    "name": "Airforce Institute of Technology (AFIT),NAF Base Kaduna",
+    "shortName": "AFIT",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.afit.edu.ng",
+    "year": "1977",
+    "logoUrl": "/crests/narr/AFIT.jpg"
+  },
+  {
+    "id": "ajayi-crowther-university-ibadan",
+    "name": "Ajayi Crowther University, Ibadan",
+    "shortName": "ACU",
+    "ownership": "Private",
+    "web": "http://www.acu.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/ACU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ajayi-polytechnic-ikere-ekiti-ekiti-state",
+    "name": "Ajayi Polytechnic Ikere Ekiti, Ekiti State",
+    "shortName": "AJAYIPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "ajayipolytechnic.edu.ng",
     "year": "2017",
-    "logoUrl": "/crests/narr/PUMS.jpg"
+    "logoUrl": "/crests/narr/AJAYIPOLY.jpg"
+  },
+  {
+    "id": "akanu-ibiam-federal-polytechnic-unwana-p-m-b-1007-afikpo-ebonyi-state",
+    "name": "Akanu Ibiam Federal Polytechnic Unwana, P.M.B 1007, Afikpo, Ebonyi State.",
+    "shortName": "AKANUIBIAMFEDPOLY",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.akanuibiampoly.edu.ng",
+    "year": "1981",
+    "logoUrl": "/crests/narr/AKANUIBIAMFEDPOLY.jpg"
+  },
+  {
+    "id": "akwa-ibom-state-college-of-art-science-nung-ukim",
+    "name": "Akwa Ibom State College of Art & Science, Nung Ukim,",
+    "shortName": "AICAS",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "www.akwatech.edu.ng/",
+    "year": "1997",
+    "logoUrl": "/crests/narr/AICAS.jpg"
+  },
+  {
+    "id": "akwa-ibom-state-college-of-education-afahansit",
+    "name": "Akwa Ibom State College of Education, Afahansit",
+    "shortName": "AKSCOE",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/AKSCOE.jpg"
+  },
+  {
+    "id": "akwa-ibom-state-polytechnic",
+    "name": "Akwa Ibom State Polytechnic,",
+    "shortName": "AKPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "https://akwaibompoly.edu.ng/",
+    "year": "1991",
+    "logoUrl": "/crests/narr/AKPOLY.jpg"
+  },
+  {
+    "id": "akwa-ibom-state-university-ikot-akpaden",
+    "name": "Akwa Ibom State University, Ikot Akpaden",
+    "shortName": "AKSU",
+    "ownership": "State",
+    "web": "http://www.aksu.edu.ng",
+    "year": "2010",
+    "logoUrl": "/crests/narr/AKSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "al-hikma-polytechnic-karu",
+    "name": "Al-Hikma Polytechnic Karu",
+    "shortName": "Al-HIKMA",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "www.al-hikmapolytechnic.com",
+    "year": "2016",
+    "logoUrl": "/crests/narr/Al-HIKMA.jpg"
+  },
+  {
+    "id": "al-hikmah-university-ilorin",
+    "name": "Al-Hikmah University, Ilorin",
+    "shortName": "HUI",
+    "ownership": "Private",
+    "web": "https://www.alhikmah.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/HUI.jpg",
+    "type": "University"
+  },
+  {
+    "id": "al-qalam-university-katsina",
+    "name": "Al-Qalam University, Katsina",
+    "shortName": "AUK",
+    "ownership": "Private",
+    "web": "http://www.auk.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/AUK.jpg",
+    "type": "University"
+  },
+  {
+    "id": "alex-ekwueme-university-ndufu-alike-ebonyi-state",
+    "name": "Alex Ekwueme University, Ndufu-Alike, Ebonyi State",
+    "shortName": "FUNAI",
+    "ownership": "Federal",
+    "web": "http://www.funai.edu.ng",
+    "year": "2011",
+    "logoUrl": "/crests/narr/FUNAI.jpg",
+    "type": "University"
+  },
+  {
+    "id": "allover-central-polytechnic-sango-ota",
+    "name": "Allover Central Polytechnic, Sango Ota,",
+    "shortName": "AllOverPoly",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "1998",
+    "logoUrl": "/crests/narr/AllOverPoly.jpg"
+  },
+  {
+    "id": "alvan-ikoku-college-of-education-owerri",
+    "name": "Alvan Ikoku College of Education, Owerri",
+    "shortName": "FCEAI",
+    "type": "College",
+    "ownership": "Federal",
+    "web": "www.alvanikoku.net",
+    "logoUrl": "/crests/narr/FCEAI.jpg"
+  },
+  {
+    "id": "ambrose-alli-university-ekpoma",
+    "name": "Ambrose Alli University, Ekpoma",
+    "shortName": "AAU",
+    "ownership": "State",
+    "web": "http://www.aauekpoma.edu.ng",
+    "year": "1980",
+    "logoUrl": "/crests/narr/AAU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "american-university-of-nigeria-yola",
+    "name": "American University of Nigeria, Yola",
+    "shortName": "AUN",
+    "ownership": "Private",
+    "web": "http://www.aun.edu.ng",
+    "year": "2003",
+    "logoUrl": "/crests/narr/AUN.jpg",
+    "type": "University"
+  },
+  {
+    "id": "anchor-university-ayobo-lagos-state",
+    "name": "Anchor University Ayobo Lagos State",
+    "shortName": "AUL",
+    "ownership": "Private",
+    "web": "http://www.aul.edu.ng/",
+    "year": "2016",
+    "logoUrl": "/crests/narr/AUL.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ansar-ud-deen-college-of-education-isolo",
+    "name": "Ansar-Ud-Deen College of Education, Isolo",
+    "shortName": "ADCOED",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/ADCOED.jpg"
+  },
+  {
+    "id": "arthur-javis-university-akpoyubo-cross-river-state",
+    "name": "Arthur Javis University Akpoyubo Cross river State",
+    "shortName": "AJU",
+    "ownership": "Private",
+    "web": "http://www.arthurjarvisuniversity.edu.ng/",
+    "year": "2016",
+    "logoUrl": "/crests/narr/AJU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ashi-polytechnic-anyiin-logo-local-government",
+    "name": "Ashi Polytechnic, Anyiin, Logo Local Government",
+    "shortName": "ASHIPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2018",
+    "logoUrl": "/crests/narr/ASHIPOLY.jpg"
   },
   {
     "id": "atiba-university-oyo",
@@ -1464,7 +400,693 @@
     "ownership": "Private",
     "web": "http://www.atibauniversity.edu.ng",
     "year": "2017",
-    "logoUrl": "/crests/narr/OAU.jpg"
+    "logoUrl": "/crests/narr/OAU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "auchi-polytechnic-auchi-edo-state",
+    "name": "Auchi Polytechnic, Auchi, Edo State.",
+    "shortName": "AUCHIPOLY",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.auchipoly.edu.ng",
+    "year": "1973",
+    "logoUrl": "/crests/narr/AUCHIPOLY.jpg"
+  },
+  {
+    "id": "augustine-university",
+    "name": "Augustine University",
+    "shortName": "AUI",
+    "ownership": "Private",
+    "web": "http://www.augustineuniversity.edu.ng/",
+    "year": "2015",
+    "logoUrl": "/crests/narr/AUI.jpg",
+    "type": "University"
+  },
+  {
+    "id": "babcock-university-ilishan-remo",
+    "name": "Babcock University,Ilishan-Remo",
+    "shortName": "BABCOCK",
+    "ownership": "Private",
+    "web": "http://www.babcock.edu.ng",
+    "year": "1999",
+    "logoUrl": "/crests/narr/BABCOCK.jpg",
+    "type": "University"
+  },
+  {
+    "id": "bauchi-institute-of-arabic-islamic-studies-bauchi",
+    "name": "Bauchi Institute of Arabic & Islamic Studies, Bauchi",
+    "shortName": "BIAIS",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/BIAIS.jpg"
+  },
+  {
+    "id": "bauchi-state-university-gadau",
+    "name": "Bauchi State University, Gadau",
+    "shortName": "BASUG",
+    "ownership": "State",
+    "web": "http://www.basug.edu.ng",
+    "year": "2011",
+    "logoUrl": "/crests/narr/BASUG.jpg",
+    "type": "University"
+  },
+  {
+    "id": "bayelsa-state-college-of-arts-and-science-elebele",
+    "name": "Bayelsa State College of Arts and Science, Elebele,",
+    "shortName": "BYCAS",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "year": "2002",
+    "logoUrl": "/crests/narr/BYCAS.jpg"
+  },
+  {
+    "id": "bayero-university-kano",
+    "name": "Bayero University, Kano",
+    "shortName": "BUK",
+    "ownership": "Federal",
+    "web": "http://www.buk.edu.ng",
+    "year": "1975",
+    "logoUrl": "/crests/narr/BUK.jpg",
+    "type": "University"
+  },
+  {
+    "id": "baze-university",
+    "name": "Baze University",
+    "shortName": "BAZE",
+    "ownership": "Private",
+    "web": "http://www.bazeuniversity.edu.ng",
+    "year": "2011",
+    "logoUrl": "/crests/narr/BAZE.jpg",
+    "type": "University"
+  },
+  {
+    "id": "bells-university-of-technology-otta",
+    "name": "Bells University of Technology, Otta",
+    "shortName": "BUT",
+    "ownership": "Private",
+    "web": "http://www.bellsuniversity.org",
+    "year": "2005",
+    "logoUrl": "/crests/narr/BUT.jpg",
+    "type": "University"
+  },
+  {
+    "id": "benson-idahosa-university-benin-city",
+    "name": "Benson Idahosa University, Benin City",
+    "shortName": "BIU",
+    "ownership": "Private",
+    "web": "http://www.idahosauniversity.com",
+    "year": "2002",
+    "logoUrl": "/crests/narr/BIU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "benue-state-polytechnic-ugbokolo",
+    "name": "Benue State Polytechnic, Ugbokolo,",
+    "shortName": "BENPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "benpoly.net",
+    "year": "1976",
+    "logoUrl": "/crests/narr/BENPOLY.jpg"
+  },
+  {
+    "id": "benue-state-university-makurdi",
+    "name": "Benue State University, Makurdi",
+    "shortName": "BSU",
+    "ownership": "State",
+    "web": "http://www.bsum.edu.ng",
+    "year": "1992",
+    "logoUrl": "/crests/narr/BSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "best-solution-polytechnic-akure",
+    "name": "Best Solution Polytechnic, Akure",
+    "shortName": "BESTPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "bestpotech.edu.ng",
+    "year": "2016",
+    "logoUrl": "/crests/narr/BESTPOLY.jpg"
+  },
+  {
+    "id": "bingham-university-new-karu",
+    "name": "Bingham University, New Karu",
+    "shortName": "BHU",
+    "ownership": "Private",
+    "web": "http://www.binghamuni.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/BHU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "binyaminu-usman-polytechnic-hadejia",
+    "name": "Binyaminu Usman Polytechnic, Hadejia,",
+    "shortName": "BUPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "bupoly.edu.ng",
+    "year": "2016",
+    "logoUrl": "/crests/narr/BUPOLY.jpg"
+  },
+  {
+    "id": "bolmor-polytechnic",
+    "name": "Bolmor Polytechnic,",
+    "shortName": "BOLMORPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "bpi.edu.ng",
+    "year": "2015",
+    "logoUrl": "/crests/narr/BOLMORPOLY.jpg"
+  },
+  {
+    "id": "bornu-state-university-maiduguri",
+    "name": "Bornu State University, Maiduguri",
+    "shortName": "BSUMAID",
+    "ownership": "State",
+    "web": "https://www.bosu.edu.ng",
+    "year": "2016",
+    "logoUrl": "/crests/narr/BSUMAID.jpg",
+    "type": "University"
+  },
+  {
+    "id": "bowen-university-iwo",
+    "name": "Bowen University, Iwo",
+    "shortName": "BOWEN",
+    "ownership": "Private",
+    "web": "http://www.bowenuniversity-edu.org",
+    "year": "2001",
+    "logoUrl": "/crests/narr/BOWEN.jpg",
+    "type": "University"
+  },
+  {
+    "id": "caleb-university-lagos",
+    "name": "Caleb University, Lagos",
+    "shortName": "CUL",
+    "ownership": "Private",
+    "web": "http://www.calebuniversity.edu.ng",
+    "year": "2007",
+    "logoUrl": "/crests/narr/CUL.jpg",
+    "type": "University"
+  },
+  {
+    "id": "calvary-polytechnic-owa-oyibo-delta-state",
+    "name": "Calvary Polytechnic, Owa-Oyibo, Delta State",
+    "shortName": "CALVARYPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "calvarypoly.edu.ng",
+    "year": "2016",
+    "logoUrl": "/crests/narr/CALVARYPOLY.jpg"
+  },
+  {
+    "id": "caritas-university-enugu",
+    "name": "Caritas University, Enugu",
+    "shortName": "CAU",
+    "ownership": "Private",
+    "web": "http://www.caritasuni.edu.ng/",
+    "year": "2005",
+    "logoUrl": "/crests/narr/CAU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "chrisland-university",
+    "name": "Chrisland University",
+    "shortName": "CHRISLAND",
+    "ownership": "Private",
+    "web": "http://www.chrislanduniversity.edu.ng",
+    "year": "2015",
+    "logoUrl": "/crests/narr/CHRISLAND.jpg",
+    "type": "University"
+  },
+  {
+    "id": "christopher-university-mowe",
+    "name": "Christopher University Mowe",
+    "shortName": "CU",
+    "ownership": "Private",
+    "web": "http://www.christopheruniversity.edu.ng/",
+    "year": "2015",
+    "logoUrl": "/crests/narr/CU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "chukwuemeka-odumegwu-ojukwu-university-uli",
+    "name": "Chukwuemeka Odumegwu Ojukwu University, Uli",
+    "shortName": "COOU",
+    "ownership": "State",
+    "web": "http://coou.edu.ng/",
+    "year": "2000",
+    "logoUrl": "/crests/narr/COOU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "citi-polytechnic-fct-abuja",
+    "name": "Citi Polytechnic, FCT Abuja.",
+    "shortName": "CITIPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "citipoly.com.ng",
+    "year": "2018",
+    "logoUrl": "/crests/narr/CITIPOLY.jpg"
+  },
+  {
+    "id": "city-college-of-education-mararaba-gurku",
+    "name": "City College of Education, Mararaba, Gurku",
+    "shortName": "COEMARARABA",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/COEMARARABA.jpg"
+  },
+  {
+    "id": "clifford-university-owerrinta-abia-state",
+    "name": "Clifford University Owerrinta Abia State",
+    "shortName": "CLU",
+    "ownership": "Private",
+    "web": "http://www.clifforduni.edu.ng/",
+    "year": "2016",
+    "logoUrl": "/crests/narr/CLU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "coal-city-university-enugu-state",
+    "name": "Coal City University Enugu State",
+    "shortName": "CCU",
+    "ownership": "Private",
+    "web": "http://www.portal.ccu.edu.ng",
+    "year": "2016",
+    "logoUrl": "/crests/narr/CCU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "college-of-education-technical-lafiagi",
+    "name": "College of Education (Technical), Lafiagi",
+    "shortName": "COEDLFG",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEDLFG.jpg"
+  },
+  {
+    "id": "college-of-education-arochukwu-abia",
+    "name": "College of Education, Arochukwu, Abia",
+    "shortName": "ASCOED",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/ASCOED.jpg"
+  },
+  {
+    "id": "college-of-education-azare",
+    "name": "College of Education, Azare",
+    "shortName": "COEAZARE",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEAZARE.jpg"
+  },
+  {
+    "id": "college-of-education-ekiadolor-benin",
+    "name": "College of Education, Ekiadolor-Benin",
+    "shortName": "COEEKI",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEEKI.jpg"
+  },
+  {
+    "id": "college-of-education-gashua-damaturu",
+    "name": "College of Education, Gashua, Damaturu",
+    "shortName": "USCOEGA",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/USCOEGA.jpg"
+  },
+  {
+    "id": "college-of-education-gindiri",
+    "name": "College of Education, Gindiri",
+    "shortName": "COEGINDIRI",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEGINDIRI.jpg"
+  },
+  {
+    "id": "college-of-education-ikere-ekiti",
+    "name": "College of Education, Ikere-Ekiti",
+    "shortName": "COEIKERE",
+    "type": "College",
+    "ownership": "State",
+    "web": "www.coeikere.edu.ng",
+    "logoUrl": "/crests/narr/COEIKERE.jpg"
+  },
+  {
+    "id": "college-of-education-ila-orangun-osun-state",
+    "name": "College of Education, Ila-Orangun, Osun State",
+    "shortName": "OSSCEILA",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/OSSCEILA.jpg"
+  },
+  {
+    "id": "college-of-education-jalingo",
+    "name": "College of Education, Jalingo",
+    "shortName": "COEJALINGO",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEJALINGO.jpg"
+  },
+  {
+    "id": "college-of-education-katsina-ala",
+    "name": "College of Education, katsina-Ala",
+    "shortName": "COEKATSINA",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEKATSINA.jpg"
+  },
+  {
+    "id": "college-of-education-offa",
+    "name": "College of Education, Offa",
+    "shortName": "COEILEMONA",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/COEILEMONA.jpg"
+  },
+  {
+    "id": "college-of-education-waka-biu",
+    "name": "College of Education, Waka BIU",
+    "shortName": "COEWAKABIU",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEWAKABIU.jpg"
+  },
+  {
+    "id": "college-of-education-warri",
+    "name": "College of Education, Warri",
+    "shortName": "COEWARRI",
+    "type": "College",
+    "ownership": "State",
+    "web": "www.coewarri.edu.ng",
+    "logoUrl": "/crests/narr/COEWARRI.jpg"
+  },
+  {
+    "id": "college-of-technology-iresi-osun-state",
+    "name": "College of Technology, Iresi, Osun State",
+    "shortName": "CTI",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "www.thepolytechniciresi.edu.ng",
+    "year": "2014",
+    "logoUrl": "/crests/narr/CTI.jpg"
+  },
+  {
+    "id": "corner-stone-college-of-education-lagos",
+    "name": "Corner Stone College of Education, lagos",
+    "shortName": "CORNERSTONE",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/CORNERSTONE.jpg"
+  },
+  {
+    "id": "covenant-polytechnic-abia-state",
+    "name": "Covenant Polytechnic, Abia State.",
+    "shortName": "CPA",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "covenantpolytechnic.com",
+    "year": "2010",
+    "logoUrl": "/crests/narr/CPA.jpg"
+  },
+  {
+    "id": "covenant-university-ota",
+    "name": "Covenant University Ota",
+    "shortName": "CUOTA",
+    "ownership": "Private",
+    "web": "http://www.covenantuniversity.edu.ng/",
+    "year": "2002",
+    "logoUrl": "/crests/narr/CUOTA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "crawford-university-igbesa",
+    "name": "Crawford University Igbesa",
+    "shortName": "CUI",
+    "ownership": "Private",
+    "web": "http://www.crawforduniversity.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/CUI.jpg",
+    "type": "University"
+  },
+  {
+    "id": "crescent-university",
+    "name": "Crescent University",
+    "shortName": "CUAB",
+    "ownership": "Private",
+    "web": "http://www.crescent-university.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/CUAB.jpg",
+    "type": "University"
+  },
+  {
+    "id": "cross-river-state-coll-of-education-akampa",
+    "name": "Cross River State Coll. of Education, Akampa",
+    "shortName": "CRSCOED",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/CRSCOED.jpg"
+  },
+  {
+    "id": "cross-river-state-institute-of-technology-and-management-ugep",
+    "name": "Cross River State Institute of Technology And Management, Ugep",
+    "shortName": "CR-ITM",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "critm.edu.ng",
+    "year": "2012",
+    "logoUrl": "/crests/narr/CR-ITM.jpg"
+  },
+  {
+    "id": "cross-river-state-university-of-technology-calabar",
+    "name": "Cross River State University of Technology, Calabar",
+    "shortName": "CRUTECH",
+    "ownership": "State",
+    "web": "http://www.crutech.edu.ng",
+    "year": "2004",
+    "logoUrl": "/crests/narr/CRUTECH.jpg",
+    "type": "University"
+  },
+  {
+    "id": "crown-hill-university-eiyenkorin-kwara-state",
+    "name": "Crown Hill University Eiyenkorin, Kwara State",
+    "shortName": "CHU",
+    "ownership": "Private",
+    "web": "http://www.crownhilluniversity.edu.ng",
+    "year": "2016",
+    "logoUrl": "/crests/narr/CHU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "crown-polytechnic-ekiti-state",
+    "name": "Crown Polytechnic, Ekiti State",
+    "shortName": "CROWNPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "crownpolytechnic.edu.ng",
+    "year": "2008",
+    "logoUrl": "/crests/narr/CROWNPOLY.jpg"
+  },
+  {
+    "id": "d-s-adegbenro-ict-polytechnic-itori-ewekoro",
+    "name": "D.S. Adegbenro ICT Polytechnic, Itori-Ewekoro,",
+    "shortName": "DSAP",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "dsadegbenropoly.edu.ng/",
+    "year": "2004",
+    "logoUrl": "/crests/narr/DSAP.jpg"
+  },
+  {
+    "id": "delar-college-of-education",
+    "name": "Delar College of Education",
+    "shortName": "DELARCOED",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/DELARCOED.jpg"
+  },
+  {
+    "id": "delta-state-coll-of-physical-education-mosogar",
+    "name": "Delta State Coll. of Physical Education, Mosogar",
+    "shortName": "MOSOGAR",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/MOSOGAR.jpg"
+  },
+  {
+    "id": "delta-state-college-of-education-agbor",
+    "name": "Delta State College of Education, Agbor",
+    "shortName": "DELSU",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/DELSU.jpg"
+  },
+  {
+    "id": "delta-state-polytechnic-ogwashi-uku",
+    "name": "Delta State Polytechnic, Ogwashi-Uku,",
+    "shortName": "OGWASHIPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "https://mydspg.edu.ng/",
+    "year": "2002",
+    "logoUrl": "/crests/narr/OGWASHIPOLY.jpg"
+  },
+  {
+    "id": "delta-state-polytechnic-otefe-oghara",
+    "name": "Delta State Polytechnic, Otefe-Oghara,",
+    "shortName": "OGARAPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "https://ogharapoly.edu.ng/",
+    "year": "2002",
+    "logoUrl": "/crests/narr/OGARAPOLY.jpg"
+  },
+  {
+    "id": "delta-state-polytechnic-ozoro",
+    "name": "Delta State Polytechnic, Ozoro,",
+    "shortName": "OZOROPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "https://dspz.edu.ng/wp/",
+    "year": "2003",
+    "logoUrl": "/crests/narr/OZOROPOLY.jpg"
+  },
+  {
+    "id": "delta-state-university-abraka",
+    "name": "Delta State University Abraka",
+    "shortName": "DELSU",
+    "ownership": "State",
+    "web": "http://www.delsu.edu.ng",
+    "year": "1992",
+    "logoUrl": "/crests/narr/DELSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "diamond-college-of-education-aba",
+    "name": "DIAMOND COLLEGE OF EDUCATION, ABA",
+    "shortName": "DCOE",
+    "type": "College",
+    "ownership": "Private",
+    "web": "www.dce.edu.ng",
+    "logoUrl": "/crests/narr/DCOE.jpg"
+  },
+  {
+    "id": "dominican-university-ibadan-oyo-state",
+    "name": "Dominican University Ibadan Oyo State",
+    "shortName": "DU",
+    "ownership": "Private",
+    "web": "http://www.dui.edu.ng/",
+    "year": "2016",
+    "logoUrl": "/crests/narr/DU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "dorben-polytechnic-bwari-abuja",
+    "name": "Dorben Polytechnic, Bwari, Abuja.",
+    "shortName": "DORBENPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "poly.dorben.edu.ng",
+    "year": "1995",
+    "logoUrl": "/crests/narr/DORBENPOLY.jpg"
+  },
+  {
+    "id": "eastern-palm-university-ogboko-imo-state",
+    "name": "Eastern Palm University Ogboko, Imo State",
+    "shortName": "EPU",
+    "ownership": "State",
+    "web": "https://www.epu.edu.ng/",
+    "year": "2016",
+    "logoUrl": "/crests/narr/EPU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "eastern-polytechnic-rivers-state",
+    "name": "Eastern Polytechnic, Rivers State.",
+    "shortName": "EASTERNPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "easternpolytechnic.org",
+    "year": "2015",
+    "logoUrl": "/crests/narr/EASTERNPOLY.jpg"
+  },
+  {
+    "id": "ebonyi-state-college-of-education-ikwo",
+    "name": "Ebonyi State College of Education, Ikwo",
+    "shortName": "EBSCOED",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/EBSCOED.jpg"
+  },
+  {
+    "id": "ebonyi-state-university-abakaliki",
+    "name": "Ebonyi State University, Abakaliki",
+    "shortName": "EBSU",
+    "ownership": "State",
+    "web": "http://www.ebsu.edu.ng",
+    "year": "2000",
+    "logoUrl": "/crests/narr/EBSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ecwa-college-of-education-jos-ecoej",
+    "name": "ECWA College of Education, Jos (ECOEJ)",
+    "shortName": "ECOEJ",
+    "type": "College",
+    "ownership": "Private",
+    "web": "www.jets.edu.ng",
+    "logoUrl": "/crests/narr/ECOEJ.jpg"
+  },
+  {
+    "id": "edo-state-college-of-education-igueben",
+    "name": "Edo State College of Education, Igueben",
+    "shortName": "COEIGUEBEN",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEIGUEBEN.jpg"
+  },
+  {
+    "id": "edo-state-institute-of-technology-and-management-usen",
+    "name": "Edo State Institute of Technology and Management, Usen.",
+    "shortName": "ESITM",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "www.esitmusen.edu.ng/",
+    "year": "2002",
+    "logoUrl": "/crests/narr/ESITM.jpg"
+  },
+  {
+    "id": "edo-university-iyamo",
+    "name": "Edo University Iyamo",
+    "shortName": "EUI",
+    "ownership": "State",
+    "web": "http://www.edouniversity.edu.ng/",
+    "year": "2016",
+    "logoUrl": "/crests/narr/EUI.jpg",
+    "type": "University"
+  },
+  {
+    "id": "edwin-clark-university-kaigbodo",
+    "name": "Edwin Clark University, Kaigbodo",
+    "shortName": "ECU",
+    "ownership": "Private",
+    "web": "http://www.edwinclarkuniversity.edu.ng/",
+    "year": "2015",
+    "logoUrl": "/crests/narr/ECU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ekiti-state-university",
+    "name": "Ekiti State University",
+    "shortName": "EKSU",
+    "ownership": "State",
+    "web": "http://www.eksu.edu.ng",
+    "year": "1982",
+    "logoUrl": "/crests/narr/EKSU.jpg",
+    "type": "University"
   },
   {
     "id": "eko-university-of-medical-and-health-sciences-ijanikin-lagos",
@@ -1473,7 +1095,1927 @@
     "ownership": "Private",
     "web": "http://www.ekounivmed.edu.ng",
     "year": "2017",
-    "logoUrl": "/crests/narr/EKOUNIVMED.jpg"
+    "logoUrl": "/crests/narr/EKOUNIVMED.jpg",
+    "type": "University"
+  },
+  {
+    "id": "elizade-university-ilara-mokin",
+    "name": "Elizade University, Ilara-Mokin",
+    "shortName": "EUI",
+    "ownership": "Private",
+    "web": "http://www.elizadeuniversity.edu.ng",
+    "year": "2012",
+    "logoUrl": "/crests/narr/EUI.jpg",
+    "type": "University"
+  },
+  {
+    "id": "emmanuel-alayande-college-of-education-eacoed-oyo",
+    "name": "Emmanuel Alayande College of Education (EACOED), Oyo",
+    "shortName": "EACOED",
+    "type": "College",
+    "ownership": "State",
+    "web": "www.eacoed.com",
+    "logoUrl": "/crests/narr/EACOED.jpg"
+  },
+  {
+    "id": "enugu-state-coll-of-education-t-enugu",
+    "name": "Enugu State Coll. of Education (T), Enugu",
+    "shortName": "ESCET",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/ESCET.jpg"
+  },
+  {
+    "id": "enugu-state-university-of-science-and-technology-enugu",
+    "name": "Enugu State University of Science and Technology, Enugu",
+    "shortName": "ESUT",
+    "ownership": "State",
+    "web": "http://www.esut.edu.ng",
+    "year": "1982",
+    "logoUrl": "/crests/narr/ESUT.jpg",
+    "type": "University"
+  },
+  {
+    "id": "evangel-university-akaeze",
+    "name": "Evangel University, Akaeze",
+    "shortName": "EUA",
+    "ownership": "Private",
+    "web": "http://www.evangeluniversity.edu.ng",
+    "year": "2012",
+    "logoUrl": "/crests/narr/EUA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "fct-college-of-education-zuba",
+    "name": "FCT College of Education, Zuba",
+    "shortName": "FCTCOEZUBA",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/FCTCOEZUBA.jpg"
+  },
+  {
+    "id": "federal-college-of-education-special-oyo",
+    "name": "Federal College of Education (Special), Oyo",
+    "shortName": "FCES",
+    "type": "College",
+    "ownership": "Federal",
+    "web": "www.fceoyo.edu.ng",
+    "logoUrl": "/crests/narr/FCES.jpg"
+  },
+  {
+    "id": "federal-college-of-education-t-umunze",
+    "name": "Federal College of Education (T), Umunze",
+    "shortName": "FCEUMUNZU",
+    "type": "College",
+    "ownership": "Federal",
+    "web": "www.fcetumunze.edu.ng",
+    "logoUrl": "/crests/narr/FCEUMUNZU.jpg"
+  },
+  {
+    "id": "federal-college-of-education-tech-potiskum",
+    "name": "Federal College of Education (Tech), Potiskum",
+    "shortName": "FCETPOTISKUM",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCETPOTISKUM.jpg"
+  },
+  {
+    "id": "federal-college-of-education-technical-akoka",
+    "name": "Federal College of Education (Technical), Akoka",
+    "shortName": "FCETEKOLA",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCETEKOLA.jpg"
+  },
+  {
+    "id": "federal-college-of-education-technical-asaba",
+    "name": "Federal College of Education (Technical), Asaba",
+    "shortName": "FCET",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCET.jpg"
+  },
+  {
+    "id": "federal-college-of-education-technical-bichi",
+    "name": "Federal College of Education (Technical), Bichi",
+    "shortName": "FCETBICHI",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCETBICHI.jpg"
+  },
+  {
+    "id": "federal-college-of-education-technical-gombe",
+    "name": "Federal College of Education (Technical), Gombe",
+    "shortName": "FCAG",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCAG.jpg"
+  },
+  {
+    "id": "federal-college-of-education-technical-gusau",
+    "name": "Federal College of Education (Technical), Gusau",
+    "shortName": "FCEGUSAU",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCEGUSAU.jpg"
+  },
+  {
+    "id": "federal-college-of-education-technical-omoku",
+    "name": "Federal College of Education (Technical), Omoku",
+    "shortName": "FCETOMOKU",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCETOMOKU.jpg"
+  },
+  {
+    "id": "federal-college-of-education-abeokuta",
+    "name": "Federal College of Education, Abeokuta",
+    "shortName": "FCEA",
+    "type": "College",
+    "ownership": "Federal",
+    "web": "www.fce.abeokuta.edu.ng",
+    "logoUrl": "/crests/narr/FCEA.jpg"
+  },
+  {
+    "id": "federal-college-of-education-eha-amufu",
+    "name": "Federal College of Education, Eha-Amufu",
+    "shortName": "FCEAHAAMUFU",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCEAHAAMUFU.jpg"
+  },
+  {
+    "id": "federal-college-of-education-kano",
+    "name": "Federal College of Education, Kano",
+    "shortName": "FCEKANO",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCEKANO.jpg"
+  },
+  {
+    "id": "federal-college-of-education-katsina",
+    "name": "Federal College of Education, Katsina",
+    "shortName": "FCEKATSINA",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCEKATSINA.jpg"
+  },
+  {
+    "id": "federal-college-of-education-kontagora",
+    "name": "Federal College of Education, Kontagora",
+    "shortName": "FCAKG",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCAKG.jpg"
+  },
+  {
+    "id": "federal-college-of-education-obudu",
+    "name": "Federal College of Education, Obudu",
+    "shortName": "FCEOBUDU",
+    "type": "College",
+    "ownership": "Federal",
+    "web": "www.fceobudu.edu.ng",
+    "logoUrl": "/crests/narr/FCEOBUDU.jpg"
+  },
+  {
+    "id": "federal-college-of-education-okene",
+    "name": "Federal College of Education, Okene",
+    "shortName": "FCEOKENE",
+    "type": "College",
+    "ownership": "Federal",
+    "web": "www.fceokene.edu.ng",
+    "logoUrl": "/crests/narr/FCEOKENE.jpg"
+  },
+  {
+    "id": "federal-college-of-education-pankshin",
+    "name": "Federal College of Education, Pankshin",
+    "shortName": "FCEPANKSHIN",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCEPANKSHIN.jpg"
+  },
+  {
+    "id": "federal-college-of-education-yola",
+    "name": "Federal College of Education, Yola",
+    "shortName": "FCEYOLA",
+    "type": "College",
+    "ownership": "Federal",
+    "web": "www.fceyolanigeria.org",
+    "logoUrl": "/crests/narr/FCEYOLA.jpg"
+  },
+  {
+    "id": "federal-college-of-education-zaria10",
+    "name": "Federal College of Education, Zaria10.",
+    "shortName": "FCEZARIA",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/FCEZARIA.jpg"
+  },
+  {
+    "id": "federal-polytechnic-ado-ekiti-ekiti-state",
+    "name": "Federal Polytechnic Ado Ekiti, Ekiti State.",
+    "shortName": "FEDPO-ADO",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fedpolyado.edu.ng",
+    "year": "1977",
+    "logoUrl": "/crests/narr/FEDPO-ADO.jpg"
+  },
+  {
+    "id": "federal-polytechnic-bali-taraba-state",
+    "name": "Federal Polytechnic Bali, Taraba State.",
+    "shortName": "FEDPOBALI",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fedpobali.edu.ng",
+    "year": "2007",
+    "logoUrl": "/crests/narr/FEDPOBALI.jpg"
+  },
+  {
+    "id": "federal-polytechnic-bauchi-p-m-b-231-bauchi-state",
+    "name": "Federal Polytechnic Bauchi, P.M. B 231, Bauchi State.",
+    "shortName": "FEDPO-BAU",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fptb.edu.ng",
+    "year": "1979",
+    "logoUrl": "/crests/narr/FEDPO-BAU.jpg"
+  },
+  {
+    "id": "federal-polytechnic-bida-p-m-b-55-niger-state",
+    "name": "Federal Polytechnic Bida, P.M.B 55, Niger State.",
+    "shortName": "FEDPO-BID",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fedpolybida.edu.ng",
+    "year": "1977",
+    "logoUrl": "/crests/narr/FEDPO-BID.jpg"
+  },
+  {
+    "id": "federal-polytechnic-damaturu-p-m-b-1006-yobe-state",
+    "name": "Federal Polytechnic Damaturu, P.M.B 1006, Yobe State.",
+    "shortName": "FEDPO-DAM",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fedpodam.edu.ng",
+    "year": "1993",
+    "logoUrl": "/crests/narr/FEDPO-DAM.jpg"
+  },
+  {
+    "id": "federal-polytechnic-ede-osun-state",
+    "name": "Federal Polytechnic Ede, Osun State.",
+    "shortName": "FEDPO-EDE",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.federalpolyede.edu.ng",
+    "year": "1992",
+    "logoUrl": "/crests/narr/FEDPO-EDE.jpg"
+  },
+  {
+    "id": "federal-polytechnic-ekowe-bayelsa-state",
+    "name": "Federal Polytechnic Ekowe, Bayelsa State",
+    "shortName": "FEDPO-EKO",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "year": "2007",
+    "logoUrl": "/crests/narr/FEDPO-EKO.jpg"
+  },
+  {
+    "id": "federal-polytechnic-idah-p-m-b-1035-kogi-state",
+    "name": "Federal Polytechnic Idah P.M.B 1035, Kogi State.",
+    "shortName": "FEDPO-IDA",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fepoda.edu.ng",
+    "year": "1977",
+    "logoUrl": "/crests/narr/FEDPO-IDA.jpg"
+  },
+  {
+    "id": "federal-polytechnic-ilaro-p-m-b-50-ogun-state",
+    "name": "Federal Polytechnic Ilaro, P.M.B 50, Ogun State.",
+    "shortName": "FEDPO-ILA",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.federalpolyilaro.edu.ng",
+    "year": "1979",
+    "logoUrl": "/crests/narr/FEDPO-ILA.jpg"
+  },
+  {
+    "id": "federal-polytechnic-ile-oluji-ondo-state",
+    "name": "Federal Polytechnic Ile-Oluji, Ondo State",
+    "shortName": "FEDPOLEL",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fedpolel.edu.ng",
+    "year": "2016",
+    "logoUrl": "/crests/narr/FEDPOLEL.jpg"
+  },
+  {
+    "id": "federal-polytechnic-kaura-namoda-p-m-b-1012-zamfara-state",
+    "name": "Federal Polytechnic Kaura Namoda, P.M.B, 1012, Zamfara State.",
+    "shortName": "FEDPO-NAM",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fedpolykaura.edu.ng",
+    "year": "1983",
+    "logoUrl": "/crests/narr/FEDPO-NAM.jpg"
+  },
+  {
+    "id": "federal-polytechnic-mubi-pmb-35-mubi-adamawa-state",
+    "name": "Federal Polytechnic Mubi, PMB 35 Mubi, Adamawa State.",
+    "shortName": "FEDPO-MUB",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.federalpolytechnicmubi.edu.ng",
+    "year": "1979",
+    "logoUrl": "/crests/narr/FEDPO-MUB.jpg"
+  },
+  {
+    "id": "federal-polytechnic-nasarawa-p-m-b-01-nasarawa-state",
+    "name": "Federal Polytechnic Nasarawa, P.M.B. 01 Nasarawa State.",
+    "shortName": "FEDPO-NAS",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fedpolynasarawa.edu.ng",
+    "year": "1983",
+    "logoUrl": "/crests/narr/FEDPO-NAS.jpg"
+  },
+  {
+    "id": "federal-polytechnic-nekede-p-m-b-1036-owerri-imo-state",
+    "name": "Federal Polytechnic Nekede, P.M.B 1036, Owerri, Imo State.",
+    "shortName": "FEDPO-NEK",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fpno.edu.ng",
+    "year": "1977",
+    "logoUrl": "/crests/narr/FEDPO-NEK.jpg"
+  },
+  {
+    "id": "federal-polytechnic-of-oil-and-gas-bonny-rivers-state",
+    "name": "Federal Polytechnic of Oil and Gas Bonny, Rivers State",
+    "shortName": "FPOG",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fedpolybonny.edu.ng",
+    "year": "2014",
+    "logoUrl": "/crests/narr/FPOG.jpg"
+  },
+  {
+    "id": "federal-polytechnic-offa-p-m-b-420-kwara-state",
+    "name": "Federal Polytechnic Offa, P.M.B 420, Kwara State.",
+    "shortName": "FEDPO-FFA",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.fpo.edu.ng",
+    "year": "1992",
+    "logoUrl": "/crests/narr/FEDPO-FFA.jpg"
+  },
+  {
+    "id": "federal-polytechnic-oko-anambra-state",
+    "name": "Federal Polytechnic Oko, Anambra State.",
+    "shortName": "FEDPO-OKO",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.federalpolyoko.edu.ng",
+    "year": "1982",
+    "logoUrl": "/crests/narr/FEDPO-OKO.jpg"
+  },
+  {
+    "id": "federal-polytechnic-ukana-akwa-ibom-state",
+    "name": "Federal Polytechnic Ukana, Akwa Ibom State",
+    "shortName": "FEDPOLYUKANA",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "year": "2014",
+    "logoUrl": "/crests/narr/FEDPOLYUKANA.jpg"
+  },
+  {
+    "id": "federal-school-of-dental-technology-and-therapy-enugu-enugu-state",
+    "name": "Federal School of Dental Technology and Therapy, Enugu, Enugu, State",
+    "shortName": "FEDSTEN",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "fedcodtten.eu.ng",
+    "year": "1978",
+    "logoUrl": "/crests/narr/FEDSTEN.jpg"
+  },
+  {
+    "id": "federal-university-gashua-yobe",
+    "name": "Federal University Gashua, Yobe",
+    "shortName": "FUGA",
+    "ownership": "Federal",
+    "web": "http://www.fugashua.edu.ng",
+    "year": "2013",
+    "logoUrl": "/crests/narr/FUGA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-of-agriculture-abeokuta",
+    "name": "Federal University of Agriculture, Abeokuta",
+    "shortName": "FUNAAB",
+    "ownership": "Federal",
+    "web": "http://www.unaab.edu.ng",
+    "year": "1988",
+    "logoUrl": "/crests/narr/FUNAAB.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-of-petroleum-resources-effurun",
+    "name": "Federal University of Petroleum Resources, Effurun",
+    "shortName": "FUPRE",
+    "ownership": "Federal",
+    "web": "http://www.fupre.edu.ng",
+    "year": "2007",
+    "logoUrl": "/crests/narr/FUPRE.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-of-technology-akure",
+    "name": "Federal University of Technology, Akure",
+    "shortName": "FUTA",
+    "ownership": "Federal",
+    "web": "http://www.futa.edu.ng",
+    "year": "1981",
+    "logoUrl": "/crests/narr/FUTA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-of-technology-minna",
+    "name": "Federal University of Technology, Minna",
+    "shortName": "FUTMINNA",
+    "ownership": "Federal",
+    "web": "http://www.futminna.edu.ng",
+    "year": "1982",
+    "logoUrl": "/crests/narr/FUTMINNA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-of-technology-owerri",
+    "name": "Federal University of Technology, Owerri",
+    "shortName": "FUTO",
+    "ownership": "Federal",
+    "web": "http://www.futo.edu.ng",
+    "year": "1980",
+    "logoUrl": "/crests/narr/FUTO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-birnin-kebbi",
+    "name": "Federal University, Birnin Kebbi",
+    "shortName": "FUBK",
+    "ownership": "Federal",
+    "web": "http://www.fubk.edu.ng",
+    "year": "2013",
+    "logoUrl": "/crests/narr/FUBK.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-dutse-jigawa-state",
+    "name": "Federal University, Dutse, Jigawa State",
+    "shortName": "FUD",
+    "ownership": "Federal",
+    "web": "http://www.fud.edu.ng/",
+    "year": "2011",
+    "logoUrl": "/crests/narr/FUD.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-dutsin-ma-katsina",
+    "name": "Federal University, Dutsin-Ma, Katsina",
+    "shortName": "FUDMA",
+    "ownership": "Federal",
+    "web": "http://www.fudutsinma.edu.ng",
+    "year": "2011",
+    "logoUrl": "/crests/narr/FUDMA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-gusau-zamfara",
+    "name": "Federal University, Gusau Zamfara",
+    "shortName": "FUGUS",
+    "ownership": "Federal",
+    "web": "http://www.fugusau.edu.ng",
+    "year": "2013",
+    "logoUrl": "/crests/narr/FUGUS.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-kashere-gombe-state",
+    "name": "Federal University, Kashere, Gombe State",
+    "shortName": "FUK",
+    "ownership": "Federal",
+    "web": "http://www.fukashere.edu.ng",
+    "year": "2011",
+    "logoUrl": "/crests/narr/FUK.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-lafia-nasarawa-state",
+    "name": "Federal University, Lafia, Nasarawa State",
+    "shortName": "FULAFIA",
+    "ownership": "Federal",
+    "web": "http://www.fulafia.edu.ng",
+    "year": "2011",
+    "logoUrl": "/crests/narr/FULAFIA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-lokoja-kogi-state",
+    "name": "Federal University, Lokoja, Kogi State",
+    "shortName": "FUL",
+    "ownership": "Federal",
+    "web": "http://www.fulokoja.edu.ng",
+    "year": "2011",
+    "logoUrl": "/crests/narr/FUL.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-otuoke-bayelsa",
+    "name": "Federal University, Otuoke, Bayelsa",
+    "shortName": "FUO",
+    "ownership": "Federal",
+    "web": "http://www.fuotuoke.edu.ng/",
+    "year": "2011",
+    "logoUrl": "/crests/narr/FUO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-oye-ekiti-ekiti-state",
+    "name": "Federal University, Oye-Ekiti, Ekiti State",
+    "shortName": "FUOYE",
+    "ownership": "Federal",
+    "web": "http://www.fuoye.edu.ng/",
+    "year": "2011",
+    "logoUrl": "/crests/narr/FUOYE.jpg",
+    "type": "University"
+  },
+  {
+    "id": "federal-university-wukari-taraba-state",
+    "name": "Federal University, Wukari, Taraba State",
+    "shortName": "FUWUKARI",
+    "ownership": "Federal",
+    "web": "http://www.fuwukari.edu.ng/",
+    "year": "2011",
+    "logoUrl": "/crests/narr/FUWUKARI.jpg",
+    "type": "University"
+  },
+  {
+    "id": "fidei-polytechnic-gboko-benue-state",
+    "name": "Fidei Polytechnic, Gboko, Benue State.",
+    "shortName": "FIDEIPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "fideipoly.edu.ng",
+    "year": "2007",
+    "logoUrl": "/crests/narr/FIDEIPOLY.jpg"
+  },
+  {
+    "id": "fountain-unveristy-oshogbo",
+    "name": "Fountain Unveristy, Oshogbo",
+    "shortName": "FUO",
+    "ownership": "Private",
+    "web": "http://www.fountainuniversity.edu.ng",
+    "year": "2007",
+    "logoUrl": "/crests/narr/FUO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "gateway-polytechnic-saapade-prof-wole-soyinka-way-saapade-estate",
+    "name": "Gateway Polytechnic, Saapade Prof. Wole Soyinka Way, Saapade Estate,",
+    "shortName": "GAPOSA",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "http://new.gaposa.edu.ng/",
+    "year": "2004",
+    "logoUrl": "/crests/narr/GAPOSA.jpg"
+  },
+  {
+    "id": "gboko-polytechnic-benue-state",
+    "name": "Gboko Polytechnic, Benue State",
+    "shortName": "GBOKO",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "https://www.portal-gbokopoly.org/",
+    "year": "2016",
+    "logoUrl": "/crests/narr/GBOKO.jpg"
+  },
+  {
+    "id": "global-polytechnic-akure-ondo-state",
+    "name": "Global Polytechnic, Akure, Ondo State",
+    "shortName": "GLOBALPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "theglobalpolytechnic.edu.ng",
+    "year": "2016",
+    "logoUrl": "/crests/narr/GLOBALPOLY.jpg"
+  },
+  {
+    "id": "godfrey-okoye-university-ugwuomu-nike-enugu-state",
+    "name": "Godfrey Okoye University, Ugwuomu-Nike - Enugu State",
+    "shortName": "GOU",
+    "ownership": "Private",
+    "web": "http://www.gouni.edu.ng",
+    "year": "2009",
+    "logoUrl": "/crests/narr/GOU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "gombe-state-univeristy-gombe",
+    "name": "Gombe State Univeristy, Gombe",
+    "shortName": "GSU",
+    "ownership": "State",
+    "web": "http://www.gomsu.org",
+    "year": "2004",
+    "logoUrl": "/crests/narr/GSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "gombe-state-university-of-science-and-technology",
+    "name": "Gombe State University of Science and Technology",
+    "shortName": "GSUST",
+    "ownership": "State",
+    "web": "https://www.gsu.edu.ng",
+    "year": "2017",
+    "logoUrl": "/crests/narr/GSUST.jpg",
+    "type": "University"
+  },
+  {
+    "id": "grace-polytechnic-surulere-lagos-state",
+    "name": "Grace Polytechnic, Surulere, Lagos State.",
+    "shortName": "GRACEPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "gracepolytechnic.edu.ng",
+    "year": "1962",
+    "logoUrl": "/crests/narr/GRACEPOLY.jpg"
+  },
+  {
+    "id": "gregory-university-uturu",
+    "name": "Gregory University, Uturu",
+    "shortName": "GUU",
+    "ownership": "Private",
+    "web": "http://www.gregoryuniversity.com",
+    "year": "2012",
+    "logoUrl": "/crests/narr/GUU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "hallmark-university-ijebi-itele-ogun",
+    "name": "Hallmark University, Ijebi Itele, Ogun",
+    "shortName": "HU",
+    "ownership": "Private",
+    "web": "http://www.hallmark.edu.ng",
+    "year": "2015",
+    "logoUrl": "/crests/narr/HU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "hassan-usman-katsina-polytechnic-huk",
+    "name": "Hassan Usman Katsina Polytechnic (HUK),",
+    "shortName": "HUK",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "hukpoly.edu.ng",
+    "year": "1983",
+    "logoUrl": "/crests/narr/HUK.jpg"
+  },
+  {
+    "id": "havard-wilson-college-of-education-aba",
+    "name": "Havard Wilson College of Education, Aba",
+    "shortName": "HWCOED",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/HWCOED.jpg"
+  },
+  {
+    "id": "heritage-polytechnic-akwa-ibom-state",
+    "name": "Heritage Polytechnic, Akwa Ibom State",
+    "shortName": "HERITAGEPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "heritagepoly.edu.ng",
+    "year": "2010",
+    "logoUrl": "/crests/narr/HERITAGEPOLY.jpg"
+  },
+  {
+    "id": "hezekiah-university-umudi",
+    "name": "Hezekiah University, Umudi",
+    "shortName": "UNIHEZ",
+    "ownership": "Private",
+    "web": "http://hezekiah.edu.ng/",
+    "year": "2015",
+    "logoUrl": "/crests/narr/UNIHEZ.jpg",
+    "type": "University"
+  },
+  {
+    "id": "hussaini-adamu-federal-polytechnic-p-m-b-5004-kazaure-jigawa-state",
+    "name": "Hussaini Adamu Federal Polytechnic, P.M.B 5004, Kazaure Jigawa State.",
+    "shortName": "HAFED",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.hafedpoly.edu.ng",
+    "year": "1991",
+    "logoUrl": "/crests/narr/HAFED.jpg"
+  },
+  {
+    "id": "ibadan-city-polytechnic-oyo-state",
+    "name": "Ibadan City Polytechnic, Oyo State",
+    "shortName": "ICP",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "www.icp.edu.ng",
+    "year": "2015",
+    "logoUrl": "/crests/narr/ICP.jpg"
+  },
+  {
+    "id": "ibarapa-polytechnic-eruwa",
+    "name": "Ibarapa Polytechnic, Eruwa",
+    "shortName": "IBARAPAPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "http://www.theibarapapoly.edu.ng/",
+    "year": "2013",
+    "logoUrl": "/crests/narr/IBARAPAPOLY.jpg"
+  },
+  {
+    "id": "ibrahim-badamasi-babangida-university-lapai",
+    "name": "Ibrahim Badamasi Babangida University, Lapai",
+    "shortName": "IBBU",
+    "ownership": "State",
+    "web": "http://www.ibbu.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/IBBU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "igbajo-polytechnic-igbajo-osun-state",
+    "name": "Igbajo Polytechnic, Igbajo, Osun State.",
+    "shortName": "IGBAJOPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "igbajopolytechnic.edu.ng",
+    "year": "2009",
+    "logoUrl": "/crests/narr/IGBAJOPOLY.jpg"
+  },
+  {
+    "id": "igbinedion-university-okada",
+    "name": "Igbinedion University Okada",
+    "shortName": "IUO",
+    "ownership": "Private",
+    "web": "http://www.iuokada.edu.ng",
+    "year": "1999",
+    "logoUrl": "/crests/narr/IUO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ignatius-ajuru-university-of-education-rumuolumeni",
+    "name": "Ignatius Ajuru University of Education,Rumuolumeni",
+    "shortName": "IAUE",
+    "ownership": "State",
+    "web": "http://www.iaue.edu.ng",
+    "year": "2010",
+    "logoUrl": "/crests/narr/IAUE.jpg",
+    "type": "University"
+  },
+  {
+    "id": "imo-state-polytechnic-umuagwo-ohaji",
+    "name": "Imo State Polytechnic, Umuagwo, Ohaji,",
+    "shortName": "IMO-POLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "imopoly.edu.ng",
+    "year": "1978",
+    "logoUrl": "/crests/narr/IMO-POLY.jpg"
+  },
+  {
+    "id": "imo-state-university-owerri",
+    "name": "Imo State University, Owerri",
+    "shortName": "IMSU",
+    "ownership": "State",
+    "web": "http://www.imsu.edu.ng",
+    "year": "1992",
+    "logoUrl": "/crests/narr/IMSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "institute-of-ecumenical-education-thinkers-corner-enugu",
+    "name": "Institute of Ecumenical Education, (Thinkers Corner), Enugu",
+    "shortName": "IECEEunugu",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/IECEEunugu.jpg"
+  },
+  {
+    "id": "institute-of-management-and-technology-enugu",
+    "name": "Institute of Management and Technology, Enugu,",
+    "shortName": "IMT- ENUGU",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "imt.edu.ng",
+    "year": "1965",
+    "logoUrl": "/crests/narr/IMT-ENUGU.jpg"
+  },
+  {
+    "id": "interlink-polytechnic-osun-state",
+    "name": "Interlink Polytechnic, Osun State",
+    "shortName": "INTERLINK",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "interlinkpolytechnic.edu.ng",
+    "year": "2008",
+    "logoUrl": "/crests/narr/INTERLINK.jpg"
+  },
+  {
+    "id": "isa-kaita-college-of-education-dutsin-ma",
+    "name": "Isa Kaita College of Education, Dutsin-Ma",
+    "shortName": "IKCOED",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/IKCOED.jpg"
+  },
+  {
+    "id": "isaac-jasper-boro-coe-sagbama",
+    "name": "Isaac Jasper Boro COE, Sagbama",
+    "shortName": "IJBCOE",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/IJBCOE.jpg"
+  },
+  {
+    "id": "jama-atu-college-of-education-jace-kaduna",
+    "name": "Jama'Atu College of Education (JACE), Kaduna",
+    "shortName": "JACE",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/JACE.jpg"
+  },
+  {
+    "id": "jigawa-state-college-of-education-gumel",
+    "name": "Jigawa State College of Education, Gumel",
+    "shortName": "JIGCOED",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/JIGCOED.jpg"
+  },
+  {
+    "id": "jigawa-state-polytechnic-dutse",
+    "name": "Jigawa State Polytechnic, Dutse",
+    "shortName": "JIG-POLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "jigpoly.edu.ng",
+    "year": "1991",
+    "logoUrl": "/crests/narr/JIG-POLY.jpg"
+  },
+  {
+    "id": "joseph-ayo-babalola-university-ikeji-arakeji",
+    "name": "Joseph Ayo Babalola University, Ikeji-Arakeji",
+    "shortName": "JABU",
+    "ownership": "Private",
+    "web": "http://www.jabu.edu.ng",
+    "year": "2006",
+    "logoUrl": "/crests/narr/JABU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "kaduna-polytechnic-kaduna",
+    "name": "Kaduna Polytechnic, Kaduna.",
+    "shortName": "KAD-POLY",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.kadunapolytechnic.edu.ng",
+    "year": "1956",
+    "logoUrl": "/crests/narr/KAD-POLY.jpg"
+  },
+  {
+    "id": "kaduna-state-college-of-education-gidan-waya-kafanchan",
+    "name": "Kaduna State College of Education, Gidan-Waya, Kafanchan",
+    "shortName": "COEKC",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEKC.jpg"
+  },
+  {
+    "id": "kaduna-state-university-kaduna",
+    "name": "Kaduna State University, Kaduna",
+    "shortName": "KASU",
+    "ownership": "State",
+    "web": "http://www.kasu.edu.ng",
+    "year": "2004",
+    "logoUrl": "/crests/narr/KASU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "kalac-christal-polytechnic-lekki-lagos-state",
+    "name": "Kalac Christal Polytechnic, Lekki, Lagos State.",
+    "shortName": "KCPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "www.kcpoly.ng",
+    "year": "2014",
+    "logoUrl": "/crests/narr/KCPOLY.jpg"
+  },
+  {
+    "id": "kano-state-polytechnic-kano",
+    "name": "Kano State Polytechnic, Kano,",
+    "shortName": "KANO-POLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "kanopoly.edu.ng",
+    "year": "1976",
+    "logoUrl": "/crests/narr/KANO-POLY.jpg"
+  },
+  {
+    "id": "kano-university-of-science-technology-wudil",
+    "name": "Kano University of Science & Technology, Wudil",
+    "shortName": "KUT",
+    "ownership": "State",
+    "web": "http://www.kustportal.edu.ng",
+    "year": "2000",
+    "logoUrl": "/crests/narr/KUT.jpg",
+    "type": "University"
+  },
+  {
+    "id": "kashim-ibrahim-college-of-educ-maiduguri",
+    "name": "Kashim Ibrahim College of Educ., Maiduguri",
+    "shortName": "KICOEM",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/KICOEM.jpg"
+  },
+  {
+    "id": "kebbi-state-university-of-science-and-technology-aliero",
+    "name": "Kebbi State University of Science and Technology, Aliero",
+    "shortName": "KSUSTA",
+    "ownership": "State",
+    "web": "http://www.ksusta.edu.ng",
+    "year": "2006",
+    "logoUrl": "/crests/narr/KSUSTA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ken-sarowiwa-polytechnic-bori",
+    "name": "Ken Sarowiwa Polytechnic, Bori,",
+    "shortName": "KEN-POLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "kenpoly.edu.ng",
+    "year": "1988",
+    "logoUrl": "/crests/narr/KEN-POLY.jpg"
+  },
+  {
+    "id": "kings-polytechnic-ubiaja-edo-state",
+    "name": "Kings Polytechnic, Ubiaja, Edo State",
+    "shortName": "KINGSPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "kingspolytechnic.com",
+    "year": "2010",
+    "logoUrl": "/crests/narr/KINGSPOLY.jpg"
+  },
+  {
+    "id": "kings-university-ode-omu",
+    "name": "Kings University, Ode Omu",
+    "shortName": "UNIKINGS",
+    "ownership": "Private",
+    "web": "http://www.kingsuniversity.edu.ng/",
+    "year": "2015",
+    "logoUrl": "/crests/narr/UNIKINGS.jpg",
+    "type": "University"
+  },
+  {
+    "id": "kinsey-college-of-education-ilorin-kwara-state",
+    "name": "Kinsey College of Education, Ilorin, Kwara State",
+    "shortName": "KINSEYCOED",
+    "type": "College",
+    "ownership": "Private",
+    "web": "www.kinseycollege.edu.ng",
+    "logoUrl": "/crests/narr/KINSEYCOED.jpg"
+  },
+  {
+    "id": "kogi-state-college-of-education-ankpa",
+    "name": "Kogi State College of Education, Ankpa",
+    "shortName": "COEANKPA",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEANKPA.jpg"
+  },
+  {
+    "id": "kogi-state-college-of-education-kabba",
+    "name": "Kogi State College of Education, Kabba",
+    "shortName": "KGSCOEKABBA",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/KGSCOEKABBA.jpg"
+  },
+  {
+    "id": "kogi-state-polytechnic-lokoja",
+    "name": "Kogi State Polytechnic, Lokoja,",
+    "shortName": "KSP",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "kogistatepolytechnic.edu.ng/",
+    "year": "1993",
+    "logoUrl": "/crests/narr/KSP.jpg"
+  },
+  {
+    "id": "kogi-state-university-anyigba",
+    "name": "Kogi State University Anyigba",
+    "shortName": "KSU",
+    "ownership": "State",
+    "web": "http://www.ksu.edu.ng",
+    "year": "1999",
+    "logoUrl": "/crests/narr/KSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "kola-daisi-university-ibadan-oyo-state",
+    "name": "Kola Daisi University Ibadan, Oyo State",
+    "shortName": "KDU",
+    "ownership": "Private",
+    "web": "http://www.koladaisiuniversity.edu.ng/",
+    "year": "2016",
+    "logoUrl": "/crests/narr/KDU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "kwara-state-college-of-education-ilorin",
+    "name": "Kwara State College of Education, Ilorin",
+    "shortName": "KWCOEILORIN",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/KWCOEILORIN.jpg"
+  },
+  {
+    "id": "kwara-state-polytechnic-ilorin",
+    "name": "Kwara State Polytechnic, Ilorin",
+    "shortName": "KWARA-POLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "kwarastatepolytechnic.edu.ng/",
+    "year": "1973",
+    "logoUrl": "/crests/narr/KWARA-POLY.jpg"
+  },
+  {
+    "id": "kwara-state-university-ilorin",
+    "name": "Kwara State University, Ilorin",
+    "shortName": "KWASU",
+    "ownership": "State",
+    "web": "http://www.kwasu.edu.ng",
+    "year": "2009",
+    "logoUrl": "/crests/narr/KWASU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "kwararafa-university-wukari",
+    "name": "Kwararafa University, Wukari",
+    "shortName": "KWU",
+    "ownership": "Private",
+    "web": "http://www.wukarijubileeuniversity.org",
+    "year": "2005",
+    "logoUrl": "/crests/narr/KWU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ladoke-akintola-university-of-technology-ogbomoso",
+    "name": "Ladoke Akintola University of Technology, Ogbomoso",
+    "shortName": "LAUTECH",
+    "ownership": "State",
+    "web": "http://www.lautech.edu.ng",
+    "year": "1990",
+    "logoUrl": "/crests/narr/LAUTECH.jpg",
+    "type": "University"
+  },
+  {
+    "id": "lagos-city-polytechnic-ikeja-lagos-state",
+    "name": "Lagos City Polytechnic, Ikeja, Lagos State.",
+    "shortName": "LAGOSCITYPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "1990",
+    "logoUrl": "/crests/narr/LAGOSCITYPOLY.jpg"
+  },
+  {
+    "id": "lagos-state-polytechnic-ikorodu",
+    "name": "Lagos State Polytechnic, Ikorodu,",
+    "shortName": "LASPOTECH",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "mylaspotech.edu.ng",
+    "year": "1977",
+    "logoUrl": "/crests/narr/LASPOTECH.jpg"
+  },
+  {
+    "id": "lagos-state-university-ojo",
+    "name": "Lagos State University, Ojo",
+    "shortName": "LASU",
+    "ownership": "State",
+    "web": "http://www.lasu.edu.ng",
+    "year": "1983",
+    "logoUrl": "/crests/narr/LASU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "landmark-polytechnic-ayetoro-itele-ogun-state",
+    "name": "Landmark Polytechnic, Ayetoro/Itele Ogun State",
+    "shortName": "LANDMARKPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "www.landmarkpolytechnic.edu.ng",
+    "year": "2018",
+    "logoUrl": "/crests/narr/LANDMARKPOLY.jpg"
+  },
+  {
+    "id": "landmark-university-omu-aran",
+    "name": "Landmark University, Omu-Aran.",
+    "shortName": "LMU",
+    "ownership": "Private",
+    "web": "http://www.lmu.edu.ng",
+    "year": "2011",
+    "logoUrl": "/crests/narr/LMU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "lead-city-university-ibadan",
+    "name": "Lead City University, Ibadan",
+    "shortName": "LCU",
+    "ownership": "Private",
+    "web": "http://www.lcu.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/LCU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "legacy-university-okija-anambra-state",
+    "name": "Legacy University, Okija Anambra State",
+    "shortName": "LUO",
+    "ownership": "Private",
+    "web": "http://www.legacyuniversity.edu.ng/",
+    "year": "2016",
+    "logoUrl": "/crests/narr/LUO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "lens-polytechnic-kawara-state",
+    "name": "Lens Polytechnic, Kawara State",
+    "shortName": "LENSPOLYTECNIC",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2016",
+    "logoUrl": "/crests/narr/LENSPOLYTECNIC.jpg"
+  },
+  {
+    "id": "lighthouse-polytechnic",
+    "name": "Lighthouse Polytechnic,",
+    "shortName": "LIGHTHOUSEPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2008",
+    "logoUrl": "/crests/narr/LIGHTHOUSEPOLY.jpg"
+  },
+  {
+    "id": "madonna-university-okija",
+    "name": "Madonna University, Okija",
+    "shortName": "MUO",
+    "ownership": "Private",
+    "web": "http://www.madonnauniversity.edu.ng",
+    "year": "1999",
+    "logoUrl": "/crests/narr/MUO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "mai-idris-alooma-polytechnic-geidam",
+    "name": "Mai-Idris Alooma Polytechnic, Geidam,",
+    "shortName": "MAI-POLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "maipoly.edu.ng",
+    "year": "2002",
+    "logoUrl": "/crests/narr/MAI-POLY.jpg"
+  },
+  {
+    "id": "marist-polytechnic-umuchigbo-iji-nike-emene-enugu-state",
+    "name": "Marist Polytechnic, Umuchigbo, Iji-Nike, Emene, Enugu State",
+    "shortName": "MARISTPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2016",
+    "logoUrl": "/crests/narr/MARISTPOLY.jpg"
+  },
+  {
+    "id": "mater-dei-polytechnic",
+    "name": "Mater Dei Polytechnic",
+    "shortName": "MATER-DEIPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2018",
+    "logoUrl": "/crests/narr/MATER-DEIPOLY.jpg"
+  },
+  {
+    "id": "mcpherson-university-seriki-sotayo-ajebo",
+    "name": "Mcpherson University, Seriki Sotayo, Ajebo",
+    "shortName": "MCU",
+    "ownership": "Private",
+    "web": "http://www.mcu.edu.ng",
+    "year": "2012",
+    "logoUrl": "/crests/narr/MCU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "michael-okpara-university-of-agricultural-umudike",
+    "name": "Michael Okpara University of Agricultural Umudike",
+    "shortName": "MOUAU",
+    "ownership": "Federal",
+    "web": "http://www.mouau.edu.ng",
+    "year": "1992",
+    "logoUrl": "/crests/narr/MOUAU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "michael-otedola-coll-of-prim-education-lagos",
+    "name": "Michael Otedola Coll. of Prim. Education, Lagos",
+    "shortName": "MOCPED",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/MOCPED.jpg"
+  },
+  {
+    "id": "micheal-cecilia-ibru-university",
+    "name": "Micheal & Cecilia Ibru University",
+    "shortName": "MCIU",
+    "ownership": "Private",
+    "web": "http://mciu.edu.ng/",
+    "year": "2015",
+    "logoUrl": "/crests/narr/MCIU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "modibbo-adama-university-of-technology-yola",
+    "name": "Modibbo Adama University of Technology, Yola",
+    "shortName": "MAUTECH",
+    "ownership": "Federal",
+    "web": "http://www.mautech.edu.ng",
+    "year": "1981",
+    "logoUrl": "/crests/narr/MAUTECH.jpg",
+    "type": "University"
+  },
+  {
+    "id": "moshood-abiola-university-of-science-and-technology-abeokuta",
+    "name": "Moshood Abiola University of Science and Technology Abeokuta",
+    "shortName": "MAUSTECH",
+    "ownership": "State",
+    "web": "https://www.mapoly.edu.ng",
+    "year": "2017",
+    "logoUrl": "/crests/narr/MAUSTECH.jpg",
+    "type": "University"
+  },
+  {
+    "id": "mountain-top-university",
+    "name": "Mountain Top University",
+    "shortName": "MTU",
+    "ownership": "Private",
+    "web": "http://www.mountaintopuniversity.org/",
+    "year": "2015",
+    "logoUrl": "/crests/narr/MTU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "muftau-olanihun-college-of-education-ibadan",
+    "name": "Muftau Olanihun College of Education, Ibadan",
+    "shortName": "SEAIJA",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/SEAIJA.jpg"
+  },
+  {
+    "id": "muhyideen-college-of-education-ilorin",
+    "name": "Muhyideen College of Education, Ilorin",
+    "shortName": "MCOED",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/MCOED.jpg"
+  },
+  {
+    "id": "nacabs-polytechnic-akwanga-nasarawa-state",
+    "name": "Nacabs Polytechnic, Akwanga, Nasarawa State",
+    "shortName": "NACABSPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2013",
+    "logoUrl": "/crests/narr/NACABSPOLY.jpg"
+  },
+  {
+    "id": "nasarawa-state-polytechnic",
+    "name": "Nasarawa State Polytechnic,",
+    "shortName": "NASPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "nasarawastatepoly.edu.ng",
+    "year": "2001",
+    "logoUrl": "/crests/narr/NASPOLY.jpg"
+  },
+  {
+    "id": "nasarawa-state-university-keffi",
+    "name": "Nasarawa State University Keffi",
+    "shortName": "NSUK",
+    "ownership": "State",
+    "web": "http://www.nsuk.edu.ng",
+    "year": "2002",
+    "logoUrl": "/crests/narr/NSUK.jpg",
+    "type": "University"
+  },
+  {
+    "id": "nasarrawa-state-college-of-education-akwanga",
+    "name": "Nasarrawa State College of Education, Akwanga",
+    "shortName": "COEAKWANGA",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEAKWANGA.jpg"
+  },
+  {
+    "id": "national-institute-of-construction-technology-uromi",
+    "name": "National Institute of Construction Technology Uromi",
+    "shortName": "NICTM",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.nict.edu.ng",
+    "year": "2014",
+    "logoUrl": "/crests/narr/NICTM.jpg"
+  },
+  {
+    "id": "national-open-university-of-nigeria-lagos",
+    "name": "National Open University of Nigeria, Lagos",
+    "shortName": "NOUN",
+    "ownership": "Federal",
+    "web": "http://www.nou.edu.ng",
+    "year": "2002",
+    "logoUrl": "/crests/narr/NOUN.jpg",
+    "type": "University"
+  },
+  {
+    "id": "niger-delta-university-yenagoa",
+    "name": "Niger Delta University Yenagoa",
+    "shortName": "NDU",
+    "ownership": "State",
+    "web": "http://www.ndu.edu.ng",
+    "year": "2000",
+    "logoUrl": "/crests/narr/NDU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "niger-state-college-of-education-minna",
+    "name": "Niger State College of Education, Minna",
+    "shortName": "COEMINNA",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEMINNA.jpg"
+  },
+  {
+    "id": "niger-state-polytechnic-zungeru",
+    "name": "Niger State Polytechnic, Zungeru,",
+    "shortName": "NIGER-POLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "http://www.polyzungeruonline.com/",
+    "year": "1991",
+    "logoUrl": "/crests/narr/NIGER-POLY.jpg"
+  },
+  {
+    "id": "nigeria-police-academy-wudil",
+    "name": "Nigeria Police Academy Wudil",
+    "shortName": "POLAC",
+    "ownership": "Federal",
+    "web": "http://polac.edu.ng/",
+    "year": "2013",
+    "logoUrl": "/crests/narr/POLAC.jpg",
+    "type": "University"
+  },
+  {
+    "id": "nigerian-army-institute-of-technology-and-environmental-science-naites-makurdi",
+    "name": "Nigerian Army Institute of Technology and Environmental Science (NAITES) Makurdi",
+    "shortName": "NAITES",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.naitesmkd.edu.ng",
+    "year": "1960",
+    "logoUrl": "/crests/narr/NAITES.jpg"
+  },
+  {
+    "id": "nigerian-army-school-of-education-nase-ilorin",
+    "name": "Nigerian Army School of Education (NASE), Ilorin",
+    "shortName": "NASE",
+    "type": "College",
+    "ownership": "Federal",
+    "logoUrl": "/crests/narr/NASE.jpg"
+  },
+  {
+    "id": "nigerian-army-university-biu",
+    "name": "Nigerian Army University Biu",
+    "shortName": "NAUB",
+    "ownership": "Federal",
+    "web": "https://naub.edu.ng/",
+    "year": "2018",
+    "logoUrl": "/crests/narr/NAUB.jpg",
+    "type": "University"
+  },
+  {
+    "id": "nigerian-defence-academy-kaduna",
+    "name": "Nigerian Defence Academy Kaduna",
+    "shortName": "NDA",
+    "ownership": "Federal",
+    "web": "http://www.nda.edu.ng",
+    "year": "1985",
+    "logoUrl": "/crests/narr/NDA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "nigerian-maritime-university-okerenkoko-delta-state",
+    "name": "Nigerian Maritime University Okerenkoko, Delta State",
+    "shortName": "NMU",
+    "ownership": "Federal",
+    "web": "",
+    "year": "2018",
+    "logoUrl": "/crests/narr/NMU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "nile-university-of-nigeria-abuja",
+    "name": "Nile University of Nigeria, Abuja",
+    "shortName": "NTNU",
+    "ownership": "Private",
+    "web": "http://www.ntnu.edu.ng",
+    "year": "2009",
+    "logoUrl": "/crests/narr/NTNU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "nnamdi-azikiwe-university-awka",
+    "name": "Nnamdi Azikiwe University, Awka",
+    "shortName": "UNIZIK",
+    "ownership": "Federal",
+    "web": "http://www.unizik.edu.ng",
+    "year": "1992",
+    "logoUrl": "/crests/narr/UNIZIK.jpg",
+    "type": "University"
+  },
+  {
+    "id": "nogak-polytechnic-ikom-cross-rivers-state",
+    "name": "Nogak Polytechnic, Ikom, Cross Rivers State",
+    "shortName": "NAGOKPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2012",
+    "logoUrl": "/crests/narr/NAGOKPOLY.jpg"
+  },
+  {
+    "id": "novena-university-ogume",
+    "name": "Novena University, Ogume",
+    "shortName": "NUO",
+    "ownership": "Private",
+    "web": "http://www.novenauniversity.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/NUO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "nuhu-bamalli-polytechnic-zaria",
+    "name": "Nuhu Bamalli Polytechnic, Zaria,",
+    "shortName": "NUBAPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "nubapoly.edu.ng",
+    "year": "1989",
+    "logoUrl": "/crests/narr/NUBAPOLY.jpg"
+  },
+  {
+    "id": "nwafor-orizu-college-of-education-nsugbe",
+    "name": "Nwafor Orizu College of Education, Nsugbe",
+    "shortName": "NOCEN",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/NOCEN.jpg"
+  },
+  {
+    "id": "obafemi-awolowo-university-ile-ife",
+    "name": "Obafemi Awolowo University,Ile-Ife",
+    "shortName": "OAU",
+    "ownership": "Federal",
+    "web": "http://www.oauife.edu.ng",
+    "year": "1962",
+    "logoUrl": "/crests/narr/OAU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "obong-university-obong-ntak",
+    "name": "Obong University, Obong Ntak",
+    "shortName": "OUO",
+    "ownership": "Private",
+    "web": "http://www.obonguniversity.net",
+    "year": "2007",
+    "logoUrl": "/crests/narr/OUO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "oduduwa-university-ipetumodu-osun-state",
+    "name": "Oduduwa University, Ipetumodu - Osun State",
+    "shortName": "OUI",
+    "ownership": "Private",
+    "web": "http://www.oduduwauniversity.edu.ng",
+    "year": "2009",
+    "logoUrl": "/crests/narr/OUI.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ogun-state-institute-of-technology-igbesa",
+    "name": "Ogun State Institute of Technology, Igbesa",
+    "shortName": "OGITECH",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "ogitech.edu.ng",
+    "year": "2004",
+    "logoUrl": "/crests/narr/OGITECH.jpg"
+  },
+  {
+    "id": "ogun-state-polytechnic-ipokia",
+    "name": "Ogun State Polytechnic, Ipokia",
+    "shortName": "OGUNPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "mapoly.edu.ng",
+    "year": "2017",
+    "logoUrl": "/crests/narr/OGUNPOLY.jpg"
+  },
+  {
+    "id": "oke-ogun-polytechnic-shaki",
+    "name": "Oke-Ogun Polytechnic, Shaki,",
+    "shortName": "OKE-OGUNPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "www.tops.edu.ng",
+    "year": "2013",
+    "logoUrl": "/crests/narr/OKE-OGUNPOLY.jpg"
+  },
+  {
+    "id": "olabisi-onabanjo-university-ago-iwoye",
+    "name": "Olabisi Onabanjo University, Ago Iwoye",
+    "shortName": "OSU",
+    "ownership": "State",
+    "web": "http://www.oouagoiwoye.edu.ng",
+    "year": "1982",
+    "logoUrl": "/crests/narr/OSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ondo-state-university-of-medical-sciences",
+    "name": "Ondo State University of Medical Sciences",
+    "shortName": "UNIMED",
+    "ownership": "State",
+    "web": "http://www.unimed.edu.ng",
+    "year": "2015",
+    "logoUrl": "/crests/narr/UNIMED.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ondo-state-university-of-science-and-technology-okitipupa",
+    "name": "Ondo State University of Science and Technology Okitipupa",
+    "shortName": "OSUSTECH",
+    "ownership": "State",
+    "web": "http://www.osustech.edu.ng",
+    "year": "2008",
+    "logoUrl": "/crests/narr/OSUSTECH.jpg",
+    "type": "University"
+  },
+  {
+    "id": "osisa-tech-coll-of-education-enugu",
+    "name": "OSISA Tech. Coll. of Education, Enugu",
+    "shortName": "OSISATECH",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/OSISATECH.jpg"
+  },
+  {
+    "id": "osisatech-college-of-education-enugu",
+    "name": "Osisatech College of Education, Enugu",
+    "shortName": "OSISATECH",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/OSISATECH.jpg"
+  },
+  {
+    "id": "osun-state-college-of-education-ilesa",
+    "name": "Osun State College of Education, Ilesa",
+    "shortName": "COEILESA",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEILESA.jpg"
+  },
+  {
+    "id": "osun-state-college-of-technology",
+    "name": "Osun State College of Technology,",
+    "shortName": "OSCOTECH",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "oscotechesaoke.edu.ng",
+    "year": "1991",
+    "logoUrl": "/crests/narr/OSCOTECH.jpg"
+  },
+  {
+    "id": "osun-state-polytechnic-iree",
+    "name": "Osun State Polytechnic, Iree,",
+    "shortName": "OSPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "ospoly.edves.net",
+    "year": "1992",
+    "logoUrl": "/crests/narr/OSPOLY.jpg"
+  },
+  {
+    "id": "osun-state-university-osogbo",
+    "name": "Osun State University Osogbo",
+    "shortName": "UNIOSUN",
+    "ownership": "State",
+    "web": "http://www.uniosun.edu.ng",
+    "year": "2006",
+    "logoUrl": "/crests/narr/UNIOSUN.jpg",
+    "type": "University"
+  },
+  {
+    "id": "our-saviour-institute-of-science-agriculture-technology-enugu",
+    "name": "Our Saviour Institute of Science, Agriculture & Technology, Enugu,",
+    "shortName": "OSISATECH",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "1989",
+    "logoUrl": "/crests/narr/OSISATECH.jpg"
+  },
+  {
+    "id": "oyo-state-technical-university-ibadan",
+    "name": "Oyo State Technical University Ibadan",
+    "shortName": "TECH-U",
+    "ownership": "State",
+    "web": "https://tech-u.edu.ng/",
+    "year": "2012",
+    "logoUrl": "/crests/narr/TECH-U.jpg",
+    "type": "University"
+  },
+  {
+    "id": "pamo-university-of-medical-sciences-portharcourt",
+    "name": "PAMO University of Medical Sciences, Portharcourt",
+    "shortName": "PUMS",
+    "ownership": "Private",
+    "web": "http://www.pums.edu.ng",
+    "year": "2017",
+    "logoUrl": "/crests/narr/PUMS.jpg",
+    "type": "University"
+  },
+  {
+    "id": "pan-atlantic-university-lagos",
+    "name": "Pan-Atlantic University, Lagos",
+    "shortName": "PAU",
+    "ownership": "Private",
+    "web": "http://www.pau.edu.ng",
+    "year": "2002",
+    "logoUrl": "/crests/narr/PAU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "paul-university-awka-anambra-state",
+    "name": "Paul University, Awka - Anambra State",
+    "shortName": "PUA",
+    "ownership": "Private",
+    "web": "http://www.pauluniversity.edu.ng",
+    "year": "2009",
+    "logoUrl": "/crests/narr/PUA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "peaceland-college-of-education-enugu",
+    "name": "Peaceland College of Education, Enugu",
+    "shortName": "PCE",
+    "type": "College",
+    "ownership": "Private",
+    "web": "www.peaceland.edu,ng",
+    "logoUrl": "/crests/narr/PCE.jpg"
+  },
+  {
+    "id": "petroleum-training-institute-effurun",
+    "name": "Petroleum Training Institute Effurun",
+    "shortName": "PTI",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.pti.edu.ng",
+    "year": "1972",
+    "logoUrl": "/crests/narr/PTI.jpg"
+  },
+  {
+    "id": "plateau-state-polytechnic-barkin-ladi",
+    "name": "Plateau State Polytechnic, Barkin-Ladi,",
+    "shortName": "PLA-POLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "plapoly.org",
+    "year": "1978",
+    "logoUrl": "/crests/narr/PLA-POLY.jpg"
+  },
+  {
+    "id": "plateau-state-university-bokkos",
+    "name": "Plateau State University Bokkos",
+    "shortName": "PLASU",
+    "ownership": "State",
+    "web": "http://www.plasu.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/PLASU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "port-harcourt-polytechnic",
+    "name": "Port-Harcourt Polytechnic",
+    "shortName": "PHPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "www.port-harcourtpoly.edu.ng",
+    "year": "1991",
+    "logoUrl": "/crests/narr/PHPOLY.jpg"
+  },
+  {
+    "id": "precious-cornerstone-university-oyo",
+    "name": "Precious Cornerstone University, Oyo",
+    "shortName": "PCU",
+    "ownership": "Private",
+    "web": "http://www.pcu.edu.ng",
+    "year": "2017",
+    "logoUrl": "/crests/narr/PCU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "prime-polytechnic-jida-bassa-ajaokuta-kogi-state",
+    "name": "Prime Polytechnic, Jida Bassa, Ajaokuta, Kogi State.",
+    "shortName": "PRIME-PLOY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2015",
+    "logoUrl": "/crests/narr/PRIME-PLOY.jpg"
+  },
+  {
+    "id": "ramat-polytechnic-maiduguri",
+    "name": "Ramat Polytechnic, Maiduguri,",
+    "shortName": "RAMAT",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "ramatpoly.edu.ng",
+    "year": "1976",
+    "logoUrl": "/crests/narr/RAMAT.jpg"
+  },
+  {
+    "id": "redeemer-s-university-ede",
+    "name": "Redeemer's University, Ede",
+    "shortName": "RUN",
+    "ownership": "Private",
+    "web": "http://www.run.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/RUN.jpg",
+    "type": "University"
+  },
+  {
+    "id": "redeemers-college-of-technology-and-management-rectem",
+    "name": "Redeemers College of Technology and Management (RECTEM),",
+    "shortName": "RECTEM",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "www.rectem.edu.ng",
+    "year": "2018",
+    "logoUrl": "/crests/narr/RECTEM.jpg"
+  },
+  {
+    "id": "renaissance-university-enugu",
+    "name": "Renaissance University, Enugu",
+    "shortName": "RNU",
+    "ownership": "Private",
+    "web": "http://www.renaissanceuniversityng.com",
+    "year": "2005",
+    "logoUrl": "/crests/narr/RNU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "rhema-university-obeama-asa-rivers-state",
+    "name": "Rhema University, Obeama-Asa - Rivers State",
+    "shortName": "RURivers",
+    "ownership": "Private",
+    "web": "http://www.rhemauniversity.edu.ng",
+    "year": "2009",
+    "logoUrl": "/crests/narr/RURivers.jpg",
+    "type": "University"
+  },
+  {
+    "id": "ritman-university-ikot-ekpene-akwa-ibom",
+    "name": "Ritman University, Ikot Ekpene, Akwa Ibom",
+    "shortName": "RU",
+    "ownership": "Private",
+    "web": "http://www.ritmanuniversity.edu.ng",
+    "year": "2015",
+    "logoUrl": "/crests/narr/RU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "river-state-university",
+    "name": "River State University",
+    "shortName": "RSU",
+    "ownership": "State",
+    "web": "http://www.rsu.edu.ng",
+    "year": "1979",
+    "logoUrl": "/crests/narr/RSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "rivers-college-of-education-rumuolumeni",
+    "name": "Rivers College of Education, Rumuolumeni",
+    "shortName": "IAUOE",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/IAUOE.jpg"
+  },
+  {
+    "id": "ronik-polytechnic-lagos-state",
+    "name": "Ronik Polytechnic Lagos State.",
+    "shortName": "RONICPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2001",
+    "logoUrl": "/crests/narr/RONICPOLY.jpg"
+  },
+  {
+    "id": "rufus-giwa-polytechnic-owo",
+    "name": "Rufus Giwa Polytechnic, Owo,",
+    "shortName": "RUGIPO",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "rugipo.edu.ng",
+    "year": "1979",
+    "logoUrl": "/crests/narr/RUGIPO.jpg"
+  },
+  {
+    "id": "sa-adatu-rimi-college-of-education-kumbotso-kano",
+    "name": "Sa'adatu Rimi College of Education, Kumbotso, Kano",
+    "shortName": "SRCOE",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/SRCOE.jpg"
+  },
+  {
+    "id": "saf-polytechnic-iseyin-oyo-state",
+    "name": "Saf Polytechnic, Iseyin Oyo State.",
+    "shortName": "SAFPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2018",
+    "logoUrl": "/crests/narr/SAFPOLY.jpg"
+  },
+  {
+    "id": "salem-university-lokoja",
+    "name": "Salem University, Lokoja",
+    "shortName": "SU",
+    "ownership": "Private",
+    "web": "http://www.salemuniversity.org",
+    "year": "2007",
+    "logoUrl": "/crests/narr/SU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "samuel-adegboyega-university-ogwa",
+    "name": "Samuel Adegboyega University, Ogwa.",
+    "shortName": "SAU",
+    "ownership": "Private",
+    "web": "http://www.sau.edu.ng",
+    "year": "2011",
+    "logoUrl": "/crests/narr/SAU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "savanah-institute-of-technology-ishieke-junction-enugu",
+    "name": "Savanah Institute of Technology, Ishieke Junction, Enugu",
+    "shortName": "SAVANAH",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "www.savannah.edu.ng",
+    "year": "2017",
+    "logoUrl": "/crests/narr/SAVANAH.jpg"
+  },
+  {
+    "id": "shaka-polytechnic-ogiso",
+    "name": "Shaka Polytechnic, Ogiso,",
+    "shortName": "SHAKAPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2013",
+    "logoUrl": "/crests/narr/SHAKAPOLY.jpg"
+  },
+  {
+    "id": "shehu-shagari-college-of-education-sokoto",
+    "name": "Shehu shagari College of Education, Sokoto",
+    "shortName": "SSCOESOK",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/SSCOESOK.jpg"
   },
   {
     "id": "skyline-university-kano",
@@ -1482,6 +3024,551 @@
     "ownership": "Private",
     "web": "http://www.sun.edu.ng",
     "year": "2018",
-    "logoUrl": "/crests/narr/SUK.jpg"
+    "logoUrl": "/crests/narr/SUK.jpg",
+    "type": "University"
+  },
+  {
+    "id": "sokoto-state-university",
+    "name": "Sokoto State University",
+    "shortName": "SSU",
+    "ownership": "State",
+    "web": "http://www.ssu.edu.ng",
+    "year": "2009",
+    "logoUrl": "/crests/narr/SSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "southwestern-university-oku-owa",
+    "name": "Southwestern University, Oku Owa",
+    "shortName": "SUNOGWA",
+    "ownership": "Private",
+    "web": "http://www.southwesternuniversity.edu.ng",
+    "year": "2012",
+    "logoUrl": "/crests/narr/SUNOGWA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "spiritan-university-nneochi-abia-state",
+    "name": "Spiritan University, Nneochi Abia State",
+    "shortName": "SUN",
+    "ownership": "Private",
+    "web": "http://www.spiritanuniversity.edu.ng",
+    "year": "2017",
+    "logoUrl": "/crests/narr/SUN.jpg",
+    "type": "University"
+  },
+  {
+    "id": "st-augustine-coll-of-education-lagos",
+    "name": "St. Augustine Coll. of Education, Lagos",
+    "shortName": "SACOED",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/SACOED.jpg"
+  },
+  {
+    "id": "st-augustine-college-of-education-project-time-lagos",
+    "name": "St. Augustine College of Education (Project Time), Lagos",
+    "shortName": "SACOED",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/SACOED.jpg"
+  },
+  {
+    "id": "st-mary-polytechnic-kwamba-niger-state",
+    "name": "St. Mary Polytechnic, Kwamba, Niger State",
+    "shortName": "MARYPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2015",
+    "logoUrl": "/crests/narr/MARYPOLY.jpg"
+  },
+  {
+    "id": "sule-lamido-university-kafin-hausa-jigawa",
+    "name": "Sule Lamido University, Kafin Hausa, Jigawa",
+    "shortName": "SLU",
+    "ownership": "State",
+    "web": "http://www.slu.edu.ng",
+    "year": "2013",
+    "logoUrl": "/crests/narr/SLU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "summit-university",
+    "name": "Summit University",
+    "shortName": "SUNO",
+    "ownership": "Private",
+    "web": "http://www.summituniversity.edu.ng",
+    "year": "2015",
+    "logoUrl": "/crests/narr/SUNO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "sure-foundation-polytechnic-akwa-ibom-state",
+    "name": "Sure Foundation Polytechnic Akwa Ibom State",
+    "shortName": "SUREPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "www.sfp.edu.ng",
+    "year": "2016",
+    "logoUrl": "/crests/narr/SUREPOLY.jpg"
+  },
+  {
+    "id": "tai-solarin-college-of-education-ijebu-ode",
+    "name": "Tai Solarin College of Education, Ijebu-Ode",
+    "shortName": "TASUED",
+    "type": "College",
+    "ownership": "State",
+    "web": "www.tasce.edu.ng",
+    "logoUrl": "/crests/narr/TASUED.jpg"
+  },
+  {
+    "id": "tai-solarin-university-of-education-ijebu-ode",
+    "name": "Tai Solarin University of Education Ijebu Ode",
+    "shortName": "TASUED",
+    "ownership": "State",
+    "web": "http://www.tasued.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/TASUED.jpg",
+    "type": "University"
+  },
+  {
+    "id": "tansian-university-umunya",
+    "name": "Tansian University, Umunya",
+    "shortName": "TANU",
+    "ownership": "Private",
+    "web": "http://tansianuniversity.edu.ng/",
+    "year": "2007",
+    "logoUrl": "/crests/narr/TANU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "taraba-state-university-jalingo",
+    "name": "Taraba State University, Jalingo",
+    "shortName": "TSU",
+    "ownership": "State",
+    "web": "http://www.tsuniversity.edu.ng",
+    "year": "2008",
+    "logoUrl": "/crests/narr/TSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "temple-gate-polytechnic-abayi",
+    "name": "Temple Gate Polytechnic, Abayi,",
+    "shortName": "TAMPLE-GATEPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2009",
+    "logoUrl": "/crests/narr/TAMPLE-GATEPOLY.jpg"
+  },
+  {
+    "id": "the-college-of-education-nsukka",
+    "name": "The College of Education, Nsukka",
+    "shortName": "TCEN",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/TCEN.jpg"
+  },
+  {
+    "id": "the-polytechnic-ibadan",
+    "name": "The Polytechnic Ibadan,",
+    "shortName": "POLY-IBADAN",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "polyibadan.edu.ng",
+    "year": "1970",
+    "logoUrl": "/crests/narr/POLY-IBADAN.jpg"
+  },
+  {
+    "id": "the-polytechnic-otada-adoka",
+    "name": "The Polytechnic Otada Adoka,",
+    "shortName": "OTADA-ADOKAPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "web": "www.thepolytechnicadoka.edu.ng",
+    "year": "2016",
+    "logoUrl": "/crests/narr/OTADA-ADOKAPOLY.jpg"
+  },
+  {
+    "id": "the-polytechnic-igbo-owu-kwara-state",
+    "name": "The Polytechnic, Igbo-Owu, Kwara State",
+    "shortName": "IGBO-OWOPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2015",
+    "logoUrl": "/crests/narr/IGBO-OWOPOLY.jpg"
+  },
+  {
+    "id": "the-polytechnic-ile-ife",
+    "name": "The Polytechnic, Ile Ife,",
+    "shortName": "ILE-IFEPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "1994",
+    "logoUrl": "/crests/narr/ILE-IFEPOLY.jpg"
+  },
+  {
+    "id": "the-polytechnic-imesi-ile-osun-state-acronym",
+    "name": "The Polytechnic, Imesi-Ile Osun State acronym",
+    "shortName": "TPII",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2013",
+    "logoUrl": "/crests/narr/TPII.jpg"
+  },
+  {
+    "id": "tower-polytechnic-ibadan",
+    "name": "Tower Polytechnic, Ibadan,",
+    "shortName": "TOWERPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2010",
+    "logoUrl": "/crests/narr/TOWERPOLY.jpg"
+  },
+  {
+    "id": "trinity-polytechnic-uyo-akwa-ibom-state",
+    "name": "Trinity Polytechnic Uyo, Akwa Ibom State",
+    "shortName": "TRINITYPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2016",
+    "logoUrl": "/crests/narr/TRINITYPOLY.jpg"
+  },
+  {
+    "id": "uma-ukpai-polytechnic-asaga-ohafia-abia-state",
+    "name": "Uma Ukpai Polytechnic, Asaga Ohafia, Abia State",
+    "shortName": "UMA-OKPAIPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2017",
+    "logoUrl": "/crests/narr/UMA-OKPAIPOLY.jpg"
+  },
+  {
+    "id": "umar-ibn-ibrahim-el-kanemi-college-of-education-science-and-technology-bama",
+    "name": "Umar Ibn Ibrahim El-Kanemi College of Education, Science and Technology, Bama",
+    "shortName": "COEBAMA",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEBAMA.jpg"
+  },
+  {
+    "id": "umar-musa-yar-adua-university-katsina",
+    "name": "Umar Musa Yar' Adua University Katsina",
+    "shortName": "UMYU",
+    "ownership": "State",
+    "web": "http://www.umyu.edu.ng",
+    "year": "2006",
+    "logoUrl": "/crests/narr/UMYU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "umaru-ali-shinkafi-polytechnic-sokoto",
+    "name": "Umaru Ali Shinkafi Polytechnic, Sokoto,",
+    "shortName": "SOSPOLY",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "sospoly.edu.ng",
+    "year": "2000",
+    "logoUrl": "/crests/narr/SOSPOLY.jpg"
+  },
+  {
+    "id": "unity-college-of-education-auka-adoka-benue",
+    "name": "Unity College of Education, Auka Adoka, Benue",
+    "shortName": "EEDU",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/EEDU.jpg"
+  },
+  {
+    "id": "university-of-abuja-gwagwalada",
+    "name": "University of Abuja, Gwagwalada",
+    "shortName": "UNIABUJA",
+    "ownership": "Federal",
+    "web": "http://www.uniabuja.edu.ng",
+    "year": "1988",
+    "logoUrl": "/crests/narr/UNIABUJA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-africa-toru-orua-bayelsa-state",
+    "name": "University of Africa Toru Orua, Bayelsa State",
+    "shortName": "UAT",
+    "ownership": "State",
+    "web": "https://www.uat.edu.ng/public/",
+    "year": "2016",
+    "logoUrl": "/crests/narr/UAT.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-agriculture-makurdi",
+    "name": "University of Agriculture, Makurdi",
+    "shortName": "UAM",
+    "ownership": "Federal",
+    "web": "http://www.uam.edu.ng",
+    "year": "1988",
+    "logoUrl": "/crests/narr/UAM.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-benin",
+    "name": "University of Benin",
+    "shortName": "UNIBEN",
+    "ownership": "Federal",
+    "web": "http://www.uniben.edu.ng",
+    "year": "1970",
+    "logoUrl": "/crests/narr/UNIBEN.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-calabar",
+    "name": "University of Calabar",
+    "shortName": "UNICAL",
+    "ownership": "Federal",
+    "web": "http://www.unical.edu.ng",
+    "year": "1975",
+    "logoUrl": "/crests/narr/UNICAL.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-ibadan",
+    "name": "University of Ibadan",
+    "shortName": "UI",
+    "ownership": "Federal",
+    "web": "http://www.ui.edu.ng",
+    "year": "1948",
+    "logoUrl": "/crests/narr/UI.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-ilorin",
+    "name": "University of Ilorin",
+    "shortName": "UIL",
+    "ownership": "Federal",
+    "web": "http://www.unilorin.edu.ng",
+    "year": "1975",
+    "logoUrl": "/crests/narr/UIL.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-jos",
+    "name": "University of Jos",
+    "shortName": "UNIJOS",
+    "ownership": "Federal",
+    "web": "http://www.unijos.edu.ng",
+    "year": "1975",
+    "logoUrl": "/crests/narr/UNIJOS.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-lagos",
+    "name": "University of Lagos",
+    "shortName": "UNILAG",
+    "ownership": "Federal",
+    "web": "http://www.unilag.edu.ng",
+    "year": "1962",
+    "logoUrl": "/crests/narr/UNILAG.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-maiduguri",
+    "name": "University of Maiduguri",
+    "shortName": "UNIMAID",
+    "ownership": "Federal",
+    "web": "http://www.unimaid.edu.ng",
+    "year": "1975",
+    "logoUrl": "/crests/narr/UNIMAID.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-mkar-mkar",
+    "name": "University of Mkar, Mkar",
+    "shortName": "NKST",
+    "ownership": "Private",
+    "web": "http://www.unimkar.edu.ng",
+    "year": "2005",
+    "logoUrl": "/crests/narr/NKST.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-nigeria-nsukka",
+    "name": "University of Nigeria, Nsukka",
+    "shortName": "UNN",
+    "ownership": "Federal",
+    "web": "http://www.unn.edu.ng",
+    "year": "1960",
+    "logoUrl": "/crests/narr/UNN.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-port-harcourt",
+    "name": "University of Port-Harcourt",
+    "shortName": "UNIPORT",
+    "ownership": "Federal",
+    "web": "http://www.uniport.edu.ng",
+    "year": "1975",
+    "logoUrl": "/crests/narr/UNIPORT.jpg",
+    "type": "University"
+  },
+  {
+    "id": "university-of-uyo",
+    "name": "University of Uyo",
+    "shortName": "UNIUYO",
+    "ownership": "Federal",
+    "web": "http://www.uniuyo.edu.ng",
+    "year": "1991",
+    "logoUrl": "/crests/narr/UNIUYO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "usumanu-danfodiyo-university",
+    "name": "Usumanu Danfodiyo University",
+    "shortName": "UDU",
+    "ownership": "Federal",
+    "web": "http://www.udusok.edu.ng",
+    "year": "1975",
+    "logoUrl": "/crests/narr/UDU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "uyo-city-polytechnic",
+    "name": "Uyo City Polytechnic,",
+    "shortName": "OYO-CITYPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2014",
+    "logoUrl": "/crests/narr/OYO-CITYPOLY.jpg"
+  },
+  {
+    "id": "valley-view-polytechnic-ohafia-abia-state",
+    "name": "Valley View Polytechnic, Ohafia, Abia State",
+    "shortName": "VVP-POLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "2016",
+    "logoUrl": "/crests/narr/VVP-POLY.jpg"
+  },
+  {
+    "id": "veritas-university-abuja",
+    "name": "Veritas University, Abuja",
+    "shortName": "VUNA",
+    "ownership": "Private",
+    "web": "http://www.veritas.edu.ng",
+    "year": "2007",
+    "logoUrl": "/crests/narr/VUNA.jpg",
+    "type": "University"
+  },
+  {
+    "id": "waziri-umaru-federal-polytechnic-p-m-b-1034-birnin-kebbi",
+    "name": "Waziri Umaru Federal Polytechnic, P.M.B. 1034, Birnin Kebbi.",
+    "shortName": "WUFPOBK",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.wufpbk.edu.ng",
+    "year": "1976",
+    "logoUrl": "/crests/narr/WUFPOBK.jpg"
+  },
+  {
+    "id": "wellspring-university-evbuobanosa-edo-state",
+    "name": "Wellspring University, Evbuobanosa - Edo State",
+    "shortName": "WU",
+    "ownership": "Private",
+    "web": "http://www.wellspringuniversity.net",
+    "year": "2009",
+    "logoUrl": "/crests/narr/WU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "wesley-university-of-science-technology-ondo",
+    "name": "Wesley University. of Science & Technology, Ondo",
+    "shortName": "WUSTO",
+    "ownership": "Private",
+    "web": "http://www.wusto.edu.ng",
+    "year": "2007",
+    "logoUrl": "/crests/narr/WUSTO.jpg",
+    "type": "University"
+  },
+  {
+    "id": "western-delta-university-oghara-delta-state",
+    "name": "Western Delta University, Oghara Delta State",
+    "shortName": "WDU",
+    "ownership": "Private",
+    "web": "http://wdu.edu.ng",
+    "year": "2007",
+    "logoUrl": "/crests/narr/WDU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "wolex-polytechnic-iwo",
+    "name": "Wolex Polytechnic, Iwo.",
+    "shortName": "WOLEXPOLY",
+    "type": "Polytechnic",
+    "ownership": "Private",
+    "year": "1996",
+    "logoUrl": "/crests/narr/WOLEXPOLY.jpg"
+  },
+  {
+    "id": "yaba-college-of-technology-p-m-b-2011-yaba-lagos-state",
+    "name": "Yaba College of Technology, P.M.B. 2011, Yaba, Lagos State.",
+    "shortName": "YABATECH",
+    "type": "Polytechnic",
+    "ownership": "Federal",
+    "web": "www.yabatech.edu.ng",
+    "year": "1947",
+    "logoUrl": "/crests/narr/YABATECH.jpg"
+  },
+  {
+    "id": "yewa-central-college-of-education-ayetoro",
+    "name": "Yewa Central College of Education, Ayetoro",
+    "shortName": "YEWACOED",
+    "type": "College",
+    "ownership": "Private",
+    "logoUrl": "/crests/narr/YEWACOED.jpg"
+  },
+  {
+    "id": "yobe-state-university-damaturu",
+    "name": "Yobe State University, Damaturu",
+    "shortName": "YSU",
+    "ownership": "State",
+    "web": "http://www.ysu.edu.ng",
+    "year": "2006",
+    "logoUrl": "/crests/narr/YSU.jpg",
+    "type": "University"
+  },
+  {
+    "id": "yusuf-maitama-sule-university-kano",
+    "name": "Yusuf Maitama Sule University Kano",
+    "shortName": "YUMSUK",
+    "ownership": "State",
+    "web": "http://www.nwu.edu.ng",
+    "year": "2012",
+    "logoUrl": "/crests/narr/YUMSUK.jpg",
+    "type": "University"
+  },
+  {
+    "id": "zamfara-state-college-of-arts-and-science-sani-abacha-way-sokoto-road",
+    "name": "Zamfara State College of Arts and Science, Sani Abacha Way, Sokoto Road,",
+    "shortName": "ZACASZAMFARA",
+    "type": "Polytechnic",
+    "ownership": "State",
+    "web": "www.zacas.com.ng",
+    "year": "2000",
+    "logoUrl": "/crests/narr/ZACASZAMFARA.jpg"
+  },
+  {
+    "id": "zamfara-state-college-of-education-maru",
+    "name": "Zamfara State College of Education, Maru",
+    "shortName": "COEMARU",
+    "type": "College",
+    "ownership": "State",
+    "logoUrl": "/crests/narr/COEMARU.jpg"
+  },
+  {
+    "id": "zamfara-state-university",
+    "name": "Zamfara State University",
+    "shortName": "ZSU",
+    "ownership": "State",
+    "web": "",
+    "year": "2018",
+    "logoUrl": "/crests/narr/ZSU.jpg",
+    "type": "University"
   }
 ]

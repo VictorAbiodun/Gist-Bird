@@ -4,6 +4,7 @@ export interface NigerianUniversity {
   id: string;
   name: string;
   shortName: string;
+  type?: string;
   ownership?: string;
   web?: string;
   year?: string;
@@ -46,6 +47,7 @@ interface RawNarrUni {
   id: string;
   name: string;
   shortName: string;
+  type?: string;
   ownership?: string;
   web?: string;
   year?: string;
@@ -61,6 +63,7 @@ export const NIGERIAN_UNIVERSITIES: NigerianUniversity[] = (
     id: u.id,
     name: u.name,
     shortName: u.shortName,
+    type: u.type,
     ownership: u.ownership,
     web: u.web,
     year: u.year,

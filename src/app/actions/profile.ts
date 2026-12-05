@@ -103,17 +103,19 @@ export async function saveProfile(input: ProfileInput): Promise<{ error?: string
       .eq('id', user.id);
   }
 
+  // Never store base64 photo_url inside auth user_metadata (bloats JWT cookies past 16 KB -> HTTP 431).
+  // Photos are stored strictly in profiles.photo_url.
   const metaUpdates: Record<string, unknown> = {
     account_type: resolvedAccountType,
     school_verified: resolvedVerified,
     user_tag: cleanTag,
+    photo_url: null,
   };
   if (resolvedAccountType === 'general') metaUpdates.university = '';
   else if (v.university !== undefined) metaUpdates.university = v.university;
   if (v.country !== undefined) metaUpdates.country = v.country;
   if (v.age !== undefined) metaUpdates.age = v.age;
   if (v.gender !== undefined) metaUpdates.gender = v.gender;
-  if (v.photoUrl !== undefined) metaUpdates.photo_url = v.photoUrl;
 
   await admin.auth.admin.updateUserById(user.id, {
     user_metadata: {

@@ -35,11 +35,12 @@ export async function POST(request: Request) {
     const deduped = [
       subscription,
       ...existing.filter((s) => s?.endpoint && s.endpoint !== subscription.endpoint),
-    ].slice(0, 5);
+    ].slice(0, 2);
 
     await admin.auth.admin.updateUserById(user.id, {
       user_metadata: {
         ...(user.user_metadata ?? {}),
+        photo_url: null,
         push_subscriptions: deduped,
       },
     });

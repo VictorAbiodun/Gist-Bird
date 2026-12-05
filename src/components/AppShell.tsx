@@ -9,6 +9,7 @@ import { setOnlineUserIds } from '@/lib/presenceStore';
 import { TabBar } from './TabBar';
 import { InstallPrompt } from './InstallPrompt';
 import { PushNotificationManager } from './PushNotificationManager';
+import { E2eeKeySync } from './E2eeKeySync';
 import { initNavDirectionListener } from '@/lib/navDirection';
 
 const HIDE_BAR = ['/chat/', '/feed/', '/write', '/flight/', '/paper/', '/report', '/me/edit', '/settings/'];
@@ -140,6 +141,7 @@ export function AppShell({
   return (
     <MotionConfig reducedMotion="user">
       <div className={`relative flex flex-1 flex-col w-full ${hide ? 'min-h-dvh' : 'min-h-dvh pb-[88px]'}`}>
+        <E2eeKeySync userId={userId} />
         <PushNotificationManager userId={userId} />
         <InstallPrompt />
         {children}

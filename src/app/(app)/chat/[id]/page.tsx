@@ -2,13 +2,21 @@ import { notFound } from 'next/navigation';
 import { getChat, getChatMessageMeta, getChatReadReceipt, getChats, getFriendProfilePreview, getMessageReactions, getMessageReplies, getUserLastSeen } from '@/lib/data';
 import { createClient } from '@/lib/supabase/server';
 import { ChatThread } from '@/components/ChatThread';
+import { MESSAGE_TTL_MS } from '@/lib/security';
 import type { Message } from '@/lib/types';
 
 export default async function ChatPage({ params }: { params: { id: string } }) {
   const chat = await getChat(params.id);
   if (!chat) notFound();
+  const cutoffIso = new Date(Date.now() - MESSAGE_TTL_MS).toISOString();
   const [{ data }, otherLastReadAt, otherLastSeenAt, reactions, replies, otherProfilePreview, messageMeta, allChats] = await Promise.all([
-    createClient().from('messages').select('*').eq('chat_id', chat.id).order('id', { ascending: false }).limit(250),
+    createClient()
+      .from('messages')
+      .select('*')
+      .eq('chat_id', chat.id)
+      .gte('created_at', cutoffIso)
+      .order('id', { ascending: false })
+      .limit(250),
     getChatReadReceipt(chat.id, chat.other_id),
     getUserLastSeen(chat.other_id),
     getMessageReactions(chat.id),
@@ -31,6 +39,7 @@ export default async function ChatPage({ params }: { params: { id: string } }) {
         otherUserTag={chat.other_user_tag}
         otherAccountType={chat.other_account_type}
         otherSchoolVerified={chat.other_school_verified}
+        otherE2eePublicKey={chat.other_e2ee_public_key}
         otherScarf={chat.other_scarf}
         otherAvatar={chat.other_avatar}
         paperBody={chat.paper_body}

@@ -7,8 +7,24 @@ import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { VAPID_PUBLIC_KEY } from '@/lib/push';
 import { friendlyError, errorCode } from '@/lib/errors';
+import { MESSAGE_TTL_MS } from '@/lib/security';
 
 const MAX_CHAT_MESSAGE_LENGTH = 50000;
+const uuidSchema = z.string().uuid();
+
+async function assertChatParticipant(
+  admin: ReturnType<typeof createAdminClient>,
+  chatId: string,
+  userId: string
+): Promise<boolean> {
+  if (!uuidSchema.safeParse(chatId).success) return false;
+  const { data: chat } = await admin
+    .from('chats')
+    .select('id, user_a, user_b')
+    .eq('id', chatId)
+    .maybeSingle();
+  return Boolean(chat && (chat.user_a === userId || chat.user_b === userId));
+}
 
 const schema = z.object({
   chatId: z.string().uuid(),
@@ -94,13 +110,18 @@ export async function sendMessage(input: {
         if (!mutedRow) {
           const senderName = profile?.display_name?.trim() || 'Campus friend';
           const senderAvatar = profile?.avatar || '/icons/icon.svg';
-          const messageText = parsed.data.body;
+          const isE2ee = parsed.data.body.startsWith('e2ee:v1:');
+          const messageText = isE2ee
+            ? '🔒 New encrypted message'
+            : parsed.data.body.startsWith('__gb_voice_v1__:')
+            ? '🎤 Voice note'
+            : parsed.data.body;
 
           await admin.from('notifications').insert({
             user_id: recipientId,
             kind: 'new_message',
             title: senderName,
-            body: messageText,
+            body: isE2ee ? null : messageText,
             data: {
               chat_id: parsed.data.chatId,
               sender_name: senderName,
@@ -149,6 +170,9 @@ export async function markChatRead(chatId: string): Promise<{ success: boolean }
     if (!user) return { success: false };
 
     const admin = createAdminClient();
+    if (!(await assertChatParticipant(admin, chatId, user.id))) {
+      return { success: false };
+    }
     await admin
       .from('notifications')
       .update({ read_at: new Date().toISOString() })
@@ -177,6 +201,9 @@ export async function toggleMessageReaction(input: {
     if (!user) return { action: 'remove', error: 'Not signed in' };
 
     const admin = createAdminClient();
+    if (!(await assertChatParticipant(admin, input.chatId, user.id))) {
+      return { action: 'remove', error: 'Chat not found.' };
+    }
     const { data: existing } = await admin
       .from('notifications')
       .select('id, data')
@@ -261,6 +288,9 @@ export async function deleteMessageForMe(chatId: string, messageId: number): Pro
     if (!user) return { error: 'Not signed in.' };
 
     const admin = createAdminClient();
+    if (!(await assertChatParticipant(admin, chatId, user.id))) {
+      return { error: 'Chat not found.' };
+    }
     await admin.from('notifications').insert({
       user_id: user.id,
       kind: 'message_deleted_for_me',
@@ -281,6 +311,9 @@ export async function deleteMessageForEveryone(chatId: string, messageId: number
     if (!user) return { error: 'Not signed in.' };
 
     const admin = createAdminClient();
+    if (!(await assertChatParticipant(admin, chatId, user.id))) {
+      return { error: 'Chat not found.' };
+    }
     const { data: msg } = await admin
       .from('messages')
       .select('id, sender_id, chat_id')
@@ -321,6 +354,9 @@ export async function editChatMessage(input: {
     if (!user) return { error: 'Not signed in.' };
 
     const admin = createAdminClient();
+    if (!(await assertChatParticipant(admin, input.chatId, user.id))) {
+      return { error: 'Chat not found.' };
+    }
     const { data: msg } = await admin
       .from('messages')
       .select('id, sender_id, chat_id, created_at')
@@ -364,6 +400,9 @@ export async function toggleStarMessage(chatId: string, messageId: number): Prom
     if (!user) return { starred: false };
 
     const admin = createAdminClient();
+    if (!(await assertChatParticipant(admin, chatId, user.id))) {
+      return { starred: false };
+    }
     const { data: existing } = await admin
       .from('notifications')
       .select('id')
@@ -397,6 +436,9 @@ export async function togglePinMessage(chatId: string, messageId: number | null)
     if (!user) return { pinnedMessageId: null };
 
     const admin = createAdminClient();
+    if (!(await assertChatParticipant(admin, chatId, user.id))) {
+      return { pinnedMessageId: null };
+    }
     await admin
       .from('notifications')
       .delete()
@@ -427,6 +469,9 @@ export async function clearChatForMe(chatId: string): Promise<{ clearedAt?: stri
 
     const clearedAt = new Date().toISOString();
     const admin = createAdminClient();
+    if (!(await assertChatParticipant(admin, chatId, user.id))) {
+      return { error: 'Chat not found.' };
+    }
     await admin.from('notifications').insert({
       user_id: user.id,
       kind: 'chat_cleared_at',
@@ -447,6 +492,9 @@ export async function toggleMuteChat(chatId: string): Promise<{ isMuted: boolean
     if (!user) return { isMuted: false };
 
     const admin = createAdminClient();
+    if (!(await assertChatParticipant(admin, chatId, user.id))) {
+      return { isMuted: false };
+    }
     const { data: existing } = await admin
       .from('notifications')
       .select('id')
@@ -477,12 +525,17 @@ export async function loadOlderMessages(input: {
   beforeId: number;
 }): Promise<{ messages: { id: number; chat_id: string; sender_id: string; body: string; created_at: string }[]; hasMore: boolean }> {
   try {
+    if (!uuidSchema.safeParse(input.chatId).success) {
+      return { messages: [], hasMore: false };
+    }
     const client = createClient();
+    const cutoffIso = new Date(Date.now() - MESSAGE_TTL_MS).toISOString();
     const { data, error } = await client
       .from('messages')
       .select('id, chat_id, sender_id, body, created_at')
       .eq('chat_id', input.chatId)
       .lt('id', input.beforeId)
+      .gte('created_at', cutoffIso)
       .order('id', { ascending: false })
       .limit(100);
 

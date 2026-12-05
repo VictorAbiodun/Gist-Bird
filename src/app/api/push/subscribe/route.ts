@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { isValidPushEndpoint } from '@/lib/security';
 
 export async function POST(request: Request) {
   try {
@@ -15,7 +16,14 @@ export async function POST(request: Request) {
     const { subscription } = (await request.json()) as {
       subscription?: { endpoint?: string; keys?: { p256dh?: string; auth?: string } };
     };
-    if (!subscription?.endpoint || !subscription?.keys?.p256dh || !subscription?.keys?.auth) {
+    if (
+      !subscription?.endpoint ||
+      !isValidPushEndpoint(subscription.endpoint) ||
+      !subscription?.keys?.p256dh ||
+      subscription.keys.p256dh.length > 256 ||
+      !subscription?.keys?.auth ||
+      subscription.keys.auth.length > 128
+    ) {
       return NextResponse.json({ error: 'Invalid subscription' }, { status: 400 });
     }
 

@@ -18,6 +18,7 @@ export interface ChatRow {
   other_user_tag?: string | null;
   other_account_type?: AccountType;
   other_school_verified?: boolean;
+  other_e2ee_public_key?: string | null;
   paper_id?: string | null;
   last: string | null;
   last_at: string;
@@ -31,6 +32,7 @@ export interface ChatView {
   other_user_tag?: string | null;
   other_account_type?: AccountType;
   other_school_verified?: boolean;
+  other_e2ee_public_key?: string | null;
   other_interests: string[];
   other_starter: string | null;
   paper_body: string | null;

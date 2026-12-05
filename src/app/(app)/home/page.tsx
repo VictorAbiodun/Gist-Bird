@@ -7,6 +7,7 @@ import { TreeScene } from '@/components/tree/TreeScene';
 import { HomeRewardsBar } from '@/components/HomeRewardsBar';
 import { PullToRefresh } from '@/components/PullToRefresh';
 import { FirstRunChecklist } from '@/components/FirstRunChecklist';
+import { WelcomeTutorialModal } from '@/components/WelcomeTutorialModal';
 
 export default async function Home() {
   const [rewardStatus, notes, sent, inbox, profile, chats] = await Promise.all([
@@ -22,6 +23,7 @@ export default async function Home() {
 
   return (
     <PullToRefresh>
+      <WelcomeTutorialModal />
       <main className="relative min-h-[calc(100dvh-88px)] overflow-hidden">
       <TreeScene
         fullScreen

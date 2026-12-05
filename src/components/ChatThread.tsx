@@ -24,12 +24,25 @@ import {
 } from '@/app/actions/chat';
 import { Icon } from './Icon';
 import { VerifiedBadge } from './VerifiedBadge';
+import { VoiceNoteBubble } from './VoiceNoteBubble';
 import { useIsUserOnline } from '@/lib/presenceStore';
 import BirdTypingAnimation from './BirdTypingAnimation';
 import { formatMessageTime, formatDateDivider } from '@/lib/date';
 import { CHAT_EMOJIS, getEmoji } from '@/lib/emojis';
 import { enqueueMessage, getQueuedMessages, removeQueuedMessage } from '@/lib/offlineQueue';
 import { playSendSound, playReceiveSound, isSoundMuted, setSoundMuted } from '@/lib/sounds';
+import { uploadVoiceNote } from '@/app/actions/voiceNotes';
+import {
+  decryptText,
+  deriveChatKey,
+  encodeVoicePayload,
+  encryptBytes,
+  encryptText,
+  ensureDeviceKeypair,
+  formatVoiceDuration,
+  isE2eePayload,
+  parseVoicePayload,
+} from '@/lib/e2ee';
 import { ProfilePreviewModal, type ProfilePreviewData } from './ProfilePreviewModal';
 import {
   DeleteMessageModal,
@@ -51,6 +64,7 @@ interface ChatThreadProps {
   otherUserTag?: string | null;
   otherAccountType?: AccountType;
   otherSchoolVerified?: boolean;
+  otherE2eePublicKey?: string | null;
   otherScarf?: Scarf;
   otherAvatar?: string | null;
   paperBody: string | null;
@@ -92,6 +106,7 @@ export function ChatThread({
   otherUserTag = null,
   otherAccountType,
   otherSchoolVerified = false,
+  otherE2eePublicKey = null,
   otherScarf,
   otherAvatar,
   paperBody,
@@ -165,6 +180,100 @@ export function ChatThread({
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [pendingClearAt, setPendingClearAt] = useState<string | null>(null);
   const [pending, start] = useTransition();
+
+  // E2EE key state & decrypted plaintext cache
+  const [chatKey, setChatKey] = useState<CryptoKey | null>(null);
+  const chatKeyRef = useRef<CryptoKey | null>(null);
+  const senderFpRef = useRef<string>('00000000');
+  const [decryptedMap, setDecryptedMap] = useState<Record<number, string>>({});
+
+  // Initialize E2EE shared AES-256-GCM key when peer's public key is available
+  useEffect(() => {
+    if (!otherE2eePublicKey) return;
+    let cancelled = false;
+
+    (async () => {
+      try {
+        const kp = await ensureDeviceKeypair(me);
+        const derived = await deriveChatKey(kp.privateKey, otherE2eePublicKey, chatId);
+        if (cancelled) return;
+        chatKeyRef.current = derived;
+        senderFpRef.current = kp.fingerprint;
+        setChatKey(derived);
+      } catch {
+        // Ignore if Web Crypto unavailable or peer key malformed
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [me, otherE2eePublicKey, chatId]);
+
+  // Decrypt E2EE messages cleanly as messages arrive or key becomes ready
+  useEffect(() => {
+    if (!chatKey) return;
+    let cancelled = false;
+
+    const toDecrypt = messages.filter(
+      (m) => isE2eePayload(m.body) && decryptedMap[m.id] === undefined
+    );
+    if (toDecrypt.length === 0) return;
+
+    (async () => {
+      const updates: Record<number, string> = {};
+      await Promise.all(
+        toDecrypt.map(async (m) => {
+          const res = await decryptText(chatKey, m.body);
+          if (res.ok) {
+            updates[m.id] = res.plaintext;
+          }
+        })
+      );
+      if (!cancelled && Object.keys(updates).length > 0) {
+        setDecryptedMap((prev) => ({ ...prev, ...updates }));
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [messages, chatKey, decryptedMap]);
+
+  const getDisplayBody = useCallback(
+    (msg: Message): string => {
+      if (decryptedMap[msg.id] !== undefined) return decryptedMap[msg.id];
+      if (isE2eePayload(msg.body)) return '🔒 Encrypted on another device';
+      return msg.body;
+    },
+    [decryptedMap]
+  );
+
+  const getPreviewLabel = useCallback(
+    (msg: Message): string => {
+      const body = getDisplayBody(msg);
+      const voice = parseVoicePayload(body);
+      if (voice) {
+        return `🎤 Voice note (${formatVoiceDuration(voice.durationSec)})`;
+      }
+      return body;
+    },
+    [getDisplayBody]
+  );
+
+  // Voice Note recording state
+  const [recording, setRecording] = useState(false);
+  const [recSeconds, setRecSeconds] = useState(0);
+  const [recLevels, setRecLevels] = useState<number[]>(() => Array(18).fill(0.25));
+  const [uploadingVoice, setUploadingVoice] = useState(false);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const recStreamRef = useRef<MediaStream | null>(null);
+  const recChunksRef = useRef<Blob[]>([]);
+  const recTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const recPeaksRef = useRef<number[]>([]);
+  const recStartedAtRef = useRef<number>(0);
+  const recCancelledRef = useRef<boolean>(false);
+  const recAudioCtxRef = useRef<AudioContext | null>(null);
 
   const bottom = useRef<HTMLDivElement>(null);
   const isAtBottomRef = useRef(true);
@@ -589,15 +698,17 @@ export function ChatThread({
     if (!q) return [];
     const delAllSet = new Set(deletedForAll);
     return visibleMessages
-      .filter((m) => !delAllSet.has(m.id) && m.body.toLowerCase().includes(q))
+      .filter((m) => !delAllSet.has(m.id) && getPreviewLabel(m).toLowerCase().includes(q))
       .map((m) => m.id);
-  }, [visibleMessages, searchQuery, deletedForAll]);
+  }, [visibleMessages, searchQuery, deletedForAll, getPreviewLabel]);
 
   const starredMessages = useMemo(() => {
     const sSet = new Set(starredIds);
     const delAllSet = new Set(deletedForAll);
-    return visibleMessages.filter((m) => sSet.has(m.id) && !delAllSet.has(m.id));
-  }, [visibleMessages, starredIds, deletedForAll]);
+    return visibleMessages
+      .filter((m) => sSet.has(m.id) && !delAllSet.has(m.id))
+      .map((m) => ({ ...m, body: getPreviewLabel(m) }));
+  }, [visibleMessages, starredIds, deletedForAll, getPreviewLabel]);
 
   const scrollToMessage = useCallback((msgId: number) => {
     const el = messageRefs.current[msgId];
@@ -619,7 +730,7 @@ export function ChatThread({
   const handleCopyMessage = async (msg: Message) => {
     setActiveReactionMenuMsgId(null);
     try {
-      await navigator.clipboard.writeText(msg.body);
+      await navigator.clipboard.writeText(getPreviewLabel(msg));
       showToast('Copied to clipboard');
     } catch {
       showToast('Could not copy');
@@ -679,27 +790,49 @@ export function ChatThread({
       setEditModalMsg(null);
       return;
     }
-    const res = await editChatMessage({ chatId, messageId: msg.id, body: newBody });
+    const wireBody = chatKeyRef.current
+      ? await encryptText(chatKeyRef.current, newBody, senderFpRef.current)
+      : newBody;
+    const res = await editChatMessage({ chatId, messageId: msg.id, body: wireBody });
     if (res.error) {
       setError(res.error);
       setEditModalMsg(null);
       return;
     }
-    setMessages((prev) => prev.map((m) => (m.id === msg.id ? { ...m, body: newBody } : m)));
+    setMessages((prev) => prev.map((m) => (m.id === msg.id ? { ...m, body: wireBody } : m)));
+    if (chatKeyRef.current) {
+      setDecryptedMap((prev) => ({ ...prev, [msg.id]: newBody }));
+    }
     setEditedIds((prev) => (prev.includes(msg.id) ? prev : [...prev, msg.id]));
     setEditModalMsg(null);
     channelRef.current
       ?.send({
         type: 'broadcast',
         event: 'msg_edited',
-        payload: { messageId: msg.id, newBody },
+        payload: { messageId: msg.id, newBody: wireBody },
       })
       .catch(() => { });
     showToast('Message edited');
   };
 
   const handleForwardToChat = async (target: ChatRow, msg: Message) => {
-    const r = await sendMessage({ chatId: target.id, body: msg.body });
+    const plain = getDisplayBody(msg);
+    if (parseVoicePayload(plain)) {
+      setForwardModalMsg(null);
+      showToast('Voice notes cannot be forwarded to another chat');
+      return;
+    }
+    let forwardWire = plain;
+    if (target.other_e2ee_public_key) {
+      try {
+        const kp = await ensureDeviceKeypair(me);
+        const targetKey = await deriveChatKey(kp.privateKey, target.other_e2ee_public_key, target.id);
+        forwardWire = await encryptText(targetKey, plain, kp.fingerprint);
+      } catch {
+        // Fallback if target key invalid
+      }
+    }
+    const r = await sendMessage({ chatId: target.id, body: forwardWire });
     setForwardModalMsg(null);
     if (r.error) {
       showToast(r.error);
@@ -710,9 +843,10 @@ export function ChatThread({
 
   const handleShareExternal = async (msg: Message) => {
     setForwardModalMsg(null);
+    const preview = getPreviewLabel(msg);
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
-        await navigator.share({ text: msg.body });
+        await navigator.share({ text: preview });
         return;
       } catch {
         // User cancelled or share failed; fallback to copy
@@ -759,21 +893,35 @@ export function ChatThread({
     await toggleMuteChat(chatId).catch(() => { });
   };
 
-  function send(body = text) {
+  async function send(body = text, options?: { skipContactCheck?: boolean }) {
     const trimmed = body.trim();
-    if (!trimmed || (locked && hasContactInfo(trimmed)) || chatEnded) return;
+    if (!trimmed || chatEnded) return;
+    if (!options?.skipContactCheck && locked && hasContactInfo(trimmed)) return;
     setError(undefined);
 
     const tempId = -Date.now();
     const createdAt = new Date().toISOString();
     const replyToId = replyingTo && replyingTo.id > 0 ? replyingTo.id : undefined;
+
+    let wireBody = trimmed;
+    if (chatKeyRef.current) {
+      try {
+        wireBody = await encryptText(chatKeyRef.current, trimmed, senderFpRef.current);
+      } catch {
+        wireBody = trimmed;
+      }
+    }
+
     const optimisticMsg: Message = {
       id: tempId,
       chat_id: chatId,
       sender_id: me,
-      body: trimmed,
+      body: wireBody,
       created_at: createdAt,
     };
+
+    // Keep plaintext mapped for instant optimistic display & confirmed ID handoff
+    setDecryptedMap((prev) => ({ ...prev, [tempId]: trimmed }));
 
     // Optimistically show message & clear input immediately
     broadcastTyping(false);
@@ -793,13 +941,13 @@ export function ChatThread({
 
     // If offline, store in local phone outbox queue for auto-send on reconnect
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
-      enqueueMessage({ tempId, chatId, body: trimmed, createdAt, replyToId });
+      enqueueMessage({ tempId, chatId, body: wireBody, createdAt, replyToId });
       return;
     }
 
     start(async () => {
       try {
-        const r = await sendMessage({ chatId, body: trimmed, replyToId });
+        const r = await sendMessage({ chatId, body: wireBody, replyToId });
         if (r.error) {
           setMessages((m) => m.filter((x) => x.id !== tempId));
           if (body === text) setText(trimmed);
@@ -811,6 +959,8 @@ export function ChatThread({
           const stableKey = clientKeysRef.current.get(tempId) ?? `msg-${tempId}`;
           clientKeysRef.current.set(confirmedId, stableKey);
           initialIdsRef.current.add(confirmedId);
+
+          setDecryptedMap((prev) => ({ ...prev, [confirmedId]: trimmed }));
 
           if (replyToId) {
             setReplyMap((prev) => {
@@ -838,10 +988,191 @@ export function ChatThread({
         playSendSound();
       } catch {
         // Network failure mid-flight: queue locally instead of dropping the message
-        enqueueMessage({ tempId, chatId, body: trimmed, createdAt, replyToId });
+        enqueueMessage({ tempId, chatId, body: wireBody, createdAt, replyToId });
       }
     });
   }
+
+  const cleanupRecordingResources = useCallback(() => {
+    if (recTimerRef.current) {
+      clearInterval(recTimerRef.current);
+      recTimerRef.current = null;
+    }
+    if (recStreamRef.current) {
+      recStreamRef.current.getTracks().forEach((t) => t.stop());
+      recStreamRef.current = null;
+    }
+    if (recAudioCtxRef.current) {
+      recAudioCtxRef.current.close().catch(() => {});
+      recAudioCtxRef.current = null;
+    }
+    mediaRecorderRef.current = null;
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      cleanupRecordingResources();
+    };
+  }, [cleanupRecordingResources]);
+
+  const finishAndUploadVoiceNote = useCallback(
+    async (chunks: Blob[], mimeType: string) => {
+      const elapsedSec = Math.max(1, Math.round((Date.now() - recStartedAtRef.current) / 1000));
+      const rawBlob = new Blob(chunks, { type: mimeType || 'audio/webm' });
+      if (rawBlob.size < 256) {
+        setError('Voice note was too short.');
+        return;
+      }
+
+      setUploadingVoice(true);
+      try {
+        const rawBytes = new Uint8Array(await rawBlob.arrayBuffer());
+        const encrypted = Boolean(chatKeyRef.current);
+        const uploadBytes = encrypted
+          ? await encryptBytes(chatKeyRef.current!, rawBytes)
+          : rawBytes;
+        const copy = new Uint8Array(uploadBytes.byteLength);
+        copy.set(uploadBytes);
+
+        const fd = new FormData();
+        fd.append('chatId', chatId);
+        fd.append('file', new Blob([copy.buffer], { type: 'application/octet-stream' }), 'voice.enc');
+
+        const res = await uploadVoiceNote(fd);
+        if (res.error || !res.path) {
+          setError(res.error || 'Could not send voice note.');
+          return;
+        }
+
+        const samples = recPeaksRef.current;
+        const bucketCount = 24;
+        const peaks: number[] = [];
+        for (let i = 0; i < bucketCount; i++) {
+          const startIdx = Math.floor((i * samples.length) / bucketCount);
+          const endIdx = Math.max(startIdx + 1, Math.floor(((i + 1) * samples.length) / bucketCount));
+          let max = 0.25;
+          for (let j = startIdx; j < endIdx && j < samples.length; j++) {
+            if (samples[j] > max) max = samples[j];
+          }
+          peaks.push(Number(Math.min(1, Math.max(0.2, max)).toFixed(2)));
+        }
+
+        const payload = encodeVoicePayload({
+          path: res.path,
+          mime: mimeType || 'audio/webm',
+          durationSec: elapsedSec,
+          peaks,
+          encrypted,
+        });
+        await send(payload, { skipContactCheck: true });
+      } catch {
+        setError('Could not send voice note.');
+      } finally {
+        setUploadingVoice(false);
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [chatId]
+  );
+
+  const startVoiceRecording = async () => {
+    if (recording || uploadingVoice || chatEnded) return;
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setError('Voice notes are not supported in this browser.');
+      return;
+    }
+    setError(undefined);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+      const mimeType = candidates.find((t) => MediaRecorder.isTypeSupported(t)) || '';
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+      recStreamRef.current = stream;
+      mediaRecorderRef.current = recorder;
+      recChunksRef.current = [];
+      recPeaksRef.current = [];
+      recCancelledRef.current = false;
+      recStartedAtRef.current = Date.now();
+      setRecSeconds(0);
+      setRecLevels(Array(18).fill(0.25));
+      setRecording(true);
+
+      let analyser: AnalyserNode | null = null;
+      let freqData: Uint8Array<ArrayBuffer> | null = null;
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const source = ctx.createMediaStreamSource(stream);
+          analyser = ctx.createAnalyser();
+          analyser.fftSize = 64;
+          source.connect(analyser);
+          freqData = new Uint8Array(new ArrayBuffer(analyser.frequencyBinCount));
+          recAudioCtxRef.current = ctx;
+        }
+      } catch {
+        // Visual meter optional
+      }
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) recChunksRef.current.push(ev.data);
+      };
+
+      recorder.onstop = () => {
+        const chunks = [...recChunksRef.current];
+        const actualMime = recorder.mimeType || mimeType || 'audio/webm';
+        const cancelled = recCancelledRef.current;
+        cleanupRecordingResources();
+        setRecording(false);
+        if (!cancelled && chunks.length > 0) {
+          finishAndUploadVoiceNote(chunks, actualMime);
+        }
+      };
+
+      recorder.start(250);
+      recTimerRef.current = setInterval(() => {
+        const secs = Math.floor((Date.now() - recStartedAtRef.current) / 1000);
+        setRecSeconds(secs);
+        if (analyser && freqData) {
+          analyser.getByteFrequencyData(freqData);
+          let sum = 0;
+          for (let i = 0; i < freqData.length; i++) sum += freqData[i];
+          const avg = Math.min(1, Math.max(0.2, sum / (freqData.length * 140)));
+          recPeaksRef.current.push(avg);
+          setRecLevels((prev) => [...prev.slice(1), avg]);
+        } else {
+          const fallbackLevel = 0.35 + Math.random() * 0.45;
+          recPeaksRef.current.push(fallbackLevel);
+          setRecLevels((prev) => [...prev.slice(1), fallbackLevel]);
+        }
+        if (secs >= 60 && mediaRecorderRef.current?.state === 'recording') {
+          mediaRecorderRef.current.stop();
+        }
+      }, 200);
+    } catch {
+      cleanupRecordingResources();
+      setRecording(false);
+      setError('Microphone permission denied or unavailable.');
+    }
+  };
+
+  const stopAndSendVoiceRecording = () => {
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state === 'recording') {
+      recCancelledRef.current = false;
+      mediaRecorderRef.current.stop();
+    }
+  };
+
+  const cancelVoiceRecording = () => {
+    recCancelledRef.current = true;
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state === 'recording') {
+      mediaRecorderRef.current.stop();
+    } else {
+      cleanupRecordingResources();
+      setRecording(false);
+    }
+  };
 
   const toggleMute = () => {
     const next = !soundMuted;
@@ -1127,7 +1458,7 @@ export function ChatThread({
           >
             <Icon name="thumbtack" size={14} />
             <p className="truncate text-[12.5px] font-semibold text-ink">
-              {messagesById.get(pinnedMessageId)!.body}
+              {getPreviewLabel(messagesById.get(pinnedMessageId)!)}
             </p>
           </button>
           <button
@@ -1223,6 +1554,18 @@ export function ChatThread({
                 <p className="mt-0.5 text-[12px] text-muted">Direct chat on Gist Bird</p>
               </div>
             )}
+
+            {/* E2EE & 48h auto-clear notice */}
+            <div className="mx-auto mb-3 flex justify-center">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-surface/80 px-3 py-1 text-[11px] font-semibold text-muted shadow-2xs">
+                <Icon name={chatKey ? 'lock' : 'clock'} size={12} className={chatKey ? 'text-primary' : 'text-muted'} />
+                <span>
+                  {chatKey
+                    ? 'End-to-end encrypted · Chats auto-clear after 48h'
+                    : `Chats auto-clear after 48h · E2E syncs when ${otherName} is online`}
+                </span>
+              </div>
+            </div>
 
             {hasOlderMessages && messages.length > 0 && (
               <div className="mb-3 flex justify-center">
@@ -1348,7 +1691,7 @@ export function ChatThread({
                             <span className="block text-[10px] font-bold text-primary">
                               {parentMsg.sender_id === me ? 'You' : otherName}
                             </span>
-                            <span className="line-clamp-1 break-words">{parentMsg.body}</span>
+                            <span className="line-clamp-1 break-words">{getPreviewLabel(parentMsg)}</span>
                           </button>
                           <svg
                             width="24"
@@ -1402,9 +1745,21 @@ export function ChatThread({
                             <Icon name="ban" size={14} />
                             <span>This message was deleted</span>
                           </p>
-                        ) : (
-                          <p className="whitespace-pre-wrap break-words">{m.body}</p>
-                        )}
+                        ) : (() => {
+                          const displayBody = getDisplayBody(m);
+                          const voicePayload = parseVoicePayload(displayBody);
+                          if (voicePayload) {
+                            return (
+                              <VoiceNoteBubble
+                                chatId={chatId}
+                                payload={voicePayload}
+                                chatKey={chatKey}
+                                isMine={isMine}
+                              />
+                            );
+                          }
+                          return <p className="whitespace-pre-wrap break-words">{displayBody}</p>;
+                        })()}
                         {showMetaRow && (
                         <div
                           className={`mt-0.5 flex items-center justify-end gap-1 text-[10.5px] leading-none select-none ${isMine ? 'text-white/80' : 'text-muted'
@@ -1571,7 +1926,7 @@ export function ChatThread({
                   <p className="text-[11px] font-bold text-primary">
                     Replying to {replyingTo.sender_id === me ? 'yourself' : otherName}
                   </p>
-                  <p className="truncate text-[12px] text-muted">{replyingTo.body}</p>
+                  <p className="truncate text-[12px] text-muted">{getPreviewLabel(replyingTo)}</p>
                 </div>
                 <button
                   type="button"
@@ -1616,41 +1971,91 @@ export function ChatThread({
               </div>
             )}
 
-            <form
-              className="flex items-end gap-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                send();
-              }}
-            >
-              <textarea
-                ref={inputRef}
-                rows={1}
-                value={text}
-                onChange={(e) => handleTextChange(e.target.value)}
-                onFocus={handleInputFocus}
-                onKeyDown={(e) => {
-                  const isTouch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
-                  if (e.key === 'Enter' && !e.shiftKey && !isTouch) {
-                    e.preventDefault();
-                    send();
-                  }
+            {recording ? (
+              <div className="flex items-center gap-2 rounded-[24px] border-[1.5px] border-coral/50 bg-surface-alt px-3 py-1.5">
+                <button
+                  type="button"
+                  onClick={cancelVoiceRecording}
+                  aria-label="Cancel voice note"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-danger transition active:scale-95"
+                >
+                  <Icon name="trash" size={17} />
+                </button>
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-coral animate-pulse" />
+                <span className="w-10 shrink-0 font-display text-[13px] font-bold text-ink tabular-nums">
+                  {formatVoiceDuration(recSeconds)}
+                </span>
+                <div className="flex h-6 flex-1 items-center gap-[2px] overflow-hidden">
+                  {recLevels.map((lvl, idx) => (
+                    <span
+                      key={idx}
+                      className="flex-1 rounded-full bg-primary transition-[height] duration-100"
+                      style={{ height: `${Math.max(20, Math.round(lvl * 100))}%` }}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={stopAndSendVoiceRecording}
+                  aria-label="Send voice note"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary transition active:scale-95"
+                >
+                  <Icon name="sent" size={18} />
+                </button>
+              </div>
+            ) : (
+              <form
+                className="flex items-end gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  send();
                 }}
-                maxLength={50000}
-                autoComplete="off"
-                placeholder="Say something real…"
-                aria-label="Message"
-                className="max-h-[140px] min-h-[46px] min-w-0 flex-1 resize-none overflow-y-auto rounded-[22px] border-[1.5px] border-line bg-bg px-4 py-2.5 text-[16px] leading-[22px] text-ink placeholder:text-muted focus:border-primary focus:bg-surface focus:outline-none transition"
-              />
-              <button
-                type="submit"
-                aria-label="Send"
-                disabled={pending || !text.trim() || hasContact}
-                className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-primary text-on-primary active:scale-95 disabled:bg-line disabled:text-muted transition"
               >
-                <Icon name="sent" size={20} />
-              </button>
-            </form>
+                <textarea
+                  ref={inputRef}
+                  rows={1}
+                  value={text}
+                  onChange={(e) => handleTextChange(e.target.value)}
+                  onFocus={handleInputFocus}
+                  onKeyDown={(e) => {
+                    const isTouch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+                    if (e.key === 'Enter' && !e.shiftKey && !isTouch) {
+                      e.preventDefault();
+                      send();
+                    }
+                  }}
+                  maxLength={50000}
+                  autoComplete="off"
+                  placeholder={uploadingVoice ? 'Sending encrypted voice note…' : 'Say something real…'}
+                  aria-label="Message"
+                  className="max-h-[140px] min-h-[46px] min-w-0 flex-1 resize-none overflow-y-auto rounded-[22px] border-[1.5px] border-line bg-bg px-4 py-2.5 text-[16px] leading-[22px] text-ink placeholder:text-muted focus:border-primary focus:bg-surface focus:outline-none transition"
+                />
+                {text.trim() ? (
+                  <button
+                    type="submit"
+                    aria-label="Send"
+                    disabled={pending || uploadingVoice || hasContact}
+                    className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-primary text-on-primary active:scale-95 disabled:bg-line disabled:text-muted transition"
+                  >
+                    <Icon name="sent" size={20} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    aria-label="Record voice note"
+                    disabled={uploadingVoice}
+                    onClick={startVoiceRecording}
+                    className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-line bg-surface-alt text-primary active:scale-95 disabled:opacity-50 transition"
+                  >
+                    {uploadingVoice ? (
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                    ) : (
+                      <Icon name="mic" size={20} />
+                    )}
+                  </button>
+                )}
+              </form>
+            )}
           </div>
         </>
       )}
@@ -1749,7 +2154,7 @@ export function ChatThread({
                     <p className="text-[10px] font-bold opacity-75 mb-0.5">
                       {rootIsMine ? 'You' : otherName}
                     </p>
-                    <p className="whitespace-pre-wrap break-words">{root.body}</p>
+                    <p className="whitespace-pre-wrap break-words">{getPreviewLabel(root)}</p>
                     <p className="mt-1 text-right text-[10px] opacity-75">
                       {formatMessageTime(root.created_at)}
                     </p>
@@ -1785,7 +2190,7 @@ export function ChatThread({
                             : 'rounded-bl-[4px] border border-line bg-surface text-ink'
                             }`}
                         >
-                          <p className="whitespace-pre-wrap break-words">{rep.body}</p>
+                          <p className="whitespace-pre-wrap break-words">{getPreviewLabel(rep)}</p>
                           <p className="mt-0.5 text-right text-[10px] opacity-75">
                             {formatMessageTime(rep.created_at)}
                           </p>
@@ -1833,8 +2238,10 @@ export function ChatThread({
             const activeIsMine = activeMsg.sender_id === me;
             const activeReactions = reactions[activeMsg.id] || [];
             const activeIsStarred = starredIds.includes(activeMsg.id);
+            const activeIsVoice = Boolean(parseVoicePayload(getDisplayBody(activeMsg)));
             const activeCanEdit =
               activeIsMine &&
+              !activeIsVoice &&
               activeMsg.id > 0 &&
               Date.now() - new Date(activeMsg.created_at).getTime() <= 15 * 60 * 1000;
 
@@ -1888,7 +2295,7 @@ export function ChatThread({
                       : 'border border-line bg-surface text-ink'
                       }`}
                   >
-                    <p className="line-clamp-4 whitespace-pre-wrap break-words">{activeMsg.body}</p>
+                    <p className="line-clamp-4 whitespace-pre-wrap break-words">{getPreviewLabel(activeMsg)}</p>
                   </div>
 
                   {/* WhatsApp Action Sheet */}
@@ -1984,23 +2391,23 @@ export function ChatThread({
 
       {/* ── WhatsApp Message & Chat Modals ── */}
       <DeleteMessageModal
-        message={deleteModalMsg}
+        message={deleteModalMsg ? { ...deleteModalMsg, body: getPreviewLabel(deleteModalMsg) } : null}
         isMine={deleteModalMsg?.sender_id === me}
         onClose={() => setDeleteModalMsg(null)}
         onDeleteForMe={handleDeleteForMe}
         onDeleteForEveryone={handleDeleteForEveryone}
       />
       <EditMessageModal
-        message={editModalMsg}
+        message={editModalMsg ? { ...editModalMsg, body: getDisplayBody(editModalMsg) } : null}
         onClose={() => setEditModalMsg(null)}
         onSave={handleSaveEdit}
       />
       <ForwardShareModal
-        message={forwardModalMsg}
+        message={forwardModalMsg ? { ...forwardModalMsg, body: getPreviewLabel(forwardModalMsg) } : null}
         targets={forwardTargets}
         onClose={() => setForwardModalMsg(null)}
-        onForwardToChat={handleForwardToChat}
-        onShareExternal={handleShareExternal}
+        onForwardToChat={(t, _m) => handleForwardToChat(t, forwardModalMsg!)}
+        onShareExternal={(_m) => handleShareExternal(forwardModalMsg!)}
       />
       <MessageInfoModal
         message={infoModalMsg}

@@ -1,5 +1,6 @@
 import { Mascot } from '@/components/Mascot';
 import { LinkButton } from '@/components/ui';
+import { VaoBadge } from '@/components/VaoBadge';
 import Link from 'next/link';
 
 export default function Welcome() {
@@ -18,6 +19,7 @@ export default function Welcome() {
         <p className="text-label text-muted">
           Students, graduates, and everyone else · <Link href="/rules" className="font-semibold text-primary underline">Our rules</Link>
         </p>
+        <VaoBadge className="pt-2" />
       </div>
     </main>
   );

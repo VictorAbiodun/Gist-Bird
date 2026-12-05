@@ -8,6 +8,7 @@ import { VerifiedBadge } from './VerifiedBadge';
 import { DailyRewardModal } from './DailyRewardModal';
 import { ProfilePreviewModal } from './ProfilePreviewModal';
 import { UniversityLogo } from './UniversityLogo';
+import { VaoBadge } from './VaoBadge';
 import { trackEvent } from '@/lib/analytics';
 import type { Profile } from '@/lib/types';
 import type { RewardStatus } from '@/lib/rewards';
@@ -376,6 +377,10 @@ export function ProfileView({
             <span className="flex-1 font-bold text-ink">Campus Rules</span>
             <Icon name="chev" size={18} className="text-muted" />
           </Link>
+        </div>
+
+        <div className="mt-6 flex justify-center pb-2">
+          <VaoBadge />
         </div>
       </div>
 

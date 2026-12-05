@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -15,6 +15,14 @@ import { fetchFriendProfilePreview } from '@/app/actions/profilePreview';
 import { searchUsersByUsername, startOrOpenDirectChat } from '@/app/actions/directChat';
 import { findUniversity } from '@/lib/universities';
 import { trackEvent } from '@/lib/analytics';
+import {
+  decryptText,
+  deriveChatKey,
+  ensureDeviceKeypair,
+  formatVoiceDuration,
+  isE2eePayload,
+  parseVoicePayload,
+} from '@/lib/e2ee';
 import type { ChatRow, UserSearchResult } from '@/lib/types';
 
 function formatWhatsAppTime(iso: string): string {
@@ -57,6 +65,7 @@ export function ChatsListClient({
   const [startingChatUserId, setStartingChatUserId] = useState<string | null>(null);
   const [dmError, setDmError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [decryptedLastMap, setDecryptedLastMap] = useState<Record<string, string>>({});
   const onlineUsers = useOnlineUserIds();
 
   useEffect(() => {
@@ -66,6 +75,58 @@ export function ChatsListClient({
   useEffect(() => {
     setChats(initialChats);
   }, [initialChats]);
+
+  // Decrypt E2EE last message previews cleanly on device
+  useEffect(() => {
+    if (!userId || chats.length === 0) return;
+    const targets = chats.filter(
+      (c) => c.last && isE2eePayload(c.last) && c.other_e2ee_public_key
+    );
+    if (targets.length === 0) return;
+    let cancelled = false;
+
+    (async () => {
+      try {
+        const kp = await ensureDeviceKeypair(userId);
+        const updates: Record<string, string> = {};
+        await Promise.all(
+          targets.map(async (c) => {
+            try {
+              const key = await deriveChatKey(kp.privateKey, c.other_e2ee_public_key!, c.id);
+              const res = await decryptText(key, c.last!);
+              if (res.ok) updates[c.id] = res.plaintext;
+            } catch {
+              // ignore individual chat key mismatch
+            }
+          })
+        );
+        if (!cancelled && Object.keys(updates).length > 0) {
+          setDecryptedLastMap((prev) => ({ ...prev, ...updates }));
+        }
+      } catch {
+        // ignore if Web Crypto unavailable
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [chats, userId]);
+
+  const formatChatPreview = useCallback(
+    (c: ChatRow): string => {
+      if (!c.last) return 'Say hi!';
+      const resolved = isE2eePayload(c.last)
+        ? decryptedLastMap[c.id] ?? '🔒 Encrypted message'
+        : c.last;
+      const voice = parseVoicePayload(resolved);
+      if (voice) {
+        return `🎤 Voice note (${formatVoiceDuration(voice.durationSec)})`;
+      }
+      return resolved;
+    },
+    [decryptedLastMap]
+  );
 
   useEffect(() => {
     setUnreadByChat(initialUnreadByChat);
@@ -195,9 +256,9 @@ export function ChatsListClient({
       (c) =>
         c.other_name.toLowerCase().includes(q) ||
         (c.other_user_tag && c.other_user_tag.toLowerCase().includes(q)) ||
-        (c.last && c.last.toLowerCase().includes(q))
+        formatChatPreview(c).toLowerCase().includes(q)
     );
-  }, [chats, query]);
+  }, [chats, query, formatChatPreview]);
 
   const isSearching = query.trim().length > 0;
 
@@ -438,7 +499,7 @@ export function ChatsListClient({
                             className={`truncate text-[13.5px] leading-snug ${unread > 0 ? 'font-semibold text-ink' : 'text-muted'
                               }`}
                           >
-                            {c.last ?? 'Say hi!'}
+                            {formatChatPreview(c)}
                           </p>
 
                           {unread > 0 && (

@@ -43,4 +43,8 @@ export async function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico|mascot|images|icons|manifest.webmanifest|sw.js).*)'] };
+export const config = {
+  matcher: [
+    '/((?!_next/static|_next/image|favicon\\.ico|mascot|images|icons|avatars|assets|universities|emojis|manifest\\.webmanifest|sw\\.js|.*\\.(?:png|jpg|jpeg|svg|webp|gif|ico|woff2?)$).*)',
+  ],
+};

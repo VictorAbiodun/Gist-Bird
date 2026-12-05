@@ -235,8 +235,8 @@ export function ChatThread({
         .from('messages')
         .select('*')
         .eq('chat_id', chatId)
-        .order('id')
-        .limit(300);
+        .order('id', { ascending: false })
+        .limit(250);
       const remaining = getQueuedMessages(chatId).map((q) => ({
         id: q.tempId,
         chat_id: q.chatId,
@@ -244,7 +244,7 @@ export function ChatThread({
         body: q.body,
         created_at: q.createdAt,
       }));
-      if (data) setMessages([...(data as Message[]), ...remaining]);
+      if (data) setMessages([...(data as Message[]).slice().reverse(), ...remaining]);
     } catch {
       // ignore
     } finally {

@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Avatar } from './ui';
 import { Icon } from './Icon';
 import { ProfilePreviewModal, type ProfilePreviewData } from './ProfilePreviewModal';
+import { fetchFriendProfilePreview } from '@/app/actions/profilePreview';
 import type { ChatRow } from '@/lib/types';
 
 function formatWhatsAppTime(iso: string): string {
@@ -27,16 +28,36 @@ function formatWhatsAppTime(iso: string): string {
 
 export function ChatsListClient({
   chats,
-  previews,
+  previews = {},
   unreadByChat = {},
 }: {
   chats: ChatRow[];
-  previews: Record<string, ProfilePreviewData>;
+  previews?: Record<string, ProfilePreviewData>;
   unreadByChat?: Record<string, number>;
 }) {
+  const [previewCache, setPreviewCache] = useState<Record<string, ProfilePreviewData>>(previews);
   const [selectedPreview, setSelectedPreview] = useState<ProfilePreviewData | null>(null);
+  const [loadingPreviewId, setLoadingPreviewId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [mounted, setMounted] = useState(false);
+
+  const handleOpenPreview = async (chat: ChatRow) => {
+    const cached = previewCache[chat.other_id];
+    if (cached) {
+      setSelectedPreview(cached);
+      return;
+    }
+    setLoadingPreviewId(chat.other_id);
+    try {
+      const data = await fetchFriendProfilePreview(chat.other_id);
+      if (data) {
+        setPreviewCache((prev) => ({ ...prev, [chat.other_id]: data }));
+        setSelectedPreview(data);
+      }
+    } finally {
+      setLoadingPreviewId(null);
+    }
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -77,8 +98,8 @@ export function ChatsListClient({
       ) : (
         <ul className="pt-1">
           {filteredChats.map((c, idx) => {
-          const preview = previews[c.other_id];
           const unread = unreadByChat[c.id] ?? 0;
+          const isLoadingPreview = loadingPreviewId === c.other_id;
 
           return (
             <motion.li
@@ -97,11 +118,13 @@ export function ChatsListClient({
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    if (preview) setSelectedPreview(preview);
+                    handleOpenPreview(c);
                   }}
-                  disabled={!preview}
+                  disabled={isLoadingPreview}
                   aria-label={`View ${c.other_name}'s profile`}
-                  className="shrink-0 rounded-full transition active:scale-95 disabled:cursor-default"
+                  className={`shrink-0 rounded-full transition active:scale-95 ${
+                    isLoadingPreview ? 'opacity-60 animate-pulse' : ''
+                  }`}
                 >
                   <Avatar
                     name={c.other_name}

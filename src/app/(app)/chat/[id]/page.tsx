@@ -8,7 +8,7 @@ export default async function ChatPage({ params }: { params: { id: string } }) {
   const chat = await getChat(params.id);
   if (!chat) notFound();
   const [{ data }, otherLastReadAt, otherLastSeenAt, reactions, replies, otherProfilePreview, messageMeta, allChats] = await Promise.all([
-    createClient().from('messages').select('*').eq('chat_id', chat.id).order('id').limit(300),
+    createClient().from('messages').select('*').eq('chat_id', chat.id).order('id', { ascending: false }).limit(250),
     getChatReadReceipt(chat.id, chat.other_id),
     getUserLastSeen(chat.other_id),
     getMessageReactions(chat.id),
@@ -17,6 +17,7 @@ export default async function ChatPage({ params }: { params: { id: string } }) {
     getChatMessageMeta(chat.id, chat.me),
     getChats(),
   ]);
+  const latestMessages = ((data ?? []) as Message[]).slice().reverse();
 
   return (
     <main className="relative flex flex-1 flex-col overflow-hidden">
@@ -24,7 +25,7 @@ export default async function ChatPage({ params }: { params: { id: string } }) {
         chatId={chat.id}
         me={chat.me}
         otherId={chat.other_id}
-        initial={(data ?? []) as Message[]}
+        initial={latestMessages}
         otherStarter={chat.other_starter}
         otherName={chat.other_name}
         otherScarf={chat.other_scarf}

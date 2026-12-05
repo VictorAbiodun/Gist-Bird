@@ -1,4 +1,5 @@
 import 'server-only';
+import { cache } from 'react';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { FINITE_ECONOMY_CUTOFF, getLagosDateString, INITIAL_FREE_PAPERS, type RewardStatus } from '@/lib/rewards';
@@ -13,7 +14,7 @@ async function rpc<T>(name: string, args?: Record<string, unknown>, fallback?: T
   return (data ?? fallback) as T;
 }
 
-export const getInbox = async (): Promise<InboxItem[]> => {
+export const getInbox = cache(async (): Promise<InboxItem[]> => {
   const items = await rpc<InboxItem[]>('get_inbox', undefined, []);
   if (!items || items.length === 0) return items ?? [];
 
@@ -49,7 +50,7 @@ export const getInbox = async (): Promise<InboxItem[]> => {
   }
 
   return items;
-};
+});
 
 export async function getChatReadReceipt(chatId: string, otherId: string): Promise<string | null> {
   try {
@@ -221,7 +222,7 @@ export async function getChatMessageMeta(chatId: string, userId: string): Promis
 
 export const getSent = () => rpc<SentItem[]>('get_sent', undefined, []);
 export const getPaper = (id: string) => rpc<PaperView | null>('get_paper', { p_id: id }, null);
-export const getChats = async (): Promise<ChatRow[]> => {
+export const getChats = cache(async (): Promise<ChatRow[]> => {
   const rows = await rpc<ChatRow[]>('get_chats', undefined, []);
   const seen = new Set<string>();
   return rows.filter((c) => {
@@ -229,12 +230,12 @@ export const getChats = async (): Promise<ChatRow[]> => {
     seen.add(c.other_id);
     return true;
   });
-};
+});
 export const getChat = (id: string) => rpc<ChatView | null>('get_chat', { p_id: id }, null);
-export const getNotifications = async (): Promise<Notice[]> => {
+export const getNotifications = cache(async (): Promise<Notice[]> => {
   const list = await rpc<Notice[]>('get_notifications', undefined, []);
   return list.filter((n) => n.kind !== 'daily_reward_claimed');
-};
+});
 export const getBlocks = () => rpc<{ id: string; name: string; scarf: Profile['scarf']; avatar?: string }[]>('get_blocks', undefined, []);
 
 export async function getRewardStatus(): Promise<RewardStatus> {
@@ -329,7 +330,7 @@ export async function papersLeft(): Promise<number> {
   return status.papersLeft;
 }
 
-export async function getProfile(): Promise<Profile | null> {
+export const getProfile = cache(async (): Promise<Profile | null> => {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
@@ -347,7 +348,7 @@ export async function getProfile(): Promise<Profile | null> {
     gender: typeof meta.gender === 'string' ? meta.gender : undefined,
     photo_url: typeof meta.photo_url === 'string' ? meta.photo_url : undefined,
   };
-}
+});
 
 export async function getFriendProfilePreview(userId: string): Promise<ProfilePreviewData | null> {
   if (!userId) return null;

@@ -16,6 +16,9 @@
     --color-sky: #DFF3FF;
     --color-line: #CDE6D6;
     --color-danger: #B3261E;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   .dark {
@@ -48,6 +51,15 @@
   button, a, nav, header {
     -webkit-user-select: none;
     user-select: none;
+  }
+  button, a, [role="button"] {
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+  }
+  @media (pointer: coarse) {
+    input, textarea, select {
+      font-size: 16px;
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

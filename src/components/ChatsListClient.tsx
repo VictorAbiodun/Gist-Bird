@@ -209,6 +209,10 @@ export function ChatsListClient({
           <Icon name="search" size={16} className="shrink-0 opacity-75" />
           <input
             type="search"
+            enterKeyHint="search"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -216,7 +220,7 @@ export function ChatsListClient({
             }}
             placeholder="Search @username or messages…"
             aria-label="Search people by username or messages"
-            className="min-w-0 flex-1 bg-transparent text-[14.5px] text-ink placeholder:text-muted focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-[16px] sm:text-[14.5px] text-ink placeholder:text-muted focus:outline-none"
           />
           {query && (
             <button

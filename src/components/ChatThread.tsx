@@ -975,7 +975,8 @@ export function ChatThread({
                 initial={{ opacity: 0, scale: 0.92, y: -4 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.92, y: -4 }}
-                className="absolute right-0 top-10 z-50 w-52 rounded-2xl border border-line bg-surface p-1.5 shadow-xl"
+                transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+                className="origin-top-right absolute right-0 top-10 z-50 w-52 rounded-2xl border border-line bg-surface p-1.5 shadow-xl"
               >
                 <button
                   type="button"

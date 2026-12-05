@@ -2,6 +2,7 @@ import type { Config } from 'tailwindcss';
 
 // Tokens from the Figma design system, Direction B (Green-White-Green).
 const config: Config = {
+  future: { hoverOnlyWhenSupported: true },
   content: ['./src/**/*.{ts,tsx}'],
   darkMode: 'class',
   theme: {

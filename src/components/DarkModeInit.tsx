@@ -3,10 +3,10 @@
 import { useEffect } from 'react';
 
 function applyThemeColor(isDark: boolean) {
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
-    meta.setAttribute('content', isDark ? '#0E1A13' : '#0A7D3E');
-  }
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  metas.forEach((meta) => {
+    meta.setAttribute('content', isDark ? '#0E1A13' : '#F3FBF5');
+  });
 }
 
 export function DarkModeInit() {

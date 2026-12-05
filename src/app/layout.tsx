@@ -47,11 +47,13 @@ export const metadata: Metadata = {
   },
 };
 export const viewport: Viewport = {
-  themeColor: '#0A7D3E',
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F3FBF5' },
+    { media: '(prefers-color-scheme: dark)', color: '#0E1A13' },
+  ],
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: 'cover',
   interactiveWidget: 'resizes-content',
 };

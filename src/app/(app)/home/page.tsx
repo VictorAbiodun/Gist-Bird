@@ -1,19 +1,21 @@
 import Link from 'next/link';
-import { getInbox, getNotifications, getProfile, getRewardStatus, getSent } from '@/lib/data';
+import { getChats, getInbox, getNotifications, getProfile, getRewardStatus, getSent } from '@/lib/data';
 import { Icon } from '@/components/Icon';
 import { LinkButton } from '@/components/ui';
 import { getSpot } from '@/lib/campus';
 import { TreeScene } from '@/components/tree/TreeScene';
 import { HomeRewardsBar } from '@/components/HomeRewardsBar';
 import { PullToRefresh } from '@/components/PullToRefresh';
+import { FirstRunChecklist } from '@/components/FirstRunChecklist';
 
 export default async function Home() {
-  const [rewardStatus, notes, sent, inbox, profile] = await Promise.all([
+  const [rewardStatus, notes, sent, inbox, profile, chats] = await Promise.all([
     getRewardStatus(),
     getNotifications(),
     getSent(),
     getInbox(),
     getProfile(),
+    getChats(),
   ]);
   const unread = notes.filter((n) => !n.read_at).length;
   const flying = sent.find((s) => s.state === 'flying');
@@ -58,6 +60,9 @@ export default async function Home() {
                 {flying.dest ? ` to ${getSpot(flying.dest)?.name}` : ''} · tap to follow
               </p>
             </Link>
+          )}
+          {!flying && (
+            <FirstRunChecklist hasSentPaper={sent.length > 0} hasChat={chats.length > 0} />
           )}
           <LinkButton href="/write" icon="paper" className="min-h-[56px] w-full shadow-md">
             Write a paper

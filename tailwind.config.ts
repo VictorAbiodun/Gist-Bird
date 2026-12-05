@@ -3,13 +3,22 @@ import type { Config } from 'tailwindcss';
 // Tokens from the Figma design system, Direction B (Green-White-Green).
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        bg: '#F3FBF5', surface: '#FFFFFF', 'surface-alt': '#E1F4E7',
-        ink: '#0E2A1B', muted: '#4A6455',
-        primary: '#0A7D3E', 'on-primary': '#FFFFFF',
-        lemon: '#FFD23F', coral: '#FF6B57', sky: '#DFF3FF', line: '#CDE6D6', danger: '#B3261E',
+        bg: 'var(--color-bg)',
+        surface: 'var(--color-surface)',
+        'surface-alt': 'var(--color-surface-alt)',
+        ink: 'var(--color-ink)',
+        muted: 'var(--color-muted)',
+        primary: 'var(--color-primary)',
+        'on-primary': 'var(--color-on-primary)',
+        lemon: 'var(--color-lemon)',
+        coral: 'var(--color-coral)',
+        sky: 'var(--color-sky)',
+        line: 'var(--color-line)',
+        danger: 'var(--color-danger)',
       },
       fontFamily: {
         display: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],

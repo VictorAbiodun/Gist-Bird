@@ -216,13 +216,13 @@ export function TabBar({ inbox = 0, chats = 0 }: { inbox?: number; chats?: numbe
                 <Icon name={t.icon} />
                 {t.label}
                 {t.href === '/home' && inbox > 0 && (
-                  <span className="absolute right-[28%] top-1.5 rounded-full bg-danger px-1.5 text-[11px] font-bold leading-4 text-white">
-                    {inbox}
+                  <span className="absolute right-[26%] top-1.5 rounded-full bg-danger px-1.5 text-[11px] font-bold leading-4 text-white">
+                    {inbox > 99 ? '99+' : inbox}
                   </span>
                 )}
                 {t.href === '/chats' && chats > 0 && (
-                  <span className="absolute right-[28%] top-1.5 rounded-full bg-danger px-1.5 text-[11px] font-bold leading-4 text-white">
-                    {chats}
+                  <span className="absolute right-[26%] top-1.5 rounded-full bg-danger px-1.5 text-[11px] font-bold leading-4 text-white">
+                    {chats > 99 ? '99+' : chats}
                   </span>
                 )}
               </Link>

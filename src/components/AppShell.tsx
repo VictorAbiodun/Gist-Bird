@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { MotionConfig } from 'framer-motion';
 import { createClient } from '@/lib/supabase/client';
@@ -27,6 +27,8 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const path = usePathname();
+  const pathRef = useRef(path);
+  pathRef.current = path;
   const hide = HIDE_BAR.some((h) => path.startsWith(h));
   const lastTouchRef = useRef(0);
   const [liveInbox, setLiveInbox] = useState(inbox);
@@ -40,7 +42,32 @@ export function AppShell({
     setLiveChats(chats);
   }, [chats]);
 
-  // Live Realtime TabBar badge increments when a message or paper arrives
+  const syncUnreadChatCount = useCallback(async () => {
+    if (!userId) return;
+    try {
+      const supabase = createClient();
+      const cutoff = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
+      const { count, error } = await supabase
+        .from('notifications')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', userId)
+        .eq('kind', 'new_message')
+        .is('read_at', null)
+        .gte('created_at', cutoff);
+      if (!error && typeof count === 'number') {
+        setLiveChats(count);
+      }
+    } catch {
+      // ignore transient network errors
+    }
+  }, [userId]);
+
+  // Re-sync exact unread count on client route transitions & focus return
+  useEffect(() => {
+    void syncUnreadChatCount();
+  }, [path, syncUnreadChatCount]);
+
+  // Live Realtime TabBar badge updates on INSERT, UPDATE (read_at), and DELETE
   useEffect(() => {
     if (!userId) return;
     const supabase = createClient();
@@ -49,33 +76,38 @@ export function AppShell({
       .on(
         'postgres_changes',
         {
-          event: 'INSERT',
+          event: '*',
           schema: 'public',
           table: 'notifications',
           filter: `user_id=eq.${userId}`,
         },
         (payload) => {
-          const row = payload.new as { kind?: string; data?: { chat_id?: string; flock_id?: string } };
-          if (row.kind === 'new_message') {
-            const activeChatId = row.data?.chat_id;
-            const activeFlockId = row.data?.flock_id;
-            const viewingThisRoom =
-              (activeChatId && path === `/chat/${activeChatId}`) ||
-              (activeFlockId && path === `/flock/${activeFlockId}`);
-            if (!viewingThisRoom) {
-              setLiveChats((c) => c + 1);
-            }
-          } else if (row.kind === 'paper_landed') {
+          const row = (payload.new || payload.old) as {
+            kind?: string;
+            read_at?: string | null;
+            data?: { chat_id?: string; flock_id?: string };
+          };
+          if (payload.eventType === 'INSERT' && row.kind === 'paper_landed') {
             setLiveInbox((n) => n + 1);
+            return;
+          }
+          if (row.kind === 'new_message' || payload.eventType === 'UPDATE' || payload.eventType === 'DELETE') {
+            void syncUnreadChatCount();
           }
         }
       )
       .subscribe();
 
+    const handleLocalSync = () => {
+      void syncUnreadChatCount();
+    };
+    window.addEventListener('gistbird:unread-sync', handleLocalSync);
+
     return () => {
+      window.removeEventListener('gistbird:unread-sync', handleLocalSync);
       supabase.removeChannel(badgeChannel);
     };
-  }, [userId, path]);
+  }, [userId, syncUnreadChatCount]);
 
   useEffect(() => {
     initNavDirectionListener();
@@ -121,6 +153,7 @@ export function AppShell({
       if (document.visibilityState === 'visible') {
         presenceChannel.track({ userId, onlineAt: new Date().toISOString() }).catch(() => {});
         pingLastSeen(false);
+        void syncUnreadChatCount();
       } else {
         presenceChannel.untrack().catch(() => {});
         pingLastSeen(true);
@@ -141,7 +174,7 @@ export function AppShell({
       presenceChannel.untrack().catch(() => {});
       supabase.removeChannel(presenceChannel);
     };
-  }, [userId]);
+  }, [userId, syncUnreadChatCount]);
 
   return (
     <MotionConfig reducedMotion="user">

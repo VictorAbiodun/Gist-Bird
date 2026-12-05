@@ -118,7 +118,11 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
   // Scroll to latest on mount
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ block: 'end' });
-    markFlockRead(detail.id).catch(() => {});
+    markFlockRead(detail.id)
+      .then(() => {
+        window.dispatchEvent(new Event('gistbird:unread-sync'));
+      })
+      .catch(() => {});
   }, [detail.id]);
 
   // Live Realtime messages & typing indicators
@@ -150,7 +154,11 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
           });
           if (msg.sender_id !== detail.me) {
             playReceiveSound();
-            markFlockRead(detail.id).catch(() => {});
+            markFlockRead(detail.id)
+              .then(() => {
+                window.dispatchEvent(new Event('gistbird:unread-sync'));
+              })
+              .catch(() => {});
           }
           setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 40);
         }

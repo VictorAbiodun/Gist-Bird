@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { getInbox, getNotifications, getProfile } from '@/lib/data';
+import { getInbox, getProfile, getUnreadChatStats } from '@/lib/data';
 import { Empty, LinkButton } from '@/components/ui';
 import { AppShell } from '@/components/AppShell';
 
@@ -18,8 +18,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </main>
     );
   }
-  const [inboxList, notes] = await Promise.all([getInbox(), getNotifications()]);
+  const [inboxList, unreadStats] = await Promise.all([
+    getInbox(),
+    getUnreadChatStats(profile.id),
+  ]);
   const inbox = inboxList.filter((i) => i.state === 'landed').length;
-  const unreadChats = notes.filter((n) => n.kind === 'new_message' && !n.read_at).length;
-  return <AppShell inbox={inbox} chats={unreadChats} userId={profile.id}>{children}</AppShell>;
+  return <AppShell inbox={inbox} chats={unreadStats.total} userId={profile.id}>{children}</AppShell>;
 }

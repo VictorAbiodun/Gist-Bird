@@ -262,6 +262,51 @@ export const getNotifications = cache(async (): Promise<Notice[]> => {
   const list = await rpc<Notice[]>('get_notifications', undefined, []);
   return list.filter((n) => n.kind !== 'daily_reward_claimed');
 });
+
+export interface UnreadChatStats {
+  total: number;
+  byChat: Record<string, number>;
+  byFlock: Record<string, number>;
+}
+
+const CHAT_RETENTION_MS = 48 * 60 * 60 * 1000;
+
+export const getUnreadChatStats = cache(async (userId?: string | null): Promise<UnreadChatStats> => {
+  if (!userId) return { total: 0, byChat: {}, byFlock: {} };
+  try {
+    const admin = createAdminClient();
+    const cutoff = new Date(Date.now() - CHAT_RETENTION_MS).toISOString();
+    const { data, count, error } = await admin
+      .from('notifications')
+      .select('data', { count: 'exact' })
+      .eq('user_id', userId)
+      .eq('kind', 'new_message')
+      .is('read_at', null)
+      .gte('created_at', cutoff)
+      .limit(1000);
+
+    if (error) {
+      console.warn('getUnreadChatStats error:', error);
+      return { total: 0, byChat: {}, byFlock: {} };
+    }
+
+    const byChat: Record<string, number> = {};
+    const byFlock: Record<string, number> = {};
+    for (const row of data ?? []) {
+      const payload = (row.data ?? {}) as { chat_id?: string; flock_id?: string };
+      if (payload.chat_id) {
+        byChat[payload.chat_id] = (byChat[payload.chat_id] ?? 0) + 1;
+      } else if (payload.flock_id) {
+        byFlock[payload.flock_id] = (byFlock[payload.flock_id] ?? 0) + 1;
+      }
+    }
+
+    return { total: count ?? data?.length ?? 0, byChat, byFlock };
+  } catch (err) {
+    console.warn('getUnreadChatStats exception:', err);
+    return { total: 0, byChat: {}, byFlock: {} };
+  }
+});
 export const getBlocks = () => rpc<{ id: string; name: string; scarf: Profile['scarf']; avatar?: string }[]>('get_blocks', undefined, []);
 
 export async function getRewardStatus(): Promise<RewardStatus> {

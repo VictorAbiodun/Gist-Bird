@@ -1,28 +1,16 @@
-import { getChats, getNotifications, getProfile } from '@/lib/data';
+import { getChats, getProfile, getUnreadChatStats } from '@/lib/data';
 import { getFlocks } from '@/lib/flockData';
 import { Header } from '@/components/ui';
 import { ChatsListClient } from '@/components/ChatsListClient';
 import { PullToRefresh } from '@/components/PullToRefresh';
 
 export default async function Chats() {
-  const [chats, flocks, notes, profile] = await Promise.all([
+  const [chats, flocks, profile] = await Promise.all([
     getChats(),
     getFlocks(),
-    getNotifications(),
     getProfile(),
   ]);
-
-  const unreadByChat: Record<string, number> = {};
-  const unreadByFlock: Record<string, number> = {};
-  for (const n of notes) {
-    if (n.kind === 'new_message' && !n.read_at) {
-      if (n.data.chat_id) {
-        unreadByChat[n.data.chat_id] = (unreadByChat[n.data.chat_id] ?? 0) + 1;
-      } else if (n.data.flock_id) {
-        unreadByFlock[n.data.flock_id] = (unreadByFlock[n.data.flock_id] ?? 0) + 1;
-      }
-    }
-  }
+  const unreadStats = await getUnreadChatStats(profile?.id);
 
   return (
     <PullToRefresh>
@@ -31,8 +19,8 @@ export default async function Chats() {
         <ChatsListClient
           chats={chats}
           flocks={flocks}
-          unreadByChat={unreadByChat}
-          unreadByFlock={unreadByFlock}
+          unreadByChat={unreadStats.byChat}
+          unreadByFlock={unreadStats.byFlock}
           userId={profile?.id}
         />
       </main>

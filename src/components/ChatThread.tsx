@@ -416,7 +416,11 @@ export function ChatThread({
     const supabase = createClient();
 
     const dispatchRead = () => {
-      markChatRead(chatId).catch(() => { });
+      markChatRead(chatId)
+        .then(() => {
+          window.dispatchEvent(new Event('gistbird:unread-sync'));
+        })
+        .catch(() => { });
       ch.send({
         type: 'broadcast',
         event: 'read_receipt',

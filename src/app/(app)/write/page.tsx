@@ -8,9 +8,22 @@ export default async function Write({ searchParams }: { searchParams: { from?: s
   const fav = profile?.favourite_spot;
   const origin = prev?.origin ?? (fav && getSpot(fav) && isPickable(getSpot(fav)!) ? fav : 'gate');
   return (
-    <main>
-      <Header title="Write a paper" back="/home" />
-      <WriteForm initialBody={prev?.role === 'author' ? prev.body ?? '' : ''} defaultOrigin={origin} left={left} />
+    <main className="min-h-dvh bg-bg">
+      <Header
+        title="Write a paper"
+        back="/home"
+        right={
+          <span className="rounded-full border border-line bg-surface px-3 py-1 text-[12px] font-bold text-ink">
+            {left} {left === 1 ? 'paper' : 'papers'} left
+          </span>
+        }
+      />
+      <WriteForm
+        initialBody={prev?.role === 'author' ? prev.body ?? '' : ''}
+        defaultOrigin={origin}
+        left={left}
+        authorName={profile?.display_name ?? 'You'}
+      />
     </main>
   );
 }

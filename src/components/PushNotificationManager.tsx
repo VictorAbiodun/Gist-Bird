@@ -65,15 +65,13 @@ export function PushNotificationManager({ userId }: PushNotificationManagerProps
       syncPushSubscription();
     }
 
-    if (Notification.permission === 'default') {
-      const dismissed = localStorage.getItem('gistbird_notifications_prompt_dismissed');
-      if (!dismissed) {
-        const timer = setTimeout(() => {
-          setShowPermissionBanner(true);
-        }, 3000);
-        return () => clearTimeout(timer);
-      }
-    }
+    const onGranted = () => {
+      setPermission('granted');
+      setShowPermissionBanner(false);
+      if (userId) syncPushSubscription();
+    };
+    window.addEventListener('gistbird:notifications-granted', onGranted);
+    return () => window.removeEventListener('gistbird:notifications-granted', onGranted);
   }, [userId, syncPushSubscription]);
 
   const showWhatsAppToast = useCallback((banner: InAppBanner) => {

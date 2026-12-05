@@ -32,6 +32,7 @@ import { CHAT_EMOJIS, getEmoji } from '@/lib/emojis';
 import { enqueueMessage, getQueuedMessages, removeQueuedMessage } from '@/lib/offlineQueue';
 import { playSendSound, playReceiveSound, isSoundMuted, setSoundMuted } from '@/lib/sounds';
 import { uploadVoiceNote } from '@/app/actions/voiceNotes';
+import { openPermissionsModal } from '@/lib/permissions';
 import {
   decryptText,
   deriveChatKey,
@@ -1096,7 +1097,11 @@ export function ChatThread({
   const startVoiceRecording = async () => {
     if (recording || uploadingVoice || chatEnded) return;
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      setError('Voice notes are not supported in this browser.');
+      openPermissionsModal({
+        focus: 'microphone',
+        reason: 'Microphone access is needed to record and send voice notes.',
+      });
+      setError('Microphone permission is required for voice notes.');
       return;
     }
     setError(undefined);
@@ -1171,7 +1176,11 @@ export function ChatThread({
     } catch {
       cleanupRecordingResources();
       setRecording(false);
-      setError('Microphone permission denied or unavailable.');
+      openPermissionsModal({
+        focus: 'microphone',
+        reason: 'Allow microphone access to record and send voice notes.',
+      });
+      setError('Microphone permission is required for voice notes.');
     }
   };
 
@@ -1984,8 +1993,22 @@ export function ChatThread({
             )}
 
             {error && !hasContact && (
-              <div className="mb-2">
+              <div className="mb-2 space-y-1.5">
                 <Notice tone="err" title="Message not sent">{error}</Notice>
+                {/microphone|permission/i.test(error) && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openPermissionsModal({
+                        focus: 'microphone',
+                        reason: 'Allow microphone access to record and send voice notes.',
+                      })
+                    }
+                    className="ml-1 text-[12px] font-bold text-primary underline"
+                  >
+                    Fix permissions
+                  </button>
+                )}
               </div>
             )}
 

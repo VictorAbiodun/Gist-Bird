@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from './ui';
 import { Icon } from './Icon';
+import { TUTORIAL_SEEN_KEY, notifyTutorialFinished } from '@/lib/permissions';
 
-const STORAGE_KEY = 'gistbird_tutorial_seen_v1';
+const STORAGE_KEY = TUTORIAL_SEEN_KEY;
 
 interface Slide {
   title: string;
@@ -69,6 +70,7 @@ export function WelcomeTutorialModal({
       onCloseOverride();
     } else {
       setAutoOpen(false);
+      notifyTutorialFinished();
     }
   };
 

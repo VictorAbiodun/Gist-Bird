@@ -9,6 +9,7 @@ import { setOnlineUserIds } from '@/lib/presenceStore';
 import { TabBar } from './TabBar';
 import { InstallPrompt } from './InstallPrompt';
 import { PushNotificationManager } from './PushNotificationManager';
+import { PermissionsModalHost } from './PermissionsModalHost';
 import { E2eeKeySync } from './E2eeKeySync';
 import { initNavDirectionListener } from '@/lib/navDirection';
 
@@ -143,6 +144,7 @@ export function AppShell({
       <div className={`relative flex flex-1 flex-col w-full ${hide ? 'min-h-dvh' : 'min-h-dvh pb-[88px]'}`}>
         <E2eeKeySync userId={userId} />
         <PushNotificationManager userId={userId} />
+        <PermissionsModalHost userId={userId} />
         <InstallPrompt />
         {children}
         {!hide && <TabBar inbox={liveInbox} chats={liveChats} />}

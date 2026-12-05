@@ -4,6 +4,7 @@ import { Header } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { DarkModeToggle } from '@/components/DarkModeToggle';
 import { ReplayTutorialRow } from '@/components/ReplayTutorialRow';
+import { PermissionsSettingsRow } from '@/components/PermissionsSettingsRow';
 import { VaoBadge } from '@/components/VaoBadge';
 
 const Row = ({ href, title }: { href: string; title: string }) => (
@@ -18,6 +19,7 @@ export default function Settings() {
         <Row href="/settings/verify-school" title="Verify university email" />
         <Row href="/settings/password" title="Set or change password" />
         <Row href="/notifications" title="Notifications" />
+        <PermissionsSettingsRow />
         <Row href="/settings/blocked" title="Blocked people" />
         <Row href="/rules" title="Rules and privacy" />
         <ReplayTutorialRow />

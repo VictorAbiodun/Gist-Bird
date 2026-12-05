@@ -16,6 +16,7 @@ import {
   toggleFeedLike,
   toggleFeedRepost,
 } from '@/app/actions/feed';
+import { fetchFriendProfilePreview } from '@/app/actions/profilePreview';
 import type { FeedAuthor, FeedPost, Profile } from '@/lib/types';
 
 export function FeedThreadClient({
@@ -111,8 +112,8 @@ export function FeedThreadClient({
     }
   };
 
-  const handleSelectAuthor = (author: FeedAuthor) => {
-    setAuthorPreview({
+  const handleSelectAuthor = async (author: FeedAuthor) => {
+    const fallback: ProfilePreviewData = {
       displayName: author.display_name,
       userTag: author.user_tag,
       avatar: author.avatar ?? '/avatars/avatar-01.svg',
@@ -121,7 +122,20 @@ export function FeedThreadClient({
       university: author.university,
       interests: [],
       isOwnProfile: author.id === profile.id,
-    });
+    };
+    setAuthorPreview(fallback);
+    try {
+      const full = await fetchFriendProfilePreview(author.id);
+      if (full) {
+        setAuthorPreview((curr) =>
+          curr?.displayName === author.display_name
+            ? { ...full, isOwnProfile: author.id === profile.id }
+            : curr
+        );
+      }
+    } catch {
+      // keep fallback
+    }
   };
 
   const handleSendReply = async (e: React.FormEvent) => {

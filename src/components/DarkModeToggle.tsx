@@ -18,6 +18,10 @@ export function DarkModeToggle() {
     setDark(next);
     document.documentElement.classList.toggle('dark', next);
     localStorage.setItem('gistbird_dark_mode', next ? '1' : '0');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', next ? '#0E1A13' : '#0A7D3E');
+    }
   };
 
   return (

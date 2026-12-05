@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { MotionConfig } from 'framer-motion';
 import { createClient } from '@/lib/supabase/client';
@@ -27,6 +27,49 @@ export function AppShell({
   const path = usePathname();
   const hide = HIDE_BAR.some((h) => path.startsWith(h));
   const lastTouchRef = useRef(0);
+  const [liveInbox, setLiveInbox] = useState(inbox);
+  const [liveChats, setLiveChats] = useState(chats);
+
+  useEffect(() => {
+    setLiveInbox(inbox);
+  }, [inbox]);
+
+  useEffect(() => {
+    setLiveChats(chats);
+  }, [chats]);
+
+  // Live Realtime TabBar badge increments when a message or paper arrives
+  useEffect(() => {
+    if (!userId) return;
+    const supabase = createClient();
+    const badgeChannel = supabase
+      .channel(`tabbar-badges:${userId}`)
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'notifications',
+          filter: `user_id=eq.${userId}`,
+        },
+        (payload) => {
+          const row = payload.new as { kind?: string; data?: { chat_id?: string } };
+          if (row.kind === 'new_message') {
+            const activeChatId = row.data?.chat_id;
+            if (!activeChatId || path !== `/chat/${activeChatId}`) {
+              setLiveChats((c) => c + 1);
+            }
+          } else if (row.kind === 'paper_landed') {
+            setLiveInbox((n) => n + 1);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(badgeChannel);
+    };
+  }, [userId, path]);
 
   useEffect(() => {
     initNavDirectionListener();
@@ -100,7 +143,7 @@ export function AppShell({
         <PushNotificationManager userId={userId} />
         <InstallPrompt />
         {children}
-        {!hide && <TabBar inbox={inbox} chats={chats} />}
+        {!hide && <TabBar inbox={liveInbox} chats={liveChats} />}
       </div>
     </MotionConfig>
   );

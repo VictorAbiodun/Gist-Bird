@@ -253,7 +253,7 @@ export function PushNotificationManager({ userId }: PushNotificationManagerProps
       {/* ── Live WhatsApp-Style Heads-Up Message Banner ── */}
       {inAppBanner && (
         <div className="fixed top-3 left-1/2 z-[60] w-[94%] max-w-[448px] -translate-x-1/2 animate-in fade-in slide-in-from-top-4 duration-200">
-          <div className="flex items-center gap-3 rounded-[20px] border border-line/80 bg-white/95 p-3 shadow-[0_10px_30px_rgba(14,42,27,0.16)] backdrop-blur-md">
+          <div className="flex items-center gap-3 rounded-[20px] border border-line bg-surface/95 p-3 shadow-[0_10px_30px_rgba(14,42,27,0.2)] backdrop-blur-md">
             <Link
               href={inAppBanner.url}
               onClick={() => setInAppBanner(null)}
@@ -266,7 +266,7 @@ export function PushNotificationManager({ userId }: PushNotificationManagerProps
                   alt={inAppBanner.senderName}
                   className="h-11 w-11 rounded-full border border-line bg-surface-alt object-cover"
                 />
-                <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#25D366] ring-2 ring-white">
+                <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#25D366] ring-2 ring-surface">
                   <Icon name="chat" size={10} className="text-white" />
                 </span>
               </div>
@@ -276,7 +276,7 @@ export function PushNotificationManager({ userId }: PushNotificationManagerProps
                   <p className="truncate font-display text-[15px] font-bold text-ink">
                     {inAppBanner.senderName}
                   </p>
-                  <span className="shrink-0 text-[11px] font-semibold text-[#0A7D3E]">now</span>
+                  <span className="shrink-0 text-[11px] font-semibold text-primary">now</span>
                 </div>
                 <p className="line-clamp-2 text-[13px] leading-snug text-muted">
                   {inAppBanner.body}
@@ -300,7 +300,7 @@ export function PushNotificationManager({ userId }: PushNotificationManagerProps
       {showPermissionBanner && permission === 'default' && !inAppBanner && (
         <aside
           aria-label="Notification permissions"
-          className="fixed top-3 left-1/2 z-50 w-[94%] max-w-[448px] -translate-x-1/2 rounded-[20px] border border-[#0A7D3E]/20 bg-white/95 p-3.5 shadow-[0_10px_28px_rgba(10,125,62,0.14)] backdrop-blur-md transition-all animate-in fade-in slide-in-from-top-4 duration-300"
+          className="fixed top-3 left-1/2 z-50 w-[94%] max-w-[448px] -translate-x-1/2 rounded-[20px] border border-primary/25 bg-surface/95 p-3.5 shadow-[0_10px_28px_rgba(10,125,62,0.16)] backdrop-blur-md transition-all animate-in fade-in slide-in-from-top-4 duration-300"
         >
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
@@ -320,7 +320,7 @@ export function PushNotificationManager({ userId }: PushNotificationManagerProps
             <div className="flex shrink-0 items-center gap-1.5">
               <button
                 onClick={requestPermission}
-                className="rounded-full bg-[#0A7D3E] px-3.5 py-1.5 text-[12px] font-bold text-white shadow-xs transition active:scale-95"
+                className="rounded-full bg-primary px-3.5 py-1.5 text-[12px] font-bold text-on-primary shadow-xs transition active:scale-95"
               >
                 Turn On
               </button>

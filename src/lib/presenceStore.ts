@@ -28,3 +28,18 @@ export function useIsUserOnline(userId?: string): boolean {
 
   return online;
 }
+
+export function useOnlineUserIds(): Set<string> {
+  const [ids, setIds] = useState<Set<string>>(() => new Set(onlineIds));
+
+  useEffect(() => {
+    const update = () => setIds(new Set(onlineIds));
+    update();
+    listeners.add(update);
+    return () => {
+      listeners.delete(update);
+    };
+  }, []);
+
+  return ids;
+}

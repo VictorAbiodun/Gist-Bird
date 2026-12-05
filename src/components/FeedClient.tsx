@@ -19,6 +19,7 @@ import {
   toggleFeedLike,
   toggleFeedRepost,
 } from '@/app/actions/feed';
+import { fetchFriendProfilePreview } from '@/app/actions/profilePreview';
 import type { FeedAuthor, FeedPost, FeedScope, Profile } from '@/lib/types';
 
 interface FeedClientProps {
@@ -35,8 +36,11 @@ export function FeedClient({ initialPosts, profile }: FeedClientProps) {
   const [hasNewPosts, setHasNewPosts] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(initialPosts.length >= 30);
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [toast, setToast] = useState<string | null>(null);
   const [authorPreview, setAuthorPreview] = useState<ProfilePreviewData | null>(null);
+  const [profileCache, setProfileCache] = useState<Record<string, ProfilePreviewData>>({});
 
   useEffect(() => {
     setPosts(initialPosts);
@@ -73,18 +77,26 @@ export function FeedClient({ initialPosts, profile }: FeedClientProps) {
   const userUniMeta = findUniversity(userUni);
 
   const visiblePosts = useMemo(() => {
+    let base = posts;
     if (scope === 'bookmarks') {
-      return posts.filter((p) => p.bookmarked_by_me);
-    }
-    if (scope === 'campus' && userUni) {
+      base = base.filter((p) => p.bookmarked_by_me);
+    } else if (scope === 'campus' && userUni) {
       const norm = normalizeUniText(userUni);
-      return posts.filter((p) => {
+      base = base.filter((p) => {
         const uni = p.author.university || p.university;
         return uni ? normalizeUniText(uni) === norm : false;
       });
     }
-    return posts;
-  }, [posts, scope, userUni]);
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return base;
+    return base.filter(
+      (p) =>
+        p.body.toLowerCase().includes(q) ||
+        p.author.display_name.toLowerCase().includes(q) ||
+        (p.author.user_tag && p.author.user_tag.toLowerCase().includes(q)) ||
+        (p.author.university && p.author.university.toLowerCase().includes(q))
+    );
+  }, [posts, scope, userUni, searchQuery]);
 
   const handleCreatePost = async (body: string, quoteOfId?: string) => {
     const res = await createFeedPost({ body, quoteOfId });
@@ -226,8 +238,13 @@ export function FeedClient({ initialPosts, profile }: FeedClientProps) {
     }
   };
 
-  const handleSelectAuthor = (author: FeedAuthor) => {
-    setAuthorPreview({
+  const handleSelectAuthor = async (author: FeedAuthor) => {
+    const cached = profileCache[author.id];
+    if (cached) {
+      setAuthorPreview(cached);
+      return;
+    }
+    const fallback: ProfilePreviewData = {
       displayName: author.display_name,
       userTag: author.user_tag,
       avatar: author.avatar ?? '/avatars/avatar-01.svg',
@@ -236,26 +253,91 @@ export function FeedClient({ initialPosts, profile }: FeedClientProps) {
       university: author.university,
       interests: [],
       isOwnProfile: author.id === profile.id,
-    });
+    };
+    setAuthorPreview(fallback);
+    try {
+      const full = await fetchFriendProfilePreview(author.id);
+      if (full) {
+        const enriched = { ...full, isOwnProfile: author.id === profile.id };
+        setProfileCache((prev) => ({ ...prev, [author.id]: enriched }));
+        setAuthorPreview((curr) =>
+          curr?.displayName === author.display_name ? enriched : curr
+        );
+      }
+    } catch {
+      // keep fallback preview
+    }
   };
 
   return (
     <main className="min-h-[calc(100dvh-88px)] bg-bg pb-24">
       {/* Sticky Header + School Scope Tabs */}
       <header className="sticky top-0 z-30 border-b border-line bg-surface/95 px-4 pb-2.5 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-md">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <h1 className="font-display text-[22px] font-bold text-ink">Feed</h1>
-          <button
-            type="button"
-            onClick={() => {
-              setQuoteTarget(null);
-              setComposeOpen(true);
-            }}
-            className="rounded-full bg-primary px-3.5 py-1.5 text-[12.5px] font-bold text-on-primary shadow-xs transition active:scale-95"
-          >
-            + Dump thought
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setShowSearch((v) => {
+                  if (v) setSearchQuery('');
+                  return !v;
+                });
+              }}
+              aria-label="Search feed"
+              className={`flex h-8 w-8 items-center justify-center rounded-full border transition active:scale-90 ${
+                showSearch
+                  ? 'border-primary bg-primary/10'
+                  : 'border-line bg-bg hover:bg-surface-alt'
+              }`}
+            >
+              <Icon name="search" size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setQuoteTarget(null);
+                setComposeOpen(true);
+              }}
+              className="rounded-full bg-primary px-3.5 py-1.5 text-[12.5px] font-bold text-on-primary shadow-xs transition active:scale-95"
+            >
+              + Dump thought
+            </button>
+          </div>
         </div>
+
+        <AnimatePresence>
+          {showSearch && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="mt-2 flex items-center gap-2 rounded-full border border-line bg-bg px-3.5 py-1.5">
+                <Icon name="search" size={14} className="shrink-0 opacity-70" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search thoughts, people, or school…"
+                  autoFocus
+                  className="min-w-0 flex-1 bg-transparent text-[13.5px] text-ink placeholder:text-muted focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="text-muted hover:text-ink"
+                  >
+                    <Icon name="close" size={14} />
+                  </button>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Scope Segmented Pills */}
         <div className="mt-2.5 flex items-center gap-1.5">

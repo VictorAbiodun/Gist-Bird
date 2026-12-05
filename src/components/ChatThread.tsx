@@ -163,7 +163,7 @@ export function ChatThread({
   const isAtBottomRef = useRef(true);
   const clearUndoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wasDraggingRef = useRef(false);
@@ -519,6 +519,11 @@ export function ChatThread({
 
   const handleTextChange = (val: string) => {
     setText(val);
+    const el = inputRef.current;
+    if (el) {
+      el.style.height = 'auto';
+      el.style.height = `${Math.min(el.scrollHeight, 140)}px`;
+    }
     const now = Date.now();
     if (val.trim().length > 0) {
       if (now - lastTypingSentRef.current > 1100) {
@@ -772,7 +777,10 @@ export function ChatThread({
       setReplyMap((prev) => ({ ...prev, [tempId]: replyToId }));
     }
     setMessages((m) => [...m, optimisticMsg]);
-    if (body === text) setText('');
+    if (body === text) {
+      setText('');
+      if (inputRef.current) inputRef.current.style.height = 'auto';
+    }
     setReplyingTo(null);
     setTimeout(() => bottom.current?.scrollIntoView({ behavior: 'smooth' }), 30);
 
@@ -1582,24 +1590,30 @@ export function ChatThread({
             )}
 
             <form
-              className="flex items-center gap-2"
+              className="flex items-end gap-2"
               onSubmit={(e) => {
                 e.preventDefault();
                 send();
               }}
             >
-              <input
+              <textarea
                 ref={inputRef}
+                rows={1}
                 value={text}
                 onChange={(e) => handleTextChange(e.target.value)}
                 onFocus={handleInputFocus}
+                onKeyDown={(e) => {
+                  const isTouch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+                  if (e.key === 'Enter' && !e.shiftKey && !isTouch) {
+                    e.preventDefault();
+                    send();
+                  }
+                }}
                 maxLength={50000}
-                type="text"
                 autoComplete="off"
-                enterKeyHint="send"
                 placeholder="Say something real…"
                 aria-label="Message"
-                className="h-[46px] min-w-0 flex-1 rounded-input border-[1.5px] border-line bg-bg px-4 text-[16px] text-ink placeholder:text-muted focus:border-primary focus:bg-surface focus:outline-none transition"
+                className="max-h-[140px] min-h-[46px] min-w-0 flex-1 resize-none overflow-y-auto rounded-[22px] border-[1.5px] border-line bg-bg px-4 py-2.5 text-[16px] leading-[22px] text-ink placeholder:text-muted focus:border-primary focus:bg-surface focus:outline-none transition"
               />
               <button
                 type="submit"

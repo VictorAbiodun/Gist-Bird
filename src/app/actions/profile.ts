@@ -4,6 +4,8 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { allowedDomains } from '@/lib/supabase/env';
+import { isSchoolEmailDomain } from '@/lib/schoolEmail';
 import { friendlyError } from '@/lib/errors';
 import { PICKABLE_SPOTS } from '@/lib/campus';
 
@@ -22,6 +24,7 @@ const schema = z.object({
   age: z.string().trim().max(30).optional(),
   gender: z.string().trim().max(30).optional(),
   photoUrl: z.string().max(120000).optional(),
+  accountType: z.enum(['student', 'graduate', 'general']).optional(),
 });
 export type ProfileInput = z.infer<typeof schema>;
 
@@ -48,42 +51,76 @@ export async function saveProfile(input: ProfileInput): Promise<{ error?: string
 
   // Persist bird name & extended profile metadata via admin client
   const admin = createAdminClient();
-  const profileUpdates: Record<string, string | null> = {};
-  if (v.birdName) profileUpdates.bird_name = v.birdName.trim();
-  if (v.university !== undefined) profileUpdates.university = v.university || null;
-  if (v.userTag !== undefined) profileUpdates.user_tag = v.userTag.replace(/^@+/, '') || null;
-  if (v.photoUrl !== undefined) profileUpdates.photo_url = v.photoUrl || null;
+  const userMeta = (user.user_metadata ?? {}) as Record<string, unknown>;
+  const resolvedAccountType =
+    v.accountType ??
+    (userMeta.account_type === 'graduate' || userMeta.account_type === 'general'
+      ? userMeta.account_type
+      : 'student');
 
-  if (Object.keys(profileUpdates).length > 0) {
-    const { error: profErr } = await admin
-      .from('profiles')
-      .update(profileUpdates)
-      .eq('id', user.id);
-    if (profErr && v.birdName) {
-      // Fallback if 0008 migration columns haven't been pushed yet
-      await admin
-        .from('profiles')
-        .update({ bird_name: v.birdName.trim() })
-        .eq('id', user.id);
-    }
+  const emailIsSchool = user.email ? isSchoolEmailDomain(user.email, allowedDomains()) : false;
+  const resolvedVerified =
+    resolvedAccountType !== 'general' &&
+    (Boolean(userMeta.school_verified) || emailIsSchool);
+
+  const rawTag =
+    v.userTag !== undefined
+      ? v.userTag
+      : typeof userMeta.user_tag === 'string' && userMeta.user_tag
+      ? userMeta.user_tag
+      : v.displayName;
+  const cleanTag =
+    rawTag
+      .toLowerCase()
+      .replace(/^@+/, '')
+      .replace(/[^a-z0-9_]/g, '')
+      .slice(0, 24) || `bird_${user.id.slice(0, 6)}`;
+
+  const resolvedUni = resolvedAccountType === 'general' ? null : v.university || null;
+
+  const profileUpdates: Record<string, string | boolean | null> = {
+    account_type: resolvedAccountType,
+    school_verified: resolvedVerified,
+    user_tag: cleanTag,
+  };
+  if (v.birdName) profileUpdates.bird_name = v.birdName.trim();
+  if (v.university !== undefined || resolvedAccountType === 'general') {
+    profileUpdates.university = resolvedUni;
+  }
+  if (v.photoUrl !== undefined) profileUpdates.photo_url = v.photoUrl || null;
+  if (resolvedVerified && user.email && emailIsSchool) {
+    profileUpdates.verified_school_email = user.email;
   }
 
-  const metaUpdates: Record<string, string> = {};
-  if (v.userTag !== undefined) metaUpdates.user_tag = v.userTag.replace(/^@+/, '');
-  if (v.university !== undefined) metaUpdates.university = v.university;
+  const { error: profErr } = await admin
+    .from('profiles')
+    .update(profileUpdates)
+    .eq('id', user.id);
+  if (profErr && v.birdName) {
+    await admin
+      .from('profiles')
+      .update({ bird_name: v.birdName.trim() })
+      .eq('id', user.id);
+  }
+
+  const metaUpdates: Record<string, unknown> = {
+    account_type: resolvedAccountType,
+    school_verified: resolvedVerified,
+    user_tag: cleanTag,
+  };
+  if (resolvedAccountType === 'general') metaUpdates.university = '';
+  else if (v.university !== undefined) metaUpdates.university = v.university;
   if (v.country !== undefined) metaUpdates.country = v.country;
   if (v.age !== undefined) metaUpdates.age = v.age;
   if (v.gender !== undefined) metaUpdates.gender = v.gender;
   if (v.photoUrl !== undefined) metaUpdates.photo_url = v.photoUrl;
 
-  if (Object.keys(metaUpdates).length > 0) {
-    await admin.auth.admin.updateUserById(user.id, {
-      user_metadata: {
-        ...(user.user_metadata ?? {}),
-        ...metaUpdates,
-      },
-    });
-  }
+  await admin.auth.admin.updateUserById(user.id, {
+    user_metadata: {
+      ...userMeta,
+      ...metaUpdates,
+    },
+  });
 
   revalidatePath('/', 'layout');
   return {};

@@ -2,7 +2,7 @@ import 'server-only';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { normalizeUniText } from '@/lib/universities';
-import type { FeedAuthor, FeedPost, FeedQuotedPost, FeedScope, Scarf } from '@/lib/types';
+import type { AccountType, FeedAuthor, FeedPost, FeedQuotedPost, FeedScope, Scarf } from '@/lib/types';
 
 interface RawPostRow {
   id: string;
@@ -68,11 +68,17 @@ async function hydratePosts(
   const authorMap = new Map<string, FeedAuthor>();
   const { data: richProfiles, error: richErr } = await admin
     .from('profiles')
-    .select('id, display_name, scarf, avatar, university, user_tag, photo_url')
+    .select('id, display_name, scarf, avatar, university, user_tag, photo_url, account_type, school_verified')
     .in('id', authorIds);
 
   if (!richErr && richProfiles) {
     for (const p of richProfiles) {
+      const accountType = (
+        p.account_type === 'graduate' || p.account_type === 'general'
+          ? p.account_type
+          : 'student'
+      ) as AccountType;
+      const verified = accountType !== 'general' && Boolean(p.school_verified);
       authorMap.set(p.id, {
         id: p.id,
         display_name: p.display_name,
@@ -80,7 +86,9 @@ async function hydratePosts(
         avatar: p.avatar,
         user_tag: typeof p.user_tag === 'string' ? p.user_tag : undefined,
         photo_url: typeof p.photo_url === 'string' ? p.photo_url : undefined,
-        university: typeof p.university === 'string' ? p.university : undefined,
+        university: verified && typeof p.university === 'string' ? p.university : undefined,
+        account_type: accountType,
+        school_verified: verified,
       });
     }
   } else {

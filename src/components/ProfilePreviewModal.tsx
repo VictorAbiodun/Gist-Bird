@@ -2,19 +2,26 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Avatar } from './ui';
 import { Icon } from './Icon';
+import { VerifiedBadge } from './VerifiedBadge';
 import { UniversityLogo } from './UniversityLogo';
 import { extractAgeNumber, findUniversity } from '@/lib/universities';
+import { startOrOpenDirectChat } from '@/app/actions/directChat';
+import type { AccountType } from '@/lib/types';
 
 export interface ProfilePreviewData {
+  userId?: string;
   displayName: string;
   userTag?: string;
   avatar?: string;
   photoUrl?: string;
   scarf?: 'green' | 'lemon' | 'coral' | 'slate' | 'ink';
   university?: string;
+  accountType?: AccountType;
+  schoolVerified?: boolean;
   country?: string;
   age?: string;
   gender?: string;
@@ -36,7 +43,23 @@ export function ProfilePreviewModal({
   onClose: () => void;
   data: ProfilePreviewData;
 }) {
+  const router = useRouter();
   const [sceneMode, setSceneMode] = useState<'scene' | 'photo'>('scene');
+  const [messaging, setMessaging] = useState(false);
+
+  const handleMessage = async () => {
+    if (!data.userId || messaging) return;
+    setMessaging(true);
+    try {
+      const res = await startOrOpenDirectChat(data.userId);
+      if (res.chatId) {
+        onClose();
+        router.push(`/chat/${res.chatId}`);
+      }
+    } finally {
+      setMessaging(false);
+    }
+  };
 
   const uni = findUniversity(data.university);
   const ageNum = extractAgeNumber(data.age);
@@ -154,7 +177,7 @@ export function ProfilePreviewModal({
               </div>
             </div>
 
-            {data.isOwnProfile && (
+            {data.isOwnProfile ? (
               <Link
                 href="/me/edit"
                 onClick={onClose}
@@ -162,17 +185,47 @@ export function ProfilePreviewModal({
               >
                 Customize ✨
               </Link>
-            )}
+            ) : data.userId ? (
+              <button
+                type="button"
+                disabled={messaging}
+                onClick={handleMessage}
+                className="mb-1 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[12.5px] font-bold text-on-primary shadow-sm transition active:scale-95 disabled:opacity-60"
+              >
+                <Icon name="chat" size={14} />
+                <span>{messaging ? 'Opening…' : 'Message'}</span>
+              </button>
+            ) : null}
           </div>
 
-          {/* ── Two Pill Cards: [University Logo + University/Country] & [XP] ── */}
-          <div className="mt-4 grid grid-cols-2 gap-2.5">
-            <div className="flex items-center justify-center gap-2 rounded-[16px] border border-line bg-surface px-3 py-3 shadow-xs">
-              <UniversityLogo university={uni ?? data.university} size={22} />
-              <span className="truncate font-display text-[15px] font-bold text-ink">
-                {uni?.shortName || data.university || data.country || 'Nigeria'}
-              </span>
+          {data.schoolVerified && data.accountType !== 'general' && (
+            <div className="mt-2">
+              <VerifiedBadge
+                accountType={data.accountType}
+                verified={data.schoolVerified}
+                showLabel
+                size={14}
+              />
             </div>
+          )}
+
+          {/* ── Two Pill Cards: [Verified University OR Location] & [XP] ── */}
+          <div className="mt-4 grid grid-cols-2 gap-2.5">
+            {data.schoolVerified && data.accountType !== 'general' && (uni || data.university) ? (
+              <div className="flex items-center justify-center gap-2 rounded-[16px] border border-line bg-surface px-3 py-3 shadow-xs">
+                <UniversityLogo university={uni ?? data.university} size={22} />
+                <span className="truncate font-display text-[15px] font-bold text-ink">
+                  {uni?.shortName || data.university}
+                </span>
+              </div>
+            ) : (
+              <div className="flex items-center justify-center gap-2 rounded-[16px] border border-line bg-surface px-3 py-3 shadow-xs">
+                <Icon name="globe" size={18} />
+                <span className="truncate font-display text-[15px] font-bold text-ink">
+                  {data.country || 'Gist Bird'}
+                </span>
+              </div>
+            )}
 
             <div className="flex items-center justify-center gap-2 rounded-[16px] border border-line bg-surface px-3 py-3 shadow-xs">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-alt">
@@ -227,14 +280,23 @@ export function ProfilePreviewModal({
               </div>
             )}
 
-            {/* University (replaces Languages spoken) */}
-            <div className="mt-5">
-              <p className="font-display text-[14px] font-bold text-muted">University</p>
-              <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#DCE6EE] bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink">
-                <UniversityLogo university={uni ?? data.university} size={18} />
-                <span>{uni?.name || data.university || 'Nigerian University'}</span>
+            {/* University (shown only for verified campus/graduate accounts, or own profile) */}
+            {(data.schoolVerified || data.isOwnProfile) && data.accountType !== 'general' && (uni || data.university) && (
+              <div className="mt-5">
+                <p className="font-display text-[14px] font-bold text-muted">
+                  {data.accountType === 'graduate' ? 'Alma mater' : 'University'}
+                </p>
+                <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#DCE6EE] bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink">
+                  <UniversityLogo university={uni ?? data.university} size={18} />
+                  <span>{uni?.name || data.university}</span>
+                  {!data.schoolVerified && data.isOwnProfile && (
+                    <span className="rounded-full bg-surface-alt px-2 py-0.5 text-[10px] font-bold text-muted">
+                      Unverified
+                    </span>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* ── Achievements Card ── */}

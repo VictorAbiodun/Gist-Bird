@@ -23,6 +23,7 @@ import {
   loadOlderMessages,
 } from '@/app/actions/chat';
 import { Icon } from './Icon';
+import { VerifiedBadge } from './VerifiedBadge';
 import { useIsUserOnline } from '@/lib/presenceStore';
 import BirdTypingAnimation from './BirdTypingAnimation';
 import { formatMessageTime, formatDateDivider } from '@/lib/date';
@@ -38,7 +39,7 @@ import {
   StarredMessagesDrawer,
   ClearChatModal,
 } from './ChatModals';
-import type { Message, Scarf, MessageReactionsMap, MessageRepliesMap, ChatMessageMeta, ChatRow } from '@/lib/types';
+import type { AccountType, Message, Scarf, MessageReactionsMap, MessageRepliesMap, ChatMessageMeta, ChatRow } from '@/lib/types';
 
 interface ChatThreadProps {
   chatId: string;
@@ -47,9 +48,12 @@ interface ChatThreadProps {
   initial: Message[];
   otherStarter: string | null;
   otherName: string;
+  otherUserTag?: string | null;
+  otherAccountType?: AccountType;
+  otherSchoolVerified?: boolean;
   otherScarf?: Scarf;
   otherAvatar?: string | null;
-  paperBody: string;
+  paperBody: string | null;
   blocked?: boolean;
   initialOtherLastReadAt?: string | null;
   initialOtherLastSeenAt?: string | null;
@@ -85,6 +89,9 @@ export function ChatThread({
   initial,
   otherStarter,
   otherName,
+  otherUserTag = null,
+  otherAccountType,
+  otherSchoolVerified = false,
   otherScarf,
   otherAvatar,
   paperBody,
@@ -906,7 +913,10 @@ export function ChatThread({
           >
             <Avatar name={otherName} scarf={otherScarf} avatar={otherAvatar} size={36} />
             <div className="min-w-0 flex-1">
-              <h1 className="truncate font-display text-[15px] font-bold leading-5 text-ink">{otherName}</h1>
+              <div className="flex items-center gap-1.5">
+                <h1 className="truncate font-display text-[15px] font-bold leading-5 text-ink">{otherName}</h1>
+                <VerifiedBadge accountType={otherAccountType} verified={otherSchoolVerified} size={14} />
+              </div>
               <p className="flex items-center gap-1 text-[11px] font-semibold text-primary">
                 <span
                   className={`inline-block h-1.5 w-1.5 rounded-full ${otherTyping
@@ -936,18 +946,20 @@ export function ChatThread({
               <Icon name="bellOff" size={16} />
             </span>
           )}
-          <button
-            type="button"
-            onClick={() => setShowPaper((prev) => !prev)}
-            aria-label={showPaper ? 'Hide paper' : 'View paper'}
-            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[12px] font-bold transition active:scale-95 ${showPaper
-              ? 'border-primary bg-primary text-on-primary'
-              : 'border-line bg-surface-alt text-ink hover:bg-line'
-              }`}
-          >
-            <Icon name="paper" size={16} />
-            <span>Paper</span>
-          </button>
+          {paperBody && (
+            <button
+              type="button"
+              onClick={() => setShowPaper((prev) => !prev)}
+              aria-label={showPaper ? 'Hide paper' : 'View paper'}
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[12px] font-bold transition active:scale-95 ${showPaper
+                ? 'border-primary bg-primary text-on-primary'
+                : 'border-line bg-surface-alt text-ink hover:bg-line'
+                }`}
+            >
+              <Icon name="paper" size={16} />
+              <span>Paper</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setShowHeaderMenu((prev) => !prev)}
@@ -1141,7 +1153,7 @@ export function ChatThread({
       )}
 
       {/* ── Collapsible Original Paper Drawer ── */}
-      {showPaper && (
+      {showPaper && paperBody && (
         <div className="shrink-0 border-b border-line bg-surface-alt/70 px-4 py-3 shadow-inner transition">
           <div className="flex items-center justify-between pb-1">
             <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Original Paper</p>
@@ -1192,10 +1204,24 @@ export function ChatThread({
             aria-live="polite"
           >
             {/* Context anchor at start of chat */}
-            <div className="mx-auto mb-3 max-w-[90%] rounded-card border border-line bg-surface-alt/40 p-3 text-center">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Started with this paper</p>
-              <p className="mt-1 line-clamp-3 text-label italic text-ink">&ldquo;{paperBody}&rdquo;</p>
-            </div>
+            {paperBody ? (
+              <div className="mx-auto mb-3 max-w-[90%] rounded-card border border-line bg-surface-alt/40 p-3 text-center">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Started with this paper</p>
+                <p className="mt-1 line-clamp-3 text-label italic text-ink">&ldquo;{paperBody}&rdquo;</p>
+              </div>
+            ) : (
+              <div className="mx-auto mb-4 flex max-w-[88%] flex-col items-center gap-1.5 rounded-card border border-line/70 bg-surface/60 px-4 py-4 text-center">
+                <Avatar name={otherName} scarf={otherScarf} avatar={otherAvatar} size={54} />
+                <div className="flex items-center gap-1.5">
+                  <p className="font-display text-[16px] font-bold text-ink">{otherName}</p>
+                  <VerifiedBadge accountType={otherAccountType} verified={otherSchoolVerified} size={15} />
+                </div>
+                {otherUserTag && (
+                  <p className="text-[12.5px] font-medium text-muted">@{otherUserTag}</p>
+                )}
+                <p className="mt-0.5 text-[12px] text-muted">Direct chat on Gist Bird</p>
+              </div>
+            )}
 
             {hasOlderMessages && messages.length > 0 && (
               <div className="mb-3 flex justify-center">
@@ -1793,7 +1819,7 @@ export function ChatThread({
         <ProfilePreviewModal
           open={showFriendProfile}
           onClose={() => setShowFriendProfile(false)}
-          data={otherProfilePreview}
+          data={{ ...otherProfilePreview, userId: undefined }}
         />
       )}
 

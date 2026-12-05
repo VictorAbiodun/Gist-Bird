@@ -7,8 +7,36 @@ export interface PaperView {
   from_name: string | null; from_scarf: Scarf | null; from_avatar?: string | null; interests: string[] | null; spot: string | null;
   origin: string; sent_at: string; lands_at: string | null; dest: string | null; chat_id: string | null;
 }
-export interface ChatRow { id: string; other_id: string; other_name: string; other_scarf: Scarf; other_avatar?: string; last: string | null; last_at: string }
-export interface ChatView { id: string; other_id: string; other_name: string; other_scarf: Scarf; other_avatar?: string; other_interests: string[]; other_starter: string | null; paper_body: string; blocked: boolean; me: string }
+export type AccountType = 'student' | 'graduate' | 'general';
+
+export interface ChatRow {
+  id: string;
+  other_id: string;
+  other_name: string;
+  other_scarf: Scarf;
+  other_avatar?: string;
+  other_user_tag?: string | null;
+  other_account_type?: AccountType;
+  other_school_verified?: boolean;
+  paper_id?: string | null;
+  last: string | null;
+  last_at: string;
+}
+export interface ChatView {
+  id: string;
+  other_id: string;
+  other_name: string;
+  other_scarf: Scarf;
+  other_avatar?: string;
+  other_user_tag?: string | null;
+  other_account_type?: AccountType;
+  other_school_verified?: boolean;
+  other_interests: string[];
+  other_starter: string | null;
+  paper_body: string | null;
+  blocked: boolean;
+  me: string;
+}
 export interface Message { id: number; chat_id: string; sender_id: string; body: string; created_at: string }
 export interface MessageReactionGroup { emoji: string; users: string[] }
 export type MessageReactionsMap = Record<number, MessageReactionGroup[]>;
@@ -43,6 +71,9 @@ export interface Profile {
   age?: string;
   gender?: string;
   photo_url?: string;
+  account_type?: AccountType;
+  school_verified?: boolean;
+  verified_school_email?: string;
 }
 export type Scarf = 'green' | 'lemon' | 'coral' | 'slate' | 'ink';
 export const SCARF_HEX: Record<Scarf, string> = { green: '#0A7D3E', lemon: '#FFD23F', coral: '#FF6B57', slate: '#7F90A3', ink: '#0E2A1B' };
@@ -57,6 +88,20 @@ export interface FeedAuthor {
   photo_url?: string;
   scarf: Scarf;
   university?: string;
+  account_type?: AccountType;
+  school_verified?: boolean;
+}
+
+export interface UserSearchResult {
+  id: string;
+  display_name: string;
+  user_tag: string | null;
+  avatar: string | null;
+  photo_url: string | null;
+  scarf: Scarf;
+  university: string | null;
+  account_type: AccountType;
+  school_verified: boolean;
 }
 
 export interface FeedQuotedPost {

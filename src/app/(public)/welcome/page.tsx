@@ -13,7 +13,7 @@ export default function Welcome() {
       <div className="w-full space-y-3">
         <LinkButton href="/login" className="w-full">Log in</LinkButton>
         <LinkButton href="/email" variant="ghost" className="w-full">Create account</LinkButton>
-        <p className="text-label text-muted">Verified students only · <Link href="/rules" className="font-semibold text-primary underline">Our rules</Link></p>
+        <p className="text-label text-muted">Open to everyone · <Link href="/rules" className="font-semibold text-primary underline">Our rules</Link></p>
       </div>
     </main>
   );

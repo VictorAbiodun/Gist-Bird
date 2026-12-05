@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Avatar } from './ui';
 import { Icon } from './Icon';
+import { VerifiedBadge } from './VerifiedBadge';
 import { DailyRewardModal } from './DailyRewardModal';
 import { ProfilePreviewModal } from './ProfilePreviewModal';
 import { UniversityLogo } from './UniversityLogo';
@@ -116,9 +117,16 @@ export function ProfileView({
         {/* Handle, Member Since & Preview Pill */}
         <div className="mt-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate font-display text-[17px] font-bold text-ink">{handle}</p>
+            <div className="flex items-center gap-1.5">
+              <p className="truncate font-display text-[17px] font-bold text-ink">{handle}</p>
+              <VerifiedBadge
+                accountType={profile.account_type}
+                verified={profile.school_verified}
+                size={16}
+              />
+            </div>
             <p className="text-[12px] font-medium text-muted">Member since {memberSince}</p>
-            {profile.university && (
+            {profile.school_verified && profile.university && (
               <p className="mt-1 flex items-center gap-1.5 text-[12px] font-semibold text-ink">
                 <UniversityLogo university={profile.university} size={16} />
                 <span className="truncate">{profile.university}</span>
@@ -135,6 +143,27 @@ export function ProfileView({
             <Icon name="eye" size={16} />
           </button>
         </div>
+
+        {/* School Verification Prompt for unverified students/graduates */}
+        {profile.account_type !== 'general' && !profile.school_verified && (
+          <Link
+            href="/settings/verify-school"
+            className="mt-4 flex items-center gap-3 rounded-[20px] border border-primary/35 bg-primary/8 p-3.5 transition active:scale-[0.98]"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+              <Icon name="shield" size={20} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-[14px] font-bold text-ink">
+                Verify your university email
+              </p>
+              <p className="text-[12px] text-muted">
+                Unlock your {profile.account_type === 'graduate' ? 'Graduate' : 'Student'} badge
+              </p>
+            </div>
+            <Icon name="chev" size={18} className="text-primary" />
+          </Link>
+        )}
 
         {/* ── Gold Coins Card ── */}
         <div className="mt-4 flex items-center justify-between rounded-[20px] border border-line bg-surface p-4 shadow-xs">
@@ -325,7 +354,9 @@ export function ProfileView({
           avatar: profile.avatar,
           photoUrl: profile.photo_url,
           scarf: profile.scarf,
-          university: profile.university,
+          university: profile.school_verified ? profile.university : undefined,
+          accountType: profile.account_type,
+          schoolVerified: profile.school_verified,
           country: profile.country,
           age: profile.age,
           gender: profile.gender,

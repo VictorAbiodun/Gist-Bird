@@ -114,12 +114,15 @@ export function FeedThreadClient({
 
   const handleSelectAuthor = async (author: FeedAuthor) => {
     const fallback: ProfilePreviewData = {
+      userId: author.id,
       displayName: author.display_name,
       userTag: author.user_tag,
       avatar: author.avatar ?? '/avatars/avatar-01.svg',
       photoUrl: author.photo_url,
       scarf: author.scarf,
-      university: author.university,
+      university: author.school_verified ? author.university : undefined,
+      accountType: author.account_type,
+      schoolVerified: author.school_verified,
       interests: [],
       isOwnProfile: author.id === profile.id,
     };
@@ -165,6 +168,8 @@ export function FeedThreadClient({
         photo_url: profile.photo_url,
         scarf: profile.scarf,
         university: profile.university,
+        account_type: profile.account_type,
+        school_verified: profile.school_verified,
       },
       likes_count: 0,
       reposts_count: 0,

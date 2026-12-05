@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Avatar, timeAgo } from './ui';
 import { Icon } from './Icon';
+import { VerifiedBadge } from './VerifiedBadge';
 import { UniversityLogo } from './UniversityLogo';
 import { findUniversity } from '@/lib/universities';
 import type { FeedAuthor, FeedPost } from '@/lib/types';
@@ -92,6 +93,11 @@ export function FeedPostCard({
                 >
                   {post.author.display_name}
                 </button>
+                <VerifiedBadge
+                  accountType={post.author.account_type}
+                  verified={post.author.school_verified}
+                  size={14}
+                />
                 <span className="truncate text-[12px] text-muted">{handle}</span>
                 <span className="text-[12px] text-muted">·</span>
                 <span className="shrink-0 text-[12px] text-muted" suppressHydrationWarning>
@@ -99,10 +105,10 @@ export function FeedPostCard({
                 </span>
               </div>
 
-              {(uni || post.university) && (
+              {post.author.school_verified && (uni || post.author.university) && (
                 <div className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-primary">
                   <UniversityLogo university={post.author.university || post.university || ''} size={13} />
-                  <span className="truncate">{uni?.shortName || post.university}</span>
+                  <span className="truncate">{uni?.shortName || post.author.university || post.university}</span>
                 </div>
               )}
             </div>

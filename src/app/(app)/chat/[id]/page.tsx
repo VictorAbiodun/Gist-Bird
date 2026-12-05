@@ -28,6 +28,9 @@ export default async function ChatPage({ params }: { params: { id: string } }) {
         initial={latestMessages}
         otherStarter={chat.other_starter}
         otherName={chat.other_name}
+        otherUserTag={chat.other_user_tag}
+        otherAccountType={chat.other_account_type}
+        otherSchoolVerified={chat.other_school_verified}
         otherScarf={chat.other_scarf}
         otherAvatar={chat.other_avatar}
         paperBody={chat.paper_body}

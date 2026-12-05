@@ -13,17 +13,22 @@ import { finishOnboarding, saveProfile, type ProfileInput } from '@/app/actions/
 import { AVATAR_LIST } from '@/lib/assets';
 import { Icon } from './Icon';
 
-const STEPS = ['name', 'university', 'dob', 'interests', 'spot', 'starter'] as const;
+const ALL_STEPS = ['name', 'university', 'dob', 'interests', 'spot', 'starter'] as const;
+const GENERAL_STEPS = ['name', 'dob', 'interests', 'spot', 'starter'] as const;
 const GENDERS = ['Male', 'Female', 'Non-binary', 'Prefer not to say'];
 
 export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Partial<ProfileInput>; mode?: 'onboarding' | 'edit' }) {
   const router = useRouter();
+  const accountType = initial?.accountType ?? 'student';
+  const STEPS = accountType === 'general' ? GENERAL_STEPS : ALL_STEPS;
   const [step, setStep] = useState(0);
   const [pending, start] = useTransition();
   const [error, setError] = useState<string>();
   const [uniSearch, setUniSearch] = useState('');
+  const [tagEdited, setTagEdited] = useState(Boolean(initial?.userTag));
   const [v, setV] = useState<ProfileInput>({
     displayName: initial?.displayName ?? '',
+    userTag: initial?.userTag ?? '',
     nameMode: initial?.nameMode ?? 'real',
     scarf: initial?.scarf ?? 'green',
     avatar: initial?.avatar ?? '/avatars/avatar-01.svg',
@@ -31,12 +36,14 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
     interests: initial?.interests ?? [],
     spot: initial?.spot ?? null,
     starter: initial?.starter ?? '',
-    university: initial?.university ?? NIGERIAN_UNIVERSITIES[0].name,
+    university: accountType === 'general' ? '' : initial?.university ?? NIGERIAN_UNIVERSITIES[0].name,
     country: initial?.country ?? 'Nigeria',
     age: initial?.age ?? formatAgeDob(15, 6, 2005),
     gender: initial?.gender ?? 'Prefer not to say',
+    accountType,
   });
   const set = <K extends keyof ProfileInput>(k: K, val: ProfileInput[K]) => setV((p) => ({ ...p, [k]: val }));
+  const currentStepKey = STEPS[step];
 
   const uniOptions = useMemo(() => {
     const q = uniSearch.trim().toLowerCase();
@@ -53,14 +60,16 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
     }));
   }, [uniSearch]);
 
-  const valid = [
-    v.displayName.trim().length >= 2,
-    Boolean(v.university && v.university.trim().length > 0),
-    Boolean(v.age && v.age.trim().length > 0),
-    true,
-    !!v.spot,
-    true,
-  ][step];
+  const valid =
+    currentStepKey === 'name'
+      ? v.displayName.trim().length >= 2
+      : currentStepKey === 'university'
+      ? Boolean(v.university && v.university.trim().length > 0)
+      : currentStepKey === 'dob'
+      ? Boolean(v.age && v.age.trim().length > 0)
+      : currentStepKey === 'spot'
+      ? !!v.spot
+      : true;
   const last = step === STEPS.length - 1;
 
   function doSave() {
@@ -96,7 +105,7 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
         ))}
       </div>
       <div className="flex-1 space-y-4 px-5 pt-6">
-        {step === 0 && (
+        {currentStepKey === 'name' && (
           <>
             <h1 className="text-[28px] leading-[34px]">How should we show you?</h1>
             <p className="text-muted">Choose your avatar and name. You can change them any time.</p>
@@ -164,7 +173,34 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
               <Chip selected={v.nameMode === 'alias'} onClick={() => { set('nameMode', 'alias'); if (!v.displayName) set('displayName', randomAlias()); }}>Alias</Chip>
             </div>
             <Field label={v.nameMode === 'real' ? 'Your name' : 'Your alias'} hint="2 to 24 characters.">
-              <input value={v.displayName} maxLength={24} onChange={(e) => set('displayName', e.target.value)} className={`${inputCls()} h-[52px]`} autoComplete={v.nameMode === 'real' ? 'given-name' : 'off'} />
+              <input
+                value={v.displayName}
+                maxLength={24}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  set('displayName', val);
+                  if (!tagEdited) {
+                    set('userTag', val.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20));
+                  }
+                }}
+                className={`${inputCls()} h-[52px]`}
+                autoComplete={v.nameMode === 'real' ? 'given-name' : 'off'}
+              />
+            </Field>
+            <Field label="Username" hint="People can search this @username in Chats to message you directly.">
+              <div className="flex items-center rounded-input border-[1.5px] border-line bg-surface px-3.5 focus-within:border-primary">
+                <span className="font-bold text-muted">@</span>
+                <input
+                  value={v.userTag ?? ''}
+                  maxLength={24}
+                  onChange={(e) => {
+                    setTagEdited(true);
+                    set('userTag', e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''));
+                  }}
+                  placeholder="your_username"
+                  className="h-[48px] min-w-0 flex-1 bg-transparent pl-1 text-body text-ink placeholder:text-muted focus:outline-none"
+                />
+              </div>
             </Field>
             {v.nameMode === 'alias' && <Button variant="outline" icon="refresh" onClick={() => set('displayName', randomAlias())}>Try another alias</Button>}
 
@@ -193,9 +229,13 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
             </fieldset>
           </>
         )}
-        {step === 1 && (
+        {currentStepKey === 'university' && (
           <>
-            <h1 className="text-[28px] leading-[34px]">Which university are you in?</h1>
+            <h1 className="text-[28px] leading-[34px]">
+              {accountType === 'graduate'
+                ? 'Which university did you graduate from?'
+                : 'Which university are you in?'}
+            </h1>
             <p className="text-muted">Scroll through Nigerian universities or search to pick yours.</p>
             <input
               value={uniSearch}
@@ -218,7 +258,7 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
             )}
           </>
         )}
-        {step === 2 && (
+        {currentStepKey === 'dob' && (
           <>
             <h1 className="text-[28px] leading-[34px]">When&apos;s your birthday?</h1>
             <p className="text-muted">Spin the wheels to set your date of birth and age.</p>
@@ -242,7 +282,7 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
             </fieldset>
           </>
         )}
-        {step === 3 && (
+        {currentStepKey === 'interests' && (
           <>
             <h1 className="text-[28px] leading-[34px]">Pick up to 5 interests</h1>
             <p className="inline-flex rounded-full bg-lemon px-3 py-1.5 text-label font-bold">{v.interests.length} of 5</p>
@@ -254,7 +294,7 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
             </div>
           </>
         )}
-        {step === 4 && (
+        {currentStepKey === 'spot' && (
           <>
             <h1 className="text-[28px] leading-[34px]">Pick a favourite spot</h1>
             <CampusMap selected={v.spot} onSelect={(id) => set('spot', id)} label="Tap a spot to pick it" />
@@ -264,7 +304,7 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
             </div>
           </>
         )}
-        {step === 5 && (
+        {currentStepKey === 'starter' && (
           <>
             <h1 className="text-[28px] leading-[34px]">Add a conversation starter</h1>
             <p className="text-muted">Optional. It helps people say more than &quot;hi&quot;.</p>

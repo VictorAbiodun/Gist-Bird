@@ -5,8 +5,10 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { FINITE_ECONOMY_CUTOFF, getLagosDateString, INITIAL_FREE_PAPERS, type RewardStatus } from '@/lib/rewards';
 import { getBirdStats } from '@/lib/bird';
 import { getSpot } from '@/lib/campus';
+import { allowedDomains } from '@/lib/supabase/env';
+import { isSchoolEmailDomain } from '@/lib/schoolEmail';
 import type { ProfilePreviewData } from '@/components/ProfilePreviewModal';
-import type { ChatRow, ChatView, InboxItem, Notice, PaperView, Profile, SentItem, MessageReactionsMap, MessageRepliesMap, ChatMessageMeta } from '@/lib/types';
+import type { AccountType, ChatRow, ChatView, InboxItem, Notice, PaperView, Profile, SentItem, MessageReactionsMap, MessageRepliesMap, ChatMessageMeta } from '@/lib/types';
 
 async function rpc<T>(name: string, args?: Record<string, unknown>, fallback?: T): Promise<T> {
   const { data, error } = await createClient().rpc(name, args);
@@ -358,19 +360,55 @@ export const getProfile = cache(async (): Promise<Profile | null> => {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
-  const { data } = await supabase.from('profiles')
-    .select('id, display_name, name_mode, scarf, avatar, bird_name, interests, favourite_spot, starter_prompt, status, paused_until, created_at, papers_used')
+  const { data, error } = await supabase.from('profiles')
+    .select('id, display_name, name_mode, scarf, avatar, bird_name, interests, favourite_spot, starter_prompt, status, paused_until, created_at, papers_used, university, user_tag, photo_url, account_type, school_verified, verified_school_email')
     .eq('id', user.id).maybeSingle();
-  if (!data) return null;
+
+  let row: Record<string, unknown> | null = data as Record<string, unknown> | null;
+  if (error || !row) {
+    const fallback = await supabase.from('profiles')
+      .select('id, display_name, name_mode, scarf, avatar, bird_name, interests, favourite_spot, starter_prompt, status, paused_until, created_at, papers_used')
+      .eq('id', user.id).maybeSingle();
+    row = fallback.data as Record<string, unknown> | null;
+  }
+  if (!row) return null;
+
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+  const accountType = (
+    row.account_type === 'graduate' || row.account_type === 'general'
+      ? row.account_type
+      : meta.account_type === 'graduate' || meta.account_type === 'general'
+      ? meta.account_type
+      : 'student'
+  ) as AccountType;
+
+  const emailIsSchool = user.email ? isSchoolEmailDomain(user.email, allowedDomains()) : false;
+  let schoolVerified =
+    accountType !== 'general' &&
+    (Boolean(row.school_verified) || Boolean(meta.school_verified) || emailIsSchool);
+
+  // If the user just confirmed a school email change via Supabase Auth, sync school_verified=true
+  if (accountType !== 'general' && emailIsSchool && !row.school_verified) {
+    schoolVerified = true;
+    const admin = createAdminClient();
+    admin
+      .from('profiles')
+      .update({ school_verified: true, verified_school_email: user.email })
+      .eq('id', user.id)
+      .then(() => {}, () => {});
+  }
+
   return {
-    ...(data as Profile),
-    user_tag: typeof meta.user_tag === 'string' ? meta.user_tag : undefined,
-    university: typeof meta.university === 'string' ? meta.university : undefined,
+    ...(row as unknown as Profile),
+    user_tag: typeof row.user_tag === 'string' ? row.user_tag : typeof meta.user_tag === 'string' ? meta.user_tag : undefined,
+    university: accountType === 'general' ? undefined : (typeof row.university === 'string' ? row.university : typeof meta.university === 'string' ? meta.university : undefined),
     country: typeof meta.country === 'string' ? meta.country : undefined,
     age: typeof meta.age === 'string' ? meta.age : undefined,
     gender: typeof meta.gender === 'string' ? meta.gender : undefined,
-    photo_url: typeof meta.photo_url === 'string' ? meta.photo_url : undefined,
+    photo_url: typeof row.photo_url === 'string' ? row.photo_url : typeof meta.photo_url === 'string' ? meta.photo_url : undefined,
+    account_type: accountType,
+    school_verified: schoolVerified,
+    verified_school_email: typeof row.verified_school_email === 'string' ? row.verified_school_email : (emailIsSchool ? user.email : undefined),
   };
 });
 
@@ -378,11 +416,11 @@ export async function getFriendProfilePreview(userId: string): Promise<ProfilePr
   if (!userId) return null;
   try {
     const admin = createAdminClient();
-    const [{ data: profileRow }, { data: authData }, { count: papersSentCount }, { data: rewardRow }] =
+      const [{ data: profileRow }, { data: authData }, { count: papersSentCount }, { data: rewardRow }] =
       await Promise.all([
         admin
           .from('profiles')
-          .select('id, display_name, scarf, avatar, bird_name, interests, favourite_spot, starter_prompt, created_at')
+          .select('id, display_name, scarf, avatar, bird_name, interests, favourite_spot, starter_prompt, created_at, university, user_tag, photo_url, account_type, school_verified')
           .eq('id', userId)
           .maybeSingle(),
         admin.auth.admin.getUserById(userId),
@@ -402,19 +440,50 @@ export async function getFriendProfilePreview(userId: string): Promise<ProfilePr
 
     if (!profileRow) return null;
 
+    const pRow = profileRow as Record<string, unknown>;
     const meta = (authData?.user?.user_metadata ?? {}) as Record<string, unknown>;
+    const accountType = (
+      pRow.account_type === 'graduate' || pRow.account_type === 'general'
+        ? pRow.account_type
+        : meta.account_type === 'graduate' || meta.account_type === 'general'
+        ? meta.account_type
+        : 'student'
+    ) as AccountType;
+    const schoolVerified =
+      accountType !== 'general' &&
+      (Boolean(pRow.school_verified) || Boolean(meta.school_verified));
+
     const sentCount = papersSentCount ?? 0;
     const birdStats = getBirdStats(profileRow.created_at, sentCount, profileRow.bird_name);
     const rewardData = (rewardRow?.data ?? {}) as { streak?: number };
     const streak = Number(rewardData.streak ?? 0);
+    const resolvedUni =
+      typeof pRow.university === 'string'
+        ? pRow.university
+        : typeof meta.university === 'string'
+        ? meta.university
+        : undefined;
 
     return {
+      userId,
       displayName: profileRow.display_name,
-      userTag: typeof meta.user_tag === 'string' ? meta.user_tag : undefined,
+      userTag:
+        typeof pRow.user_tag === 'string'
+          ? pRow.user_tag
+          : typeof meta.user_tag === 'string'
+          ? meta.user_tag
+          : undefined,
       avatar: profileRow.avatar ?? '/avatars/avatar-01.svg',
-      photoUrl: typeof meta.photo_url === 'string' ? meta.photo_url : undefined,
+      photoUrl:
+        typeof pRow.photo_url === 'string'
+          ? pRow.photo_url
+          : typeof meta.photo_url === 'string'
+          ? meta.photo_url
+          : undefined,
       scarf: profileRow.scarf as Profile['scarf'],
-      university: typeof meta.university === 'string' ? meta.university : undefined,
+      university: schoolVerified ? resolvedUni : undefined,
+      accountType,
+      schoolVerified,
       country: typeof meta.country === 'string' ? meta.country : undefined,
       age: typeof meta.age === 'string' ? meta.age : undefined,
       gender: typeof meta.gender === 'string' ? meta.gender : undefined,

@@ -25,8 +25,7 @@ export default function AppTemplate({ children }: { children: React.ReactNode })
         damping: 32,
         mass: 0.8,
       }}
-      style={{ willChange: 'transform, opacity' }}
-      className="flex flex-1 flex-col overflow-x-hidden"
+      className="flex flex-1 flex-col"
     >
       {children}
     </motion.div>

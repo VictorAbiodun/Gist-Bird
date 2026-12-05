@@ -36,13 +36,11 @@
   html {
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
-    scroll-behavior: smooth;
   }
   body {
     @apply bg-bg font-body text-body text-ink antialiased transition-colors duration-200;
     overscroll-behavior-y: none;
     -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
   }
   h1, h2, h3 { @apply font-display font-bold; }
   :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: 8px; }

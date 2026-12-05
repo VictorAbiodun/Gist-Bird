@@ -32,10 +32,10 @@ export const metadata: Metadata = {
     description: SITE_DESC,
     images: [
       {
-        url: '/assets/message-tree.jpg',
+        url: '/assets/og-preview.png',
         width: 1200,
         height: 630,
-        alt: 'Gist Bird',
+        alt: 'Gist Bird — Say what you really mean.',
       },
     ],
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Gist Bird — Campus Letters & Direct Chats',
     description: SITE_DESC,
-    images: ['/assets/message-tree.jpg'],
+    images: ['/assets/og-preview.png'],
   },
 };
 export const viewport: Viewport = {

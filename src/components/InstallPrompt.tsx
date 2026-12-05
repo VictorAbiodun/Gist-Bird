@@ -12,6 +12,7 @@ interface BeforeInstallPromptEvent extends Event {
 export function InstallPrompt() {
   const [showPrompt, setShowPrompt] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
+  const [showAndroidGuide, setShowAndroidGuide] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
@@ -79,10 +80,7 @@ export function InstallPrompt() {
       }
       setDeferredPrompt(null);
     } else {
-      // Fallback instruction if browser handled or beforeinstallprompt hasn't resolved
-      alert(
-        "To install on Android: Tap the three dots (⋮) in your browser toolbar, then tap 'Install app' or 'Add to Home screen'."
-      );
+      setShowAndroidGuide(true);
     }
   };
 
@@ -153,6 +151,23 @@ export function InstallPrompt() {
           </div>
           <div className="pt-1 text-right">
             <button
+              onClick={handleDismiss}
+              className="text-[12px] font-bold text-primary underline"
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      ) : showAndroidGuide ? (
+        /* ── In-App Android Install Guide (replaces browser alert) ── */
+        <div className="mt-3.5 space-y-2 rounded-[16px] bg-surface-alt/70 p-3 text-[13px] leading-relaxed text-ink border border-line/60">
+          <p>
+            Tap the three dots (<strong>⋮</strong>) in your browser toolbar, then tap{' '}
+            <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+          </p>
+          <div className="pt-1 text-right">
+            <button
+              type="button"
               onClick={handleDismiss}
               className="text-[12px] font-bold text-primary underline"
             >

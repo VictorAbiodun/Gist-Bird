@@ -6,7 +6,17 @@ import { reportUser } from '@/app/actions/safety';
 
 const REASONS = [['money', 'Asked for money'], ['contact', 'Shared a number or link'], ['rude', 'Rude or hurtful'], ['uncomfortable', 'Made me uncomfortable'], ['other', 'Something else']] as const;
 
-export function ReportForm({ paperId, chatId, back }: { paperId: string | null; chatId: string | null; back: string }) {
+export function ReportForm({
+  paperId,
+  chatId,
+  postId = null,
+  back,
+}: {
+  paperId: string | null;
+  chatId: string | null;
+  postId?: string | null;
+  back: string;
+}) {
   const [reason, setReason] = useState<(typeof REASONS)[number][0] | null>(null);
   const [details, setDetails] = useState('');
   const [block, setBlock] = useState(true);
@@ -43,7 +53,7 @@ export function ReportForm({ paperId, chatId, back }: { paperId: string | null; 
       </label>
       {error && <Notice tone="err" title="Could not send">{error}</Notice>}
       <Button variant="danger" className="w-full" disabled={!reason || pending} onClick={() => start(async () => {
-        const r = await reportUser({ reason: reason!, details: details || undefined, paperId, chatId, block });
+        const r = await reportUser({ reason: reason!, details: details || undefined, paperId, chatId, postId, block });
         if (r.error) setError(r.error); else setDone(true);
       })}>{pending ? 'Sending…' : 'Send report'}</Button>
       <LinkButton href={back} variant="ghost" className="w-full">Cancel</LinkButton>

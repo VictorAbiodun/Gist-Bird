@@ -86,6 +86,40 @@ export function FeedClient({ initialPosts, profile }: FeedClientProps) {
   const handleCreatePost = async (body: string, quoteOfId?: string) => {
     const res = await createFeedPost({ body, quoteOfId });
     if (!res.error) {
+      const quotedSource = quoteOfId ? posts.find((p) => p.id === quoteOfId) ?? null : null;
+      const newPost: FeedPost = {
+        id: res.id || `temp-${Date.now()}`,
+        author_id: profile.id,
+        body,
+        university: profile.university ?? null,
+        reply_to_id: null,
+        quote_of_id: quoteOfId ?? null,
+        created_at: new Date().toISOString(),
+        author: {
+          id: profile.id,
+          display_name: profile.display_name,
+          user_tag: profile.user_tag,
+          avatar: profile.avatar,
+          photo_url: profile.photo_url,
+          scarf: profile.scarf,
+          university: profile.university,
+        },
+        quote_of: quotedSource
+          ? {
+              id: quotedSource.id,
+              body: quotedSource.body,
+              created_at: quotedSource.created_at,
+              author: quotedSource.author,
+            }
+          : null,
+        likes_count: 0,
+        reposts_count: 0,
+        replies_count: 0,
+        liked_by_me: false,
+        reposted_by_me: false,
+        bookmarked_by_me: false,
+      };
+      setPosts((prev) => [newPost, ...prev]);
       showToast('Posted!');
       router.refresh();
     }

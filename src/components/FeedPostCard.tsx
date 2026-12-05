@@ -52,6 +52,12 @@ export function FeedPostCard({
 
   return (
     <article className="relative border-b border-line/70 bg-surface px-4 py-3.5 transition-colors">
+      {post.reposted_by && (
+        <div className="mb-1.5 flex items-center gap-1.5 pl-8 text-[12px] font-bold text-muted">
+          <Icon name="repost" size={13} className="text-primary" />
+          <span>{post.reposted_by.display_name} reposted</span>
+        </div>
+      )}
       <div className="flex items-start gap-3">
         {/* Tappable Author Avatar */}
         <button
@@ -140,7 +146,7 @@ export function FeedPostCard({
                       </button>
                     ) : (
                       <Link
-                        href="/report"
+                        href={`/report?post=${post.id}`}
                         onClick={() => setShowMoreMenu(false)}
                         className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-[13px] font-bold text-danger hover:bg-danger/10"
                       >

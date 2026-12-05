@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Avatar } from './ui';
+import { Icon } from './Icon';
 import { ProfilePreviewModal, type ProfilePreviewData } from './ProfilePreviewModal';
 import type { ChatRow } from '@/lib/types';
 
@@ -34,16 +35,48 @@ export function ChatsListClient({
   unreadByChat?: Record<string, number>;
 }) {
   const [selectedPreview, setSelectedPreview] = useState<ProfilePreviewData | null>(null);
+  const [query, setQuery] = useState('');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
+  const filteredChats = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return chats;
+    return chats.filter(
+      (c) =>
+        c.other_name.toLowerCase().includes(q) ||
+        (c.last && c.last.toLowerCase().includes(q))
+    );
+  }, [chats, query]);
+
   return (
     <>
-      <ul className="pt-1">
-        {chats.map((c, idx) => {
+      {chats.length >= 2 && (
+        <div className="px-4 pb-1 pt-2">
+          <div className="flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2">
+            <Icon name="search" size={15} className="shrink-0 opacity-75" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search chats…"
+              aria-label="Search chats"
+              className="min-w-0 flex-1 bg-transparent text-[14px] text-ink placeholder:text-muted focus:outline-none"
+            />
+          </div>
+        </div>
+      )}
+
+      {filteredChats.length === 0 ? (
+        <p className="px-5 py-10 text-center text-[13px] text-muted">
+          No chats matching &ldquo;{query}&rdquo;
+        </p>
+      ) : (
+        <ul className="pt-1">
+          {filteredChats.map((c, idx) => {
           const preview = previews[c.other_id];
           const unread = unreadByChat[c.id] ?? 0;
 
@@ -113,7 +146,8 @@ export function ChatsListClient({
             </motion.li>
           );
         })}
-      </ul>
+        </ul>
+      )}
 
       {selectedPreview && (
         <ProfilePreviewModal

@@ -22,6 +22,7 @@ import {
   toggleMuteChat,
 } from '@/app/actions/chat';
 import { Icon } from './Icon';
+import { useIsUserOnline } from '@/lib/presenceStore';
 import BirdTypingAnimation from './BirdTypingAnimation';
 import { formatMessageTime, formatDateDivider } from '@/lib/date';
 import { CHAT_EMOJIS, getEmoji } from '@/lib/emojis';
@@ -106,12 +107,20 @@ export function ChatThread({
   const [otherLastSeenAt, setOtherLastSeenAt] = useState<string | null>(
     initialOtherLastSeenAt ?? initialOtherLastReadAt
   );
-  const [isOtherOnline, setIsOtherOnline] = useState(false);
+  const isOtherOnline = useIsUserOnline(otherId);
+  const prevOnlineRef = useRef(isOtherOnline);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (prevOnlineRef.current && !isOtherOnline) {
+      setOtherLastSeenAt(new Date().toISOString());
+    }
+    prevOnlineRef.current = isOtherOnline;
+  }, [isOtherOnline]);
   const [reactions, setReactions] = useState<MessageReactionsMap>(initialReactions);
   const [activeReactionMenuMsgId, setActiveReactionMenuMsgId] = useState<number | null>(null);
   const [isOffline, setIsOffline] = useState(false);
@@ -412,40 +421,13 @@ export function ChatThread({
 
     channelRef.current = ch;
 
-    // Subscribe to global online-users presence for accurate online / last seen
-    const presenceCh = otherId
-      ? supabase
-        .channel('online-users', { config: { presence: { key: me } } })
-        .on('presence', { event: 'sync' }, () => {
-          const state = presenceCh?.presenceState() ?? {};
-          const present = Boolean(state[otherId] && state[otherId].length > 0);
-          setIsOtherOnline((prev) => {
-            if (prev && !present) {
-              setOtherLastSeenAt(new Date().toISOString());
-            }
-            return present;
-          });
-        })
-        .on('presence', { event: 'join' }, ({ key }) => {
-          if (key === otherId) setIsOtherOnline(true);
-        })
-        .on('presence', { event: 'leave' }, ({ key }) => {
-          if (key === otherId) {
-            setIsOtherOnline(false);
-            setOtherLastSeenAt(new Date().toISOString());
-          }
-        })
-        .subscribe()
-      : null;
-
     return () => {
       channelRef.current = null;
       if (clearOtherTypingTimerRef.current) clearTimeout(clearOtherTypingTimerRef.current);
       if (stopTypingTimerRef.current) clearTimeout(stopTypingTimerRef.current);
       supabase.removeChannel(ch);
-      if (presenceCh) supabase.removeChannel(presenceCh);
     };
-  }, [chatId, me, otherId]);
+  }, [chatId, me]);
 
   // Track whether bottom of stream is visible for scroll-to-bottom FAB & smart auto-scroll
   useEffect(() => {

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { MotionConfig } from 'framer-motion';
 import { createClient } from '@/lib/supabase/client';
 import { touchLastSeen } from '@/app/actions/presence';
+import { setOnlineUserIds } from '@/lib/presenceStore';
 import { TabBar } from './TabBar';
 import { InstallPrompt } from './InstallPrompt';
 import { PushNotificationManager } from './PushNotificationManager';
@@ -47,12 +48,25 @@ export function AppShell({
       config: { presence: { key: userId } },
     });
 
-    presenceChannel.subscribe((status) => {
-      if (status === 'SUBSCRIBED' && document.visibilityState === 'visible') {
-        presenceChannel.track({ userId, onlineAt: new Date().toISOString() }).catch(() => {});
-        pingLastSeen(true);
+    const syncPresence = () => {
+      try {
+        const state = presenceChannel.presenceState();
+        setOnlineUserIds(new Set(Object.keys(state)));
+      } catch {
+        // ignore
       }
-    });
+    };
+
+    presenceChannel
+      .on('presence', { event: 'sync' }, syncPresence)
+      .on('presence', { event: 'join' }, syncPresence)
+      .on('presence', { event: 'leave' }, syncPresence)
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED' && document.visibilityState === 'visible') {
+          presenceChannel.track({ userId, onlineAt: new Date().toISOString() }).catch(() => {});
+          pingLastSeen(true);
+        }
+      });
 
     const handleVisibility = () => {
       if (document.visibilityState === 'visible') {

@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   requestCode,
   verifyCode,
@@ -10,7 +11,7 @@ import {
   requestSchoolVerification,
   type FormState,
 } from '@/app/actions/auth';
-import { Button, Field, inputCls, Notice } from './ui';
+import { Button, Field, inputCls, LinkButton, Notice } from './ui';
 import { Icon } from './Icon';
 import type { AccountType } from '@/lib/types';
 
@@ -26,41 +27,68 @@ const initial: FormState = {};
 
 export function LoginForm() {
   const [state, action] = useFormState(loginWithPassword, initial);
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
     <form action={action} className="space-y-4" noValidate>
       <Field label="Email address" error={state.error}>
-        <input
-          name="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          required
-          placeholder="you@example.com"
-          className={`${inputCls(!!state.error)} h-[52px]`}
-          aria-invalid={!!state.error}
-        />
+        <div className="relative flex items-center">
+          <Icon name="mail" size={18} className="pointer-events-none absolute left-3.5 text-muted" />
+          <input
+            name="email"
+            type="email"
+            inputMode="email"
+            enterKeyHint="next"
+            autoCapitalize="none"
+            autoCorrect="off"
+            autoComplete="email"
+            required
+            placeholder="you@example.com"
+            className={`${inputCls(!!state.error)} h-[52px] pl-10`}
+            aria-invalid={!!state.error}
+          />
+        </div>
       </Field>
+
       <Field label="Password">
-        <input
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          placeholder="••••••••"
-          className={`${inputCls(!!state.error)} h-[52px]`}
-        />
+        <div className="relative flex items-center">
+          <Icon name="lock" size={18} className="pointer-events-none absolute left-3.5 text-muted" />
+          <input
+            name="password"
+            type={showPassword ? 'text' : 'password'}
+            enterKeyHint="go"
+            autoComplete="current-password"
+            required
+            placeholder="••••••••"
+            className={`${inputCls(!!state.error)} h-[52px] pl-10 pr-16`}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((s) => !s)}
+            className="absolute right-3 rounded-lg px-2 py-1 text-[12px] font-bold text-primary transition active:scale-95"
+          >
+            {showPassword ? 'Hide' : 'Show'}
+          </button>
+        </div>
       </Field>
+
       {state.error && (
         <Notice tone="err" title="Could not log in">
           {state.error}
         </Notice>
       )}
+
       <Submit>Log in</Submit>
-      <div className="flex flex-col gap-2 pt-2 text-center text-label">
-        <Link href="/email" className="font-semibold text-primary underline">
-          Sign in with email code instead
-        </Link>
+
+      <div className="relative flex items-center py-1">
+        <div className="flex-1 border-t border-line" />
+        <span className="px-3 text-[11px] font-bold uppercase tracking-wider text-muted">or</span>
+        <div className="flex-1 border-t border-line" />
       </div>
+
+      <LinkButton href="/email" variant="outline" icon="mail" className="w-full">
+        Sign in with email code
+      </LinkButton>
     </form>
   );
 }
@@ -97,160 +125,212 @@ export function EmailForm() {
   const [accountType, setAccountType] = useState<AccountType>('student');
   const [emailMode, setEmailMode] = useState<'school' | 'personal'>('school');
 
-  if (step === 'role') {
-    return (
-      <div className="space-y-3">
-        <div className="space-y-2.5">
-          {ROLE_OPTIONS.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => {
-                setAccountType(opt.id);
-                if (opt.id === 'general') {
-                  setEmailMode('personal');
-                  setStep('email');
-                } else {
-                  setStep('method');
-                }
-              }}
-              className="flex w-full items-center gap-3.5 rounded-card border-[1.5px] border-line bg-surface p-4 text-left shadow-2xs transition hover:border-primary/50 active:scale-[0.98]"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface-alt text-primary">
-                <Icon name={opt.icon} size={22} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="font-display text-[16px] font-bold text-ink">{opt.title}</p>
-                <p className="mt-0.5 text-[13px] text-muted">{opt.subtitle}</p>
-              </div>
-              <Icon name="chev" size={18} className="text-muted" />
-            </button>
-          ))}
-        </div>
-
-        <p className="pt-2 text-center text-[13px] text-muted">
-          Already have an account?{' '}
-          <Link href="/login" className="font-bold text-primary underline">
-            Log in
-          </Link>
-        </p>
-      </div>
-    );
-  }
-
-  if (step === 'method') {
-    const roleLabel = accountType === 'graduate' ? 'Graduate' : 'Student';
-    return (
-      <div className="space-y-3.5">
-        <button
-          type="button"
-          onClick={() => setStep('role')}
-          className="inline-flex items-center gap-1 text-[13px] font-bold text-muted hover:text-ink"
-        >
-          <Icon name="back" size={16} />
-          <span>Change status</span>
-        </button>
-
-        <div className="space-y-2.5">
-          <button
-            type="button"
-            onClick={() => {
-              setEmailMode('school');
-              setStep('email');
-            }}
-            className="flex w-full items-center gap-3.5 rounded-card border-[1.5px] border-primary/50 bg-primary/5 p-4 text-left transition active:scale-[0.98]"
-          >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary">
-              <Icon name="shield" size={22} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="font-display text-[16px] font-bold text-ink">
-                Sign in with a school email
-              </p>
-              <p className="mt-0.5 text-[13px] text-muted">
-                Get your Verified {roleLabel} badge immediately
-              </p>
-            </div>
-            <Icon name="chev" size={18} className="text-primary" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setEmailMode('personal');
-              setStep('email');
-            }}
-            className="flex w-full items-center gap-3.5 rounded-card border-[1.5px] border-line bg-surface p-4 text-left transition hover:border-primary/40 active:scale-[0.98]"
-          >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface-alt text-ink">
-              <Icon name="mail" size={20} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="font-display text-[16px] font-bold text-ink">
-                Sign in without a school email
-              </p>
-              <p className="mt-0.5 text-[13px] text-muted">
-                Use your personal email now — verify a school email later to get your badge
-              </p>
-            </div>
-            <Icon name="chev" size={18} className="text-muted" />
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const stepIndex = step === 'role' ? 1 : step === 'method' ? 2 : 3;
 
   return (
-    <form action={action} className="space-y-4" noValidate>
-      <input type="hidden" name="accountType" value={accountType} />
-      <input type="hidden" name="emailMode" value={emailMode} />
+    <div className="space-y-4">
+      {/* 3-segment step bar */}
+      <div className="flex items-center gap-1.5" aria-label={`Step ${stepIndex} of 3`}>
+        {[1, 2, 3].map((idx) => (
+          <span
+            key={idx}
+            className={`h-1.5 flex-1 rounded-full transition-colors duration-200 ${
+              idx <= stepIndex ? 'bg-primary' : 'bg-line'
+            }`}
+          />
+        ))}
+      </div>
 
-      <button
-        type="button"
-        onClick={() => setStep(accountType === 'general' ? 'role' : 'method')}
-        className="inline-flex items-center gap-1 text-[13px] font-bold text-muted hover:text-ink"
-      >
-        <Icon name="back" size={16} />
-        <span>Back</span>
-      </button>
+      <AnimatePresence mode="wait">
+        {step === 'role' && (
+          <motion.div
+            key="role"
+            initial={{ opacity: 0, x: 8 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -8 }}
+            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+            className="space-y-3"
+          >
+            <p className="font-display text-[15px] font-bold text-ink">Who are you joining as?</p>
+            <div className="space-y-2.5">
+              {ROLE_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    setAccountType(opt.id);
+                    if (opt.id === 'general') {
+                      setEmailMode('personal');
+                      setStep('email');
+                    } else {
+                      setStep('method');
+                    }
+                  }}
+                  className="flex w-full items-center gap-3.5 rounded-card border-[1.5px] border-line bg-bg/60 p-3.5 text-left transition-[transform,border-color,background-color] duration-150 hover:border-primary/50 hover:bg-surface-alt/40 active:scale-[0.98]"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface text-primary border border-line/70">
+                    <Icon name={opt.icon} size={22} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-[15.5px] font-bold text-ink">{opt.title}</p>
+                    <p className="mt-0.5 text-[12.5px] text-muted">{opt.subtitle}</p>
+                  </div>
+                  <Icon name="chev" size={18} className="text-muted" />
+                </button>
+              ))}
+            </div>
 
-      {accountType !== 'general' && emailMode === 'personal' && (
-        <Notice tone="info" title="School verification required for badge">
-          You can join and chat right away with your personal email, but you&rsquo;ll still need to verify a university email later in Settings to get your university badge.
-        </Notice>
-      )}
+            <p className="pt-2 text-center text-[13px] text-muted">
+              Already have an account?{' '}
+              <Link href="/login" className="font-bold text-primary underline">
+                Log in
+              </Link>
+            </p>
+          </motion.div>
+        )}
 
-      {accountType === 'general' && (
-        <Notice tone="info" title="Regular account">
-          You&rsquo;ll have full access to letters, Feed, and direct chats with a clean profile and no university badge.
-        </Notice>
-      )}
+        {step === 'method' && (
+          <motion.div
+            key="method"
+            initial={{ opacity: 0, x: 8 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -8 }}
+            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+            className="space-y-3.5"
+          >
+            <button
+              type="button"
+              onClick={() => setStep('role')}
+              className="inline-flex items-center gap-1 text-[13px] font-bold text-muted hover:text-ink"
+            >
+              <Icon name="back" size={16} />
+              <span>Change status</span>
+            </button>
 
-      <Field
-        label={emailMode === 'school' ? 'School email' : 'Your email address'}
-        error={state.error}
-        hint={
-          state.error
-            ? undefined
-            : emailMode === 'school'
-            ? 'Use the university email your school gave you (e.g. name@school.edu.ng).'
-            : 'Use any email you check (Gmail, Yahoo, Outlook, iCloud).'
-        }
-      >
-        <input
-          name="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          required
-          placeholder={emailMode === 'school' ? 'yourname@school.edu.ng' : 'you@gmail.com'}
-          className={`${inputCls(!!state.error)} h-[52px]`}
-          aria-invalid={!!state.error}
-        />
-      </Field>
+            <p className="font-display text-[15px] font-bold text-ink">How would you like to sign in?</p>
 
-      <Submit>Send verification code</Submit>
-    </form>
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setEmailMode('school');
+                  setStep('email');
+                }}
+                className="flex w-full items-center gap-3.5 rounded-card border-[1.5px] border-primary/50 bg-primary/5 p-3.5 text-left transition-[transform,border-color,background-color] duration-150 active:scale-[0.98]"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+                  <Icon name="shield" size={22} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <p className="font-display text-[15.5px] font-bold text-ink">
+                      Sign in with a school email
+                    </p>
+                    <span className="shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold text-primary">
+                      Badge
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[12.5px] text-muted">
+                    Get your Verified {accountType === 'graduate' ? 'Graduate' : 'Student'} badge right away
+                  </p>
+                </div>
+                <Icon name="chev" size={18} className="text-primary" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setEmailMode('personal');
+                  setStep('email');
+                }}
+                className="flex w-full items-center gap-3.5 rounded-card border-[1.5px] border-line bg-bg/60 p-3.5 text-left transition-[transform,border-color,background-color] duration-150 hover:border-primary/40 active:scale-[0.98]"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-line/70 bg-surface text-ink">
+                  <Icon name="mail" size={20} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-[15.5px] font-bold text-ink">
+                    Sign in without a school email
+                  </p>
+                  <p className="mt-0.5 text-[12.5px] text-muted">
+                    Use your personal email now — verify a school email later for your badge
+                  </p>
+                </div>
+                <Icon name="chev" size={18} className="text-muted" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+
+        {step === 'email' && (
+          <motion.form
+            key="email"
+            action={action}
+            initial={{ opacity: 0, x: 8 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -8 }}
+            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+            className="space-y-4"
+            noValidate
+          >
+            <input type="hidden" name="accountType" value={accountType} />
+            <input type="hidden" name="emailMode" value={emailMode} />
+
+            <button
+              type="button"
+              onClick={() => setStep(accountType === 'general' ? 'role' : 'method')}
+              className="inline-flex items-center gap-1 text-[13px] font-bold text-muted hover:text-ink"
+            >
+              <Icon name="back" size={16} />
+              <span>Back</span>
+            </button>
+
+            {accountType !== 'general' && emailMode === 'personal' && (
+              <Notice tone="info" title="School verification required for badge">
+                You can join and chat right away with your personal email, but you&rsquo;ll still need to verify a university email later in Settings to get your university badge.
+              </Notice>
+            )}
+
+            {accountType === 'general' && (
+              <Notice tone="info" title="Regular account">
+                You&rsquo;ll have full access to letters, Feed, and direct chats with a clean profile and no university badge.
+              </Notice>
+            )}
+
+            <Field
+              label={emailMode === 'school' ? 'School email' : 'Your email address'}
+              error={state.error}
+              hint={
+                state.error
+                  ? undefined
+                  : emailMode === 'school'
+                  ? 'Use the university email your school gave you (e.g. name@school.edu.ng).'
+                  : 'Use any email you check (Gmail, Yahoo, Outlook, iCloud).'
+              }
+            >
+              <div className="relative flex items-center">
+                <Icon name="mail" size={18} className="pointer-events-none absolute left-3.5 text-muted" />
+                <input
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  enterKeyHint="send"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  autoComplete="email"
+                  required
+                  placeholder={emailMode === 'school' ? 'yourname@school.edu.ng' : 'you@gmail.com'}
+                  className={`${inputCls(!!state.error)} h-[52px] pl-10`}
+                  aria-invalid={!!state.error}
+                />
+              </div>
+            </Field>
+
+            <Submit>Send verification code</Submit>
+          </motion.form>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -295,14 +375,19 @@ export function VerifySchoolEmailForm({
         error={state.error}
         hint="Enter your .edu.ng or official university email to verify your badge."
       >
-        <input
-          name="schoolEmail"
-          type="email"
-          inputMode="email"
-          required
-          placeholder="yourname@school.edu.ng"
-          className={`${inputCls(!!state.error)} h-[52px]`}
-        />
+        <div className="relative flex items-center">
+          <Icon name="mail" size={18} className="pointer-events-none absolute left-3.5 text-muted" />
+          <input
+            name="schoolEmail"
+            type="email"
+            inputMode="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            required
+            placeholder="yourname@school.edu.ng"
+            className={`${inputCls(!!state.error)} h-[52px] pl-10`}
+          />
+        </div>
       </Field>
 
       {state.error && (
@@ -352,7 +437,7 @@ export function VerifyForm({ email, defaultToken = '' }: { email: string; defaul
       <Field
         label="6-digit verification code"
         error={state.error}
-        hint="Tap the suggested code above your keyboard or paste from Gmail — it verifies automatically."
+        hint="Tap the suggested code above your keyboard or paste from your inbox — it verifies automatically."
       >
         <input
           name="token"
@@ -397,13 +482,13 @@ export function SetPasswordForm({ onSuccess }: { onSuccess?: () => void }) {
 
   return (
     <form action={action} className="space-y-4" noValidate>
-      <Field label="New password" error={state.error} hint="At least 6 characters.">
+      <Field label="New password" error={state.error} hint="At least 8 characters.">
         <input
           name="password"
           type="password"
           autoComplete="new-password"
           required
-          minLength={6}
+          minLength={8}
           placeholder="••••••••"
           className={`${inputCls(!!state.error)} h-[52px]`}
         />
@@ -414,7 +499,7 @@ export function SetPasswordForm({ onSuccess }: { onSuccess?: () => void }) {
           type="password"
           autoComplete="new-password"
           required
-          minLength={6}
+          minLength={8}
           placeholder="••••••••"
           className={`${inputCls(!!state.error)} h-[52px]`}
         />

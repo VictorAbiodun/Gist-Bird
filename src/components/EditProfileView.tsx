@@ -387,12 +387,13 @@ export function EditProfileView({ profile }: { profile: Profile }) {
             {activeField === 'avatar' && (
               <div className="space-y-4">
                 <div className="grid grid-cols-4 gap-2.5">
-                  {AVATAR_LIST.map((av) => {
+                  {AVATAR_LIST.map((av, idx) => {
                     const selected = draft.avatar === av.file && !draft.photoUrl;
                     return (
                       <button
                         key={av.id}
                         type="button"
+                        aria-label={`Avatar ${idx + 1}`}
                         onClick={() => setDraft((d) => ({ ...d, avatar: av.file, photoUrl: '' }))}
                         className={`flex aspect-square items-center justify-center rounded-2xl border-2 p-2 transition ${
                           selected
@@ -401,7 +402,7 @@ export function EditProfileView({ profile }: { profile: Profile }) {
                         }`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={av.file} alt={av.name} className="h-full w-full object-contain" />
+                        <img src={av.file} alt="" className="h-full w-full object-contain" />
                       </button>
                     );
                   })}

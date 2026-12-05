@@ -30,6 +30,7 @@ export function VoiceNoteBubble({
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const loadedRef = useRef<boolean>(false);
   const objectUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -42,15 +43,41 @@ export function VoiceNoteBubble({
         URL.revokeObjectURL(objectUrlRef.current);
         objectUrlRef.current = null;
       }
+      loadedRef.current = false;
     };
   }, []);
 
-  const ensureLoaded = async (): Promise<HTMLAudioElement | null> => {
+  const ensureAudioElement = (): HTMLAudioElement => {
     if (audioRef.current) return audioRef.current;
+    const audio = new Audio();
+    audio.preload = 'auto';
+    audio.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        setDurationSec(audio.duration);
+      }
+    });
+    audio.addEventListener('timeupdate', () => {
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : payload.durationSec;
+      setCurrentSec(audio.currentTime);
+      setProgress(dur > 0 ? Math.min(1, audio.currentTime / dur) : 0);
+    });
+    audio.addEventListener('ended', () => {
+      setPlaying(false);
+      setProgress(0);
+      setCurrentSec(0);
+    });
+    audio.addEventListener('pause', () => setPlaying(false));
+    audio.addEventListener('play', () => setPlaying(true));
+    audioRef.current = audio;
+    return audio;
+  };
+
+  const loadIntoAudio = async (audio: HTMLAudioElement): Promise<boolean> => {
+    if (loadedRef.current) return true;
 
     if (payload.encrypted && !chatKey) {
       setLoadError('Locked on another device');
-      return null;
+      return false;
     }
 
     setLoading(true);
@@ -59,13 +86,13 @@ export function VoiceNoteBubble({
       const res = await getVoiceNoteUrl(chatId, payload.path);
       if (res.error || !res.url) {
         setLoadError(res.error || 'Expired');
-        return null;
+        return false;
       }
 
       const resp = await fetch(res.url);
       if (!resp.ok) {
         setLoadError('Could not load audio');
-        return null;
+        return false;
       }
 
       const rawBytes = new Uint8Array(await resp.arrayBuffer());
@@ -79,32 +106,13 @@ export function VoiceNoteBubble({
       const url = URL.createObjectURL(blob);
       objectUrlRef.current = url;
 
-      const audio = new Audio(url);
-      audio.playbackRate = speed;
-
-      audio.addEventListener('loadedmetadata', () => {
-        if (Number.isFinite(audio.duration) && audio.duration > 0) {
-          setDurationSec(audio.duration);
-        }
-      });
-      audio.addEventListener('timeupdate', () => {
-        const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : payload.durationSec;
-        setCurrentSec(audio.currentTime);
-        setProgress(dur > 0 ? Math.min(1, audio.currentTime / dur) : 0);
-      });
-      audio.addEventListener('ended', () => {
-        setPlaying(false);
-        setProgress(0);
-        setCurrentSec(0);
-      });
-      audio.addEventListener('pause', () => setPlaying(false));
-      audio.addEventListener('play', () => setPlaying(true));
-
-      audioRef.current = audio;
-      return audio;
+      audio.src = url;
+      audio.load();
+      loadedRef.current = true;
+      return true;
     } catch {
-      setLoadError('Unable to decrypt voice note');
-      return null;
+      setLoadError('Unable to play voice note');
+      return false;
     } finally {
       setLoading(false);
     }
@@ -113,8 +121,10 @@ export function VoiceNoteBubble({
   const togglePlay = async (e: React.MouseEvent) => {
     e.stopPropagation();
     if (loading) return;
-    const audio = await ensureLoaded();
-    if (!audio) return;
+    // Create Audio element synchronously in user-gesture turn for iOS/Safari reliability
+    const audio = ensureAudioElement();
+    const ok = await loadIntoAudio(audio);
+    if (!ok) return;
 
     if (audio.paused) {
       audio.playbackRate = speed;
@@ -135,8 +145,9 @@ export function VoiceNoteBubble({
 
   const seekToBar = async (e: React.MouseEvent, idx: number, total: number) => {
     e.stopPropagation();
-    const audio = await ensureLoaded();
-    if (!audio) return;
+    const audio = ensureAudioElement();
+    const ok = await loadIntoAudio(audio);
+    if (!ok) return;
     const ratio = (idx + 0.5) / total;
     const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : durationSec;
     if (dur > 0) {

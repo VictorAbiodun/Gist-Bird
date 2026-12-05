@@ -2,6 +2,9 @@
 const nextConfig = {
   poweredByHeader: false,
   experimental: {
+    serverActions: {
+      bodySizeLimit: '10mb',
+    },
     staleTimes: {
       dynamic: 60,
       static: 180,

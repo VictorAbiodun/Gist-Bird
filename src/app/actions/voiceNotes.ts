@@ -6,7 +6,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { isSafeVoicePath } from '@/lib/security';
 
 const uuidSchema = z.string().uuid();
-const MAX_VOICE_BYTES = 4 * 1024 * 1024; // 4 MB
+const MAX_VOICE_BYTES = 10 * 1024 * 1024; // 10 MB (up to 5 minutes)
 
 async function assertChatParticipant(
   admin: ReturnType<typeof createAdminClient>,
@@ -38,7 +38,7 @@ export async function uploadVoiceNote(
       return { error: 'Missing voice audio.' };
     }
     if (file.size <= 0 || file.size > MAX_VOICE_BYTES) {
-      return { error: 'Voice note must be under 4 MB.' };
+      return { error: 'Voice note must be under 10 MB.' };
     }
 
     const admin = createAdminClient();

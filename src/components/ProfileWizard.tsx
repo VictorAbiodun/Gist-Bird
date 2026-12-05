@@ -123,22 +123,20 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
                   className="h-16 w-16 shrink-0 rounded-full border-2 border-primary object-cover bg-surface-alt"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold text-body">
-                    {AVATAR_LIST.find((a) => a.file === v.avatar)?.name ?? 'Selected Avatar'}
-                  </p>
-                  <p className="text-caption text-muted">Tap any bird avatar below</p>
+                  <p className="font-bold text-body">Your avatar</p>
+                  <p className="text-caption text-muted">Tap any avatar below</p>
                 </div>
               </div>
 
               <div className="max-h-56 overflow-y-auto rounded-card border-[1.5px] border-line bg-surface p-2.5">
                 <div className="grid grid-cols-5 gap-2.5 sm:grid-cols-6">
-                  {AVATAR_LIST.map((a) => {
+                  {AVATAR_LIST.map((a, idx) => {
                     const selected = (v.avatar || '/avatars/avatar-01.svg') === a.file;
                     return (
                       <button
                         key={a.id}
                         type="button"
-                        aria-label={a.name}
+                        aria-label={`Avatar ${idx + 1}`}
                         aria-pressed={selected}
                         onClick={() => set('avatar', a.file)}
                         className={`relative flex flex-col items-center justify-center rounded-xl p-1 transition-transform active:scale-95 ${
@@ -150,7 +148,7 @@ export function ProfileWizard({ initial, mode = 'onboarding' }: { initial?: Part
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={a.file}
-                          alt={a.name}
+                          alt=""
                           width={44}
                           height={44}
                           className="h-11 w-11 rounded-full object-cover"

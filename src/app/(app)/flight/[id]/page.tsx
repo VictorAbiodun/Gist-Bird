@@ -2,45 +2,30 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getPaper, getProfile } from '@/lib/data';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { FlightTracker } from '@/components/FlightTracker';
-import { Header, Notice, LinkButton } from '@/components/ui';
+import { Card, Header, Notice, LinkButton } from '@/components/ui';
 import { Mascot } from '@/components/Mascot';
 import { getBirdStats } from '@/lib/bird';
+import { getSpot } from '@/lib/campus';
 
 export default async function Flight({ params }: { params: { id: string } }) {
   const p = await getPaper(params.id);
 
   let origin = p?.origin || 'sapetro';
-  let dest = p?.dest || 'chapel';
-  let sentAt = p?.sent_at || new Date().toISOString();
-  let landsAt = p?.lands_at || new Date(Date.now() + 60000).toISOString();
-  let state = p?.state || 'flying';
+  let state = p?.state || 'landed';
   let chatId = p?.chat_id;
 
-  // Fallback to paper lookup if getPaper was null (e.g. cross-account review or public flight link)
   if (!p) {
     const admin = createAdminClient();
     const { data: paper } = await admin
       .from('papers')
-      .select('id, origin_spot, recipient_id, state, sent_at, lands_at')
+      .select('id, origin_spot, state')
       .eq('id', params.id)
       .maybeSingle();
 
     if (!paper) notFound();
 
     origin = paper.origin_spot;
-    sentAt = paper.sent_at;
-    landsAt = paper.lands_at || sentAt;
     state = paper.state;
-
-    if (paper.recipient_id) {
-      const { data: recProfile } = await admin
-        .from('profiles')
-        .select('favourite_spot')
-        .eq('id', paper.recipient_id)
-        .maybeSingle();
-      if (recProfile?.favourite_spot) dest = recProfile.favourite_spot;
-    }
 
     const { data: chat } = await admin
       .from('chats')
@@ -70,11 +55,12 @@ export default async function Flight({ params }: { params: { id: string } }) {
 
   const profile = await getProfile();
   const birdStats = getBirdStats(profile?.created_at, profile?.papers_used ?? 0, profile?.bird_name);
+  const originName = getSpot(origin)?.name ?? 'Campus';
 
   return (
-    <main>
-      <Header title={state === 'flying' ? 'On its way' : 'Paper Delivery'} back="/home" />
-      <div className="space-y-4 px-5 pt-2">
+    <main className="min-h-dvh bg-bg pb-10">
+      <Header title="Paper Delivered" back="/home" />
+      <div className="flex flex-col items-center gap-4 px-5 pt-4 text-center">
         {chatId && (
           <Notice tone="ok" title="Someone accepted your paper!">
             You started a chat together.{' '}
@@ -83,15 +69,32 @@ export default async function Flight({ params }: { params: { id: string } }) {
             </Link>
           </Notice>
         )}
-        <FlightTracker
-          origin={origin}
-          dest={dest}
-          sentAt={sentAt}
-          landsAt={landsAt}
-          birdName={birdStats.name}
-          birdLevel={birdStats.level}
-          speedBoostPercent={birdStats.speedBoostPercent}
-        />
+
+        <Mascot pose="cool" size={190} priority />
+
+        <div className="space-y-1.5">
+          <h1 className="font-display text-[26px] font-extrabold leading-tight text-ink">
+            Delivered right away!
+          </h1>
+          <p className="text-label text-muted">
+            Sent from {originName} via {birdStats.name}
+          </p>
+        </div>
+
+        <Card className="w-full text-left">
+          <Notice tone="ok" title="Dropped on someone's tree">
+            {birdStats.name} delivered your paper immediately. We will notify you the moment they open it and start a chat.
+          </Notice>
+        </Card>
+
+        <div className="flex w-full flex-col gap-2.5 pt-2">
+          <LinkButton href="/write" icon="paper" className="w-full">
+            Write another paper
+          </LinkButton>
+          <LinkButton href="/home" variant="outline" className="w-full">
+            Back home
+          </LinkButton>
+        </div>
       </div>
     </main>
   );

@@ -993,6 +993,9 @@ export function ChatThread({
     });
   }
 
+  const sendRef = useRef<typeof send | null>(null);
+  sendRef.current = send;
+
   const cleanupRecordingResources = useCallback(() => {
     if (recTimerRef.current) {
       clearInterval(recTimerRef.current);
@@ -1017,10 +1020,15 @@ export function ChatThread({
 
   const finishAndUploadVoiceNote = useCallback(
     async (chunks: Blob[], mimeType: string) => {
-      const elapsedSec = Math.max(1, Math.round((Date.now() - recStartedAtRef.current) / 1000));
+      const elapsedMs = Date.now() - recStartedAtRef.current;
+      if (elapsedMs < 1000) {
+        showToast('Record at least 1 second');
+        return;
+      }
+      const elapsedSec = Math.min(300, Math.max(1, Math.round(elapsedMs / 1000)));
       const rawBlob = new Blob(chunks, { type: mimeType || 'audio/webm' });
-      if (rawBlob.size < 256) {
-        setError('Voice note was too short.');
+      if (rawBlob.size === 0) {
+        setError('Voice note could not be captured. Try again.');
         return;
       }
 
@@ -1038,10 +1046,19 @@ export function ChatThread({
         fd.append('chatId', chatId);
         fd.append('file', new Blob([copy.buffer], { type: 'application/octet-stream' }), 'voice.enc');
 
-        const res = await uploadVoiceNote(fd);
-        if (res.error || !res.path) {
-          setError(res.error || 'Could not send voice note.');
-          return;
+        const uploadResp = await fetch('/api/voice-notes/upload', {
+          method: 'POST',
+          body: fd,
+        });
+        const res = (await uploadResp.json().catch(() => ({}))) as { path?: string; error?: string };
+        if (!uploadResp.ok || res.error || !res.path) {
+          // Fallback to server action if route unavailable
+          const actionRes = uploadResp.status === 404 ? await uploadVoiceNote(fd) : res;
+          if (!actionRes.path) {
+            setError(actionRes.error || 'Could not send voice note.');
+            return;
+          }
+          res.path = actionRes.path;
         }
 
         const samples = recPeaksRef.current;
@@ -1064,15 +1081,16 @@ export function ChatThread({
           peaks,
           encrypted,
         });
-        await send(payload, { skipContactCheck: true });
+        if (sendRef.current) {
+          await sendRef.current(payload, { skipContactCheck: true });
+        }
       } catch {
         setError('Could not send voice note.');
       } finally {
         setUploadingVoice(false);
       }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [chatId]
+    [chatId, showToast]
   );
 
   const startVoiceRecording = async () => {
@@ -1130,7 +1148,7 @@ export function ChatThread({
         }
       };
 
-      recorder.start(250);
+      recorder.start();
       recTimerRef.current = setInterval(() => {
         const secs = Math.floor((Date.now() - recStartedAtRef.current) / 1000);
         setRecSeconds(secs);
@@ -1146,7 +1164,7 @@ export function ChatThread({
           recPeaksRef.current.push(fallbackLevel);
           setRecLevels((prev) => [...prev.slice(1), fallbackLevel]);
         }
-        if (secs >= 60 && mediaRecorderRef.current?.state === 'recording') {
+        if (secs >= 300 && mediaRecorderRef.current?.state === 'recording') {
           mediaRecorderRef.current.stop();
         }
       }, 200);
@@ -1982,8 +2000,8 @@ export function ChatThread({
                   <Icon name="trash" size={17} />
                 </button>
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-coral animate-pulse" />
-                <span className="w-10 shrink-0 font-display text-[13px] font-bold text-ink tabular-nums">
-                  {formatVoiceDuration(recSeconds)}
+                <span className="w-[74px] shrink-0 font-display text-[12px] font-bold text-ink tabular-nums">
+                  {formatVoiceDuration(recSeconds)} / 5:00
                 </span>
                 <div className="flex h-6 flex-1 items-center gap-[2px] overflow-hidden">
                   {recLevels.map((lvl, idx) => (

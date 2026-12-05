@@ -173,7 +173,7 @@ export function CinematicLetterReader({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
           onClick={stage === 'reading' ? handleCloseLetter : undefined}
-          className="absolute inset-0 bg-ink/65 backdrop-blur-md"
+          className="absolute inset-0 bg-black/65 backdrop-blur-md"
         />
 
         {/* ====================================================================== */}
@@ -301,7 +301,7 @@ export function CinematicLetterReader({
 
             {/* Error Notice Banner if Supabase update fails */}
             {errorMessage && (
-              <div className="mx-5 mt-3 rounded-lg border border-danger/30 bg-[#FDEAE8] p-3 text-xs text-danger flex items-center justify-between gap-2">
+              <div className="mx-5 mt-3 rounded-lg border border-danger/30 bg-danger/15 p-3 text-xs text-danger flex items-center justify-between gap-2">
                 <span>{errorMessage}</span>
                 <button
                   type="button"
@@ -314,7 +314,7 @@ export function CinematicLetterReader({
             )}
 
             {/* Sender Header Section */}
-            <div className="px-5 pt-4 pb-2 border-b border-[#F0E6D2]/60">
+            <div className="px-5 pt-4 pb-2 border-b border-[#F0E6D2]/60 dark:border-line">
               <div className="flex items-center gap-3">
                 <Avatar
                   name={envelope.fromName}
@@ -371,7 +371,7 @@ export function CinematicLetterReader({
                   <div className="pointer-events-none absolute right-2 bottom-1 text-4xl opacity-10 select-none">
                     🕊️
                   </div>
-                  <p className="font-display text-[17px] leading-[1.72] text-[#2C2416] select-text whitespace-pre-wrap break-words">
+                  <p className="font-display text-[17px] leading-[1.72] text-[#2C2416] dark:text-[#F4ECDC] select-text whitespace-pre-wrap break-words">
                     {letterBody || 'A quiet, heartfelt paper resting on your branches.'}
                   </p>
                 </div>
@@ -381,7 +381,7 @@ export function CinematicLetterReader({
             {/* ====================================================================== */}
             {/* Action Buttons: KEEP LETTER vs CLOSE LETTER                            */}
             {/* ====================================================================== */}
-            <div className="px-5 pt-3 pb-5 bg-gradient-to-t from-[#FAF6EE] via-[#FAF6EE]/95 to-transparent border-t border-[#EFE5D0]/80 space-y-2.5">
+            <div className="px-5 pt-3 pb-5 bg-gradient-to-t from-[#FAF6EE] via-[#FAF6EE]/95 to-transparent border-t border-[#EFE5D0]/80 dark:from-surface dark:via-surface/95 dark:to-transparent dark:border-line space-y-2.5">
               {/* Primary Action: KEEP LETTER */}
               <motion.button
                 type="button"
@@ -389,7 +389,7 @@ export function CinematicLetterReader({
                 whileTap={{ scale: 0.98 }}
                 disabled={isPending || stage === 'kept_celebration'}
                 onClick={handleKeepLetter}
-                className="flex w-full min-h-[50px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-body font-bold text-white shadow-md transition-all hover:bg-[#086834] disabled:opacity-50"
+                className="flex w-full min-h-[50px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-body font-bold text-on-primary shadow-md transition-all hover:brightness-95 disabled:opacity-50"
               >
                 <Icon name="sent" size={18} />
                 <span>{isPending ? 'Keeping letter…' : 'Keep Letter'}</span>
@@ -400,7 +400,7 @@ export function CinematicLetterReader({
                 type="button"
                 disabled={isPending || stage === 'kept_celebration'}
                 onClick={handleCloseLetter}
-                className="flex w-full min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#D4C4A8] bg-[#F7F1E3]/70 px-4 py-2 text-label font-bold text-[#5A4B32] transition-colors hover:bg-[#F2EADB] active:scale-98"
+                className="flex w-full min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#D4C4A8] bg-[#F7F1E3]/70 px-4 py-2 text-label font-bold text-[#5A4B32] transition-colors hover:bg-[#F2EADB] dark:border-line dark:bg-surface-alt dark:text-ink dark:hover:bg-line/50 active:scale-98"
               >
                 <Icon name="back" size={16} />
                 <span>Close Letter</span>
@@ -418,7 +418,7 @@ export function CinematicLetterReader({
                 transition={{ type: 'spring', damping: 16, stiffness: 300 }}
                 className="pointer-events-none absolute inset-0 z-40 flex flex-col items-center justify-center bg-black/40 backdrop-blur-xs"
               >
-                <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-lemon bg-white px-7 py-5 shadow-2xl">
+                <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-lemon bg-surface px-7 py-5 shadow-2xl">
                   <span className="text-4xl">💌</span>
                   <p className="font-display text-heading font-extrabold text-primary">
                     Letter Kept!

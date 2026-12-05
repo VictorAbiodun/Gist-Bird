@@ -91,7 +91,7 @@ export function MessageModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="absolute inset-0 bg-ink/60 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         />
 
         {/* Modal Card */}
@@ -126,7 +126,7 @@ export function MessageModal({
               aria-label="Close message"
               className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-alt text-muted transition-colors hover:bg-line hover:text-ink"
             >
-              <Icon name="x" size={16} />
+              <Icon name="close" size={16} />
             </button>
           </div>
 
@@ -173,7 +173,7 @@ export function MessageModal({
 
           {/* Paper Content: Sealed Teaser vs Opened Body */}
           {isLanded ? (
-            <div className="mt-4 rounded-input border border-amber-200 bg-[#FFFDF5] p-4 text-center">
+            <div className="mt-4 rounded-input border border-amber-200 bg-[#FFFDF5] p-4 text-center dark:border-line dark:bg-surface-alt">
               <div className="mx-auto mb-2">
                 <Image
                   src={isLanded ? '/assets/envelope.svg' : '/assets/envelope-open.svg'}

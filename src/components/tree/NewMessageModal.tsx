@@ -83,7 +83,7 @@ export function NewMessageModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="absolute inset-0 bg-ink/60 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         />
 
         {/* Modal Card */}
@@ -100,7 +100,7 @@ export function NewMessageModal({
           {/* Header */}
           <div className="flex items-center justify-between border-b border-line pb-3">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EAF7EE] text-sm">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-alt text-sm">
                 🍃
               </span>
               <h3 id="hang-note-title" className="font-display text-heading font-bold text-ink">
@@ -114,7 +114,7 @@ export function NewMessageModal({
               aria-label="Close dialog"
               className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-alt text-muted transition-colors hover:bg-line hover:text-ink"
             >
-              <Icon name="x" size={16} />
+              <Icon name="close" size={16} />
             </button>
           </div>
 

@@ -1,6 +1,6 @@
 // Service Worker for Gist Bird — reliable network-first navigation + cache-first assets
-const CACHE_NAME = 'gist-bird-v6';
-const PAGE_CACHE = 'gist-bird-pages-v6';
+const CACHE_NAME = 'gist-bird-v7';
+const PAGE_CACHE = 'gist-bird-pages-v7';
 
 const PRECACHE_URLS = [
   '/offline',

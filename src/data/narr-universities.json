@@ -1520,6 +1520,16 @@
     "type": "University"
   },
   {
+    "id": "federal-university-of-medicine-and-medical-sciences-abeokuta",
+    "name": "Federal University of Medicine and Medical Sciences, Abeokuta",
+    "shortName": "FUMMSA",
+    "ownership": "Federal",
+    "web": "https://fummsa.edu.ng",
+    "year": "2023",
+    "logoUrl": "/crests/narr/FUMMSA.jpg",
+    "type": "University"
+  },
+  {
     "id": "federal-university-of-petroleum-resources-effurun",
     "name": "Federal University of Petroleum Resources, Effurun",
     "shortName": "FUPRE",

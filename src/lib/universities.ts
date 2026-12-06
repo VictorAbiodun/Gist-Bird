@@ -32,6 +32,7 @@ const COLOR_MAP: Record<string, [string, string]> = {
   FUTA: ['#4A148C', '#FFB300'],
   UNIPORT: ['#1565C0', '#FFCA28'],
   LASU: ['#1B5E20', '#FFD600'],
+  FUMMSA: ['#6B2753', '#B49A67'],
 };
 
 const PALETTE: Array<[string, string]> = [

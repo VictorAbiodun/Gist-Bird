@@ -168,11 +168,13 @@ function idbSet(key: string, val: StoredKeyRecord): Promise<void> {
   });
 }
 
-export async function ensureDeviceKeypair(userId: string): Promise<{
+export interface DeviceKeyRecord {
   publicKeyJwk: string;
-  privateKey: CryptoKey;
+  privateJwk: JsonWebKey;
   fingerprint: string;
-}> {
+}
+
+export async function getLocalDeviceKeyRecord(userId: string): Promise<DeviceKeyRecord | null> {
   const storageKey = `gistbird_e2ee_jwk_${userId}`;
   let record: StoredKeyRecord | null = await idbGet(storageKey);
 
@@ -184,6 +186,32 @@ export async function ensureDeviceKeypair(userId: string): Promise<{
       record = null;
     }
   }
+  if (!record?.publicKeyJwk || !record?.privateJwk) return null;
+  return {
+    publicKeyJwk: record.publicKeyJwk,
+    privateJwk: record.privateJwk,
+    fingerprint: record.fingerprint || (await keyFingerprint(record.publicKeyJwk)),
+  };
+}
+
+export async function saveDeviceKeypair(userId: string, record: DeviceKeyRecord): Promise<void> {
+  const storageKey = `gistbird_e2ee_jwk_${userId}`;
+  await idbSet(storageKey, record);
+  if (typeof localStorage !== 'undefined') {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(record));
+    } catch {
+      // Ignore quota errors
+    }
+  }
+}
+
+export async function ensureDeviceKeypair(userId: string): Promise<{
+  publicKeyJwk: string;
+  privateKey: CryptoKey;
+  fingerprint: string;
+}> {
+  const record = await getLocalDeviceKeyRecord(userId);
 
   if (record?.publicKeyJwk && record?.privateJwk) {
     try {
@@ -197,7 +225,7 @@ export async function ensureDeviceKeypair(userId: string): Promise<{
       return {
         publicKeyJwk: record.publicKeyJwk,
         privateKey,
-        fingerprint: record.fingerprint || (await keyFingerprint(record.publicKeyJwk)),
+        fingerprint: record.fingerprint,
       };
     } catch {
       // Fall through to regenerate
@@ -210,14 +238,7 @@ export async function ensureDeviceKeypair(userId: string): Promise<{
     privateJwk: fresh.privateJwk,
     fingerprint: fresh.fingerprint,
   };
-  await idbSet(storageKey, nextRecord);
-  if (typeof localStorage !== 'undefined') {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(nextRecord));
-    } catch {
-      // Ignore quota errors
-    }
-  }
+  await saveDeviceKeypair(userId, nextRecord);
   return {
     publicKeyJwk: fresh.publicKeyJwk,
     privateKey: fresh.privateKey,

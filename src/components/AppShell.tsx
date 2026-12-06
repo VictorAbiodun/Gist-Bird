@@ -182,7 +182,7 @@ export function AppShell({
         <E2eeKeySync userId={userId} />
         <PushNotificationManager userId={userId} />
         <PermissionsModalHost userId={userId} />
-        <InstallPrompt />
+        {!hide && <InstallPrompt />}
         {children}
         {!hide && <TabBar inbox={liveInbox} chats={liveChats} />}
       </div>

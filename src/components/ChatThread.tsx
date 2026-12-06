@@ -32,6 +32,7 @@ import { CHAT_EMOJIS, getEmoji } from '@/lib/emojis';
 import { enqueueMessage, getQueuedMessages, removeQueuedMessage } from '@/lib/offlineQueue';
 import { playSendSound, playReceiveSound, isSoundMuted, setSoundMuted } from '@/lib/sounds';
 import { uploadVoiceNote } from '@/app/actions/voiceNotes';
+import { fetchPeerE2eePublicKey } from '@/app/actions/e2ee';
 import { openPermissionsModal } from '@/lib/permissions';
 import {
   decryptText,
@@ -97,6 +98,43 @@ function formatLastSeen(iso: string): string {
   return `last seen ${d.toLocaleDateString('en-GB')}`;
 }
 
+const OWN_MSGS_STORAGE_PREFIX = 'gistbird_own_msgs_';
+
+function loadOwnMessageCache(chatId: string): Record<number, string> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = localStorage.getItem(`${OWN_MSGS_STORAGE_PREFIX}${chatId}`);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, string>;
+    const out: Record<number, string> = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      const id = Number(k);
+      if (Number.isFinite(id) && id > 0 && typeof v === 'string') {
+        out[id] = v;
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function saveOwnMessageCache(chatId: string, messageId: number, plaintext: string) {
+  if (typeof window === 'undefined' || messageId <= 0) return;
+  try {
+    const key = `${OWN_MSGS_STORAGE_PREFIX}${chatId}`;
+    const existing = loadOwnMessageCache(chatId);
+    existing[messageId] = plaintext;
+    const entries = Object.entries(existing)
+      .map(([k, v]) => [Number(k), v] as [number, string])
+      .sort((a, b) => a[0] - b[0])
+      .slice(-100);
+    localStorage.setItem(key, JSON.stringify(Object.fromEntries(entries)));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
 export function ChatThread({
   chatId,
   me,
@@ -125,7 +163,7 @@ export function ChatThread({
   const [text, setText] = useState('');
   const [error, setError] = useState<string>();
   const [showPaper, setShowPaper] = useState(false);
-  const [viewportHeight, setViewportHeight] = useState<number | null>(null);
+  const [viewport, setViewport] = useState<{ height: number; top: number } | null>(null);
   const [otherTyping, setOtherTyping] = useState(false);
   const [otherLastReadAt, setOtherLastReadAt] = useState<string | null>(initialOtherLastReadAt);
   const [otherLastSeenAt, setOtherLastSeenAt] = useState<string | null>(
@@ -183,23 +221,75 @@ export function ChatThread({
   const tempIdRef = useRef(-1);
 
   // E2EE key state & decrypted plaintext cache
+  const [peerPubKey, setPeerPubKey] = useState<string | null>(otherE2eePublicKey ?? null);
+  const [peerKeyChecked, setPeerKeyChecked] = useState<boolean>(Boolean(otherE2eePublicKey));
+  const [e2eeVersion, setE2eeVersion] = useState(0);
   const [chatKey, setChatKey] = useState<CryptoKey | null>(null);
   const chatKeyRef = useRef<CryptoKey | null>(null);
   const senderFpRef = useRef<string>('00000000');
+  const peerRefreshAttemptedRef = useRef(false);
   const [decryptedMap, setDecryptedMap] = useState<Record<number, string>>({});
+  const decryptedMapRef = useRef<Record<number, string>>({});
+  decryptedMapRef.current = decryptedMap;
+  const [decryptionFailedIds, setDecryptionFailedIds] = useState<Record<number, true>>({});
+
+  // Sync peer public key prop updates
+  useEffect(() => {
+    if (otherE2eePublicKey) {
+      setPeerPubKey(otherE2eePublicKey);
+      setPeerKeyChecked(true);
+    }
+  }, [otherE2eePublicKey]);
+
+  // Hydrate locally cached own sent message plaintexts for instant fallback display
+  useEffect(() => {
+    const cached = loadOwnMessageCache(chatId);
+    if (Object.keys(cached).length > 0) {
+      setDecryptedMap((prev) => ({ ...cached, ...prev }));
+    }
+  }, [chatId]);
+
+  // Re-derive key whenever E2eeKeySync restores the user's canonical keypair
+  useEffect(() => {
+    const onE2eeReady = () => {
+      peerRefreshAttemptedRef.current = false;
+      setE2eeVersion((v) => v + 1);
+    };
+    window.addEventListener('gistbird:e2ee-ready', onE2eeReady);
+    return () => window.removeEventListener('gistbird:e2ee-ready', onE2eeReady);
+  }, []);
+
+  // Fetch peer's public key if it wasn't present on initial render
+  useEffect(() => {
+    if (peerPubKey || !otherId) return;
+    let cancelled = false;
+    fetchPeerE2eePublicKey(otherId)
+      .then((key) => {
+        if (cancelled) return;
+        if (key) setPeerPubKey(key);
+        setPeerKeyChecked(true);
+      })
+      .catch(() => {
+        if (!cancelled) setPeerKeyChecked(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [peerPubKey, otherId]);
 
   // Initialize E2EE shared AES-256-GCM key when peer's public key is available
   useEffect(() => {
-    if (!otherE2eePublicKey) return;
+    if (!peerPubKey) return;
     let cancelled = false;
 
     (async () => {
       try {
         const kp = await ensureDeviceKeypair(me);
-        const derived = await deriveChatKey(kp.privateKey, otherE2eePublicKey, chatId);
+        const derived = await deriveChatKey(kp.privateKey, peerPubKey, chatId);
         if (cancelled) return;
         chatKeyRef.current = derived;
         senderFpRef.current = kp.fingerprint;
+        setDecryptionFailedIds({});
         setChatKey(derived);
       } catch {
         // Ignore if Web Crypto unavailable or peer key malformed
@@ -209,7 +299,7 @@ export function ChatThread({
     return () => {
       cancelled = true;
     };
-  }, [me, otherE2eePublicKey, chatId]);
+  }, [me, peerPubKey, chatId, e2eeVersion]);
 
   // Decrypt E2EE messages cleanly as messages arrive or key becomes ready
   useEffect(() => {
@@ -217,37 +307,73 @@ export function ChatThread({
     let cancelled = false;
 
     const toDecrypt = messages.filter(
-      (m) => isE2eePayload(m.body) && decryptedMap[m.id] === undefined
+      (m) =>
+        isE2eePayload(m.body) &&
+        decryptedMap[m.id] === undefined &&
+        !decryptionFailedIds[m.id]
     );
     if (toDecrypt.length === 0) return;
 
     (async () => {
       const updates: Record<number, string> = {};
+      const failed: number[] = [];
       await Promise.all(
         toDecrypt.map(async (m) => {
           const res = await decryptText(chatKey, m.body);
           if (res.ok) {
             updates[m.id] = res.plaintext;
+          } else {
+            failed.push(m.id);
           }
         })
       );
-      if (!cancelled && Object.keys(updates).length > 0) {
+      if (cancelled) return;
+
+      if (Object.keys(updates).length > 0) {
         setDecryptedMap((prev) => ({ ...prev, ...updates }));
+      }
+
+      if (failed.length > 0) {
+        // Before showing an error, check once if the peer updated/synced their public key
+        if (otherId && !peerRefreshAttemptedRef.current) {
+          peerRefreshAttemptedRef.current = true;
+          try {
+            const freshKey = await fetchPeerE2eePublicKey(otherId);
+            if (!cancelled && freshKey && freshKey !== peerPubKey) {
+              setPeerPubKey(freshKey);
+              return;
+            }
+          } catch {
+            // ignore network error and fall through to failed state
+          }
+        }
+        if (!cancelled) {
+          setDecryptionFailedIds((prev) => {
+            const next = { ...prev };
+            for (const id of failed) next[id] = true;
+            return next;
+          });
+        }
       }
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [messages, chatKey, decryptedMap]);
+  }, [messages, chatKey, decryptedMap, decryptionFailedIds, otherId, peerPubKey]);
 
   const getDisplayBody = useCallback(
     (msg: Message): string => {
       if (decryptedMap[msg.id] !== undefined) return decryptedMap[msg.id];
-      if (isE2eePayload(msg.body)) return '🔒 Encrypted on another device';
+      if (isE2eePayload(msg.body)) {
+        if (decryptionFailedIds[msg.id] || (peerKeyChecked && !peerPubKey)) {
+          return '🔒 Encrypted on another device';
+        }
+        return 'Decrypting…';
+      }
       return msg.body;
     },
-    [decryptedMap]
+    [decryptedMap, decryptionFailedIds, peerKeyChecked, peerPubKey]
   );
 
   const getPreviewLabel = useCallback(
@@ -299,28 +425,45 @@ export function ChatThread({
   const stopTypingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clearOtherTypingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Synchronize height with window.visualViewport to keep input firmly above mobile keyboards
+  // Synchronize height & top offset with window.visualViewport without fighting native mobile keyboards
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const vv = window.visualViewport;
     if (!vv) return;
 
-    const handleViewportChange = () => {
-      setViewportHeight(vv.height);
-      // Lock window scroll so header never disappears off top
-      if (window.scrollY !== 0) {
-        window.scrollTo(0, 0);
-      }
+    let rafId = 0;
+    const syncViewport = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const h = Math.round(vv.height);
+        const t = Math.max(0, Math.round(vv.offsetTop));
+        if (h > 120) {
+          setViewport((prev) =>
+            prev && prev.height === h && prev.top === t ? prev : { height: h, top: t }
+          );
+        }
+      });
     };
 
-    setViewportHeight(vv.height);
-    vv.addEventListener('resize', handleViewportChange);
-    vv.addEventListener('scroll', handleViewportChange);
+    syncViewport();
+    vv.addEventListener('resize', syncViewport);
+    vv.addEventListener('scroll', syncViewport);
 
     return () => {
-      vv.removeEventListener('resize', handleViewportChange);
-      vv.removeEventListener('scroll', handleViewportChange);
+      cancelAnimationFrame(rafId);
+      vv.removeEventListener('resize', syncViewport);
+      vv.removeEventListener('scroll', syncViewport);
     };
+  }, []);
+
+  const scrollMessagesToBottom = useCallback((smooth = false) => {
+    const el = messagesContainerRef.current;
+    if (!el) return;
+    if (smooth) {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    } else {
+      el.scrollTop = el.scrollHeight;
+    }
   }, []);
 
   const flushOfflineQueue = useCallback(async () => {
@@ -487,10 +630,11 @@ export function ChatThread({
                 const stableKey = clientKeysRef.current.get(oldId) ?? `msg-${oldId}`;
                 clientKeysRef.current.set(msg.id, stableKey);
                 initialIdsRef.current.add(msg.id);
-                setDecryptedMap((dm) => {
-                  if (dm[oldId] === undefined) return dm;
-                  return { ...dm, [msg.id]: dm[oldId] };
-                });
+                const oldPlain = decryptedMapRef.current[oldId];
+                if (oldPlain !== undefined) {
+                  saveOwnMessageCache(chatId, msg.id, oldPlain);
+                  setDecryptedMap((dm) => ({ ...dm, [msg.id]: oldPlain }));
+                }
                 setReplyMap((rm) => {
                   if (!rm[oldId]) return rm;
                   const next = { ...rm, [msg.id]: rm[oldId] };
@@ -541,6 +685,18 @@ export function ChatThread({
         const newBody = typeof payload?.newBody === 'string' ? payload.newBody : '';
         if (msgId > 0 && newBody) {
           setMessages((prev) => prev.map((m) => (m.id === msgId ? { ...m, body: newBody } : m)));
+          setDecryptedMap((prev) => {
+            if (prev[msgId] === undefined) return prev;
+            const next = { ...prev };
+            delete next[msgId];
+            return next;
+          });
+          setDecryptionFailedIds((prev) => {
+            if (!prev[msgId]) return prev;
+            const next = { ...prev };
+            delete next[msgId];
+            return next;
+          });
           setEditedIds((prev) => (prev.includes(msgId) ? prev : [...prev, msgId]));
         }
       })
@@ -621,11 +777,11 @@ export function ChatThread({
   // Auto-scroll to bottom only when already near bottom; otherwise badge the FAB
   useEffect(() => {
     if (isAtBottomRef.current) {
-      bottom.current?.scrollIntoView({ block: 'end' });
+      scrollMessagesToBottom(false);
     } else if (messages.length > 0) {
       setHasNewBelow(true);
     }
-  }, [messages.length, otherTyping]);
+  }, [messages.length, otherTyping, scrollMessagesToBottom]);
 
   const broadcastTyping = (isTyping: boolean) => {
     const ch = channelRef.current;
@@ -856,6 +1012,7 @@ export function ChatThread({
     }
     setMessages((prev) => prev.map((m) => (m.id === msg.id ? { ...m, body: wireBody } : m)));
     if (chatKeyRef.current) {
+      saveOwnMessageCache(chatId, msg.id, newBody);
       setDecryptedMap((prev) => ({ ...prev, [msg.id]: newBody }));
     }
     setEditedIds((prev) => (prev.includes(msg.id) ? prev : [...prev, msg.id]));
@@ -993,7 +1150,7 @@ export function ChatThread({
       if (inputRef.current) inputRef.current.style.height = 'auto';
     }
     setReplyingTo(null);
-    setTimeout(() => bottom.current?.scrollIntoView({ behavior: 'smooth' }), 30);
+    setTimeout(() => scrollMessagesToBottom(true), 30);
 
     // If offline, store in local phone outbox queue for auto-send on reconnect
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
@@ -1015,6 +1172,7 @@ export function ChatThread({
         clientKeysRef.current.set(confirmedId, stableKey);
         initialIdsRef.current.add(confirmedId);
 
+        saveOwnMessageCache(chatId, confirmedId, trimmed);
         setDecryptedMap((prev) => ({ ...prev, [confirmedId]: trimmed }));
 
         if (replyToId) {
@@ -1291,19 +1449,21 @@ export function ChatThread({
   };
 
   const handleInputFocus = () => {
-    // When virtual keyboard opens on iOS/Android, ensure viewport lock and scroll to bottom
+    // Scroll only the internal message list after the mobile keyboard finishes opening
     setTimeout(() => {
-      if (typeof window !== 'undefined' && window.scrollY !== 0) {
-        window.scrollTo(0, 0);
+      if (isAtBottomRef.current) {
+        scrollMessagesToBottom(false);
       }
-      bottom.current?.scrollIntoView({ behavior: 'smooth' });
-    }, 120);
+    }, 180);
   };
 
   return (
     <div
-      className="fixed inset-x-0 top-0 mx-auto flex w-full max-w-[480px] flex-col overflow-hidden bg-bg shadow-sm"
-      style={{ height: viewportHeight ? `${viewportHeight}px` : '100dvh' }}
+      className="fixed inset-x-0 mx-auto flex w-full max-w-[480px] flex-col overflow-hidden bg-bg shadow-sm"
+      style={{
+        height: viewport ? `${viewport.height}px` : '100dvh',
+        top: viewport ? `${viewport.top}px` : '0px',
+      }}
     >
       {/* ── Sleek Official App Header ── */}
       <header className="relative z-40 flex h-[56px] shrink-0 items-center justify-between border-b border-line bg-surface/95 px-3 backdrop-blur-md">
@@ -1986,7 +2146,7 @@ export function ChatThread({
                 <button
                   type="button"
                   onClick={() => {
-                    bottom.current?.scrollIntoView({ behavior: 'smooth' });
+                    scrollMessagesToBottom(true);
                     setHasNewBelow(false);
                   }}
                   className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[12px] font-bold text-primary shadow-lg transition active:scale-95"
@@ -2120,9 +2280,10 @@ export function ChatThread({
                   }}
                   maxLength={50000}
                   autoComplete="off"
+                  inputMode="text"
                   placeholder={uploadingVoice ? 'Sending encrypted voice note…' : 'Say something real…'}
                   aria-label="Message"
-                  className="max-h-[140px] min-h-[46px] min-w-0 flex-1 resize-none overflow-y-auto rounded-[22px] border-[1.5px] border-line bg-bg px-4 py-2.5 text-[16px] leading-[22px] text-ink placeholder:text-muted focus:border-primary focus:bg-surface focus:outline-none transition"
+                  className="max-h-[140px] min-h-[46px] min-w-0 flex-1 resize-none overflow-y-auto select-text touch-manipulation rounded-[22px] border-[1.5px] border-line bg-bg px-4 py-2.5 text-[16px] leading-[22px] text-ink placeholder:text-muted focus:border-primary focus:bg-surface focus:outline-none transition"
                 />
                 {text.trim() ? (
                   <button

@@ -42,7 +42,7 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
   const [text, setText] = useState('');
   const [error, setError] = useState<string>();
   const [toast, setToast] = useState<string | null>(null);
-  const [viewportHeight, setViewportHeight] = useState<number | null>(null);
+  const [viewport, setViewport] = useState<{ height: number; top: number } | null>(null);
   const [typingUsers, setTypingUsers] = useState<Record<string, string>>({});
   const [showInfo, setShowInfo] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -63,6 +63,7 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
   const [uploadingVoice, setUploadingVoice] = useState(false);
 
   const onlineUsers = useOnlineUserIds();
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const channelRef = useRef<ReturnType<ReturnType<typeof createClient>['channel']> | null>(null);
@@ -97,33 +98,53 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
     [members, detail.me, onlineUsers]
   );
 
-  // Visual viewport lock for iOS/Android virtual keyboard
+  // Visual viewport sync for iOS/Android virtual keyboards without fighting native scroll/focus
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const vv = window.visualViewport;
     if (!vv) return;
-    const onResize = () => {
-      setViewportHeight(vv.height);
-      if (window.scrollY !== 0) window.scrollTo(0, 0);
+    let rafId = 0;
+    const syncViewport = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const h = Math.round(vv.height);
+        const t = Math.max(0, Math.round(vv.offsetTop));
+        if (h > 120) {
+          setViewport((prev) =>
+            prev && prev.height === h && prev.top === t ? prev : { height: h, top: t }
+          );
+        }
+      });
     };
-    setViewportHeight(vv.height);
-    vv.addEventListener('resize', onResize);
-    vv.addEventListener('scroll', onResize);
+    syncViewport();
+    vv.addEventListener('resize', syncViewport);
+    vv.addEventListener('scroll', syncViewport);
     return () => {
-      vv.removeEventListener('resize', onResize);
-      vv.removeEventListener('scroll', onResize);
+      cancelAnimationFrame(rafId);
+      vv.removeEventListener('resize', syncViewport);
+      vv.removeEventListener('scroll', syncViewport);
     };
+  }, []);
+
+  const scrollMessagesToBottom = useCallback((smooth = false) => {
+    const el = messagesContainerRef.current;
+    if (!el) return;
+    if (smooth) {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    } else {
+      el.scrollTop = el.scrollHeight;
+    }
   }, []);
 
   // Scroll to latest on mount
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ block: 'end' });
+    scrollMessagesToBottom(false);
     markFlockRead(detail.id)
       .then(() => {
         window.dispatchEvent(new Event('gistbird:unread-sync'));
       })
       .catch(() => {});
-  }, [detail.id]);
+  }, [detail.id, scrollMessagesToBottom]);
 
   // Live Realtime messages & typing indicators
   useEffect(() => {
@@ -185,7 +206,7 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
               })
               .catch(() => {});
           }
-          setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 40);
+          setTimeout(() => scrollMessagesToBottom(true), 40);
         }
       )
       .on('broadcast', { event: 'typing' }, ({ payload }) => {
@@ -222,7 +243,7 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
       channelRef.current = null;
       supabase.removeChannel(ch);
     };
-  }, [detail.id, detail.me]);
+  }, [detail.id, detail.me, scrollMessagesToBottom]);
 
   // Member add search
   useEffect(() => {
@@ -301,7 +322,7 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
       setText('');
       if (inputRef.current) inputRef.current.style.height = 'auto';
     }
-    setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 30);
+    setTimeout(() => scrollMessagesToBottom(true), 30);
 
     try {
       const res = await sendFlockMessage({ flockId: detail.id, body: trimmed });
@@ -607,10 +628,19 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
 
   const typingNames = Object.values(typingUsers);
 
+  const handleInputFocus = () => {
+    setTimeout(() => {
+      scrollMessagesToBottom(false);
+    }, 180);
+  };
+
   return (
     <div
-      className="fixed inset-x-0 top-0 mx-auto flex w-full max-w-[480px] flex-col overflow-hidden bg-bg shadow-sm"
-      style={{ height: viewportHeight ? `${viewportHeight}px` : '100dvh' }}
+      className="fixed inset-x-0 mx-auto flex w-full max-w-[480px] flex-col overflow-hidden bg-bg shadow-sm"
+      style={{
+        height: viewport ? `${viewport.height}px` : '100dvh',
+        top: viewport ? `${viewport.top}px` : '0px',
+      }}
     >
       {/* Header */}
       <header className="relative z-40 flex h-[58px] shrink-0 items-center justify-between border-b border-line bg-surface/95 px-3 backdrop-blur-md">
@@ -663,7 +693,7 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
       </header>
 
       {/* Message Stream */}
-      <div className="flex-1 overflow-y-auto px-4 py-3 overscroll-y-contain">
+      <div ref={messagesContainerRef} className="flex-1 overflow-y-auto px-4 py-3 overscroll-y-contain">
         <div className="mx-auto mb-3 flex max-w-[90%] flex-col items-center gap-1 rounded-card border border-line/70 bg-surface/70 px-4 py-3.5 text-center">
           <div
             className="flex h-11 w-11 items-center justify-center rounded-full text-white shadow-xs"
@@ -852,6 +882,7 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
               rows={1}
               value={text}
               onChange={(e) => handleTextChange(e.target.value)}
+              onFocus={handleInputFocus}
               onKeyDown={(e) => {
                 const isTouch =
                   typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
@@ -861,8 +892,9 @@ export function FlockThread({ detail }: { detail: FlockDetail }) {
                 }
               }}
               maxLength={50000}
+              inputMode="text"
               placeholder={uploadingVoice ? 'Sending voice note…' : `Message ${flockName}…`}
-              className="max-h-[140px] min-h-[46px] min-w-0 flex-1 resize-none overflow-y-auto rounded-[22px] border-[1.5px] border-line bg-bg px-4 py-2.5 text-[16px] leading-[22px] text-ink placeholder:text-muted focus:border-primary focus:bg-surface focus:outline-none transition"
+              className="max-h-[140px] min-h-[46px] min-w-0 flex-1 resize-none overflow-y-auto select-text touch-manipulation rounded-[22px] border-[1.5px] border-line bg-bg px-4 py-2.5 text-[16px] leading-[22px] text-ink placeholder:text-muted focus:border-primary focus:bg-surface focus:outline-none transition"
             />
             {text.trim() ? (
               <button

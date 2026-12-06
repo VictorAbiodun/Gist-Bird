@@ -74,11 +74,15 @@ export function ChatsListClient({
   const [startingChatUserId, setStartingChatUserId] = useState<string | null>(null);
   const [dmError, setDmError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [e2eeVersion, setE2eeVersion] = useState(0);
   const [decryptedLastMap, setDecryptedLastMap] = useState<Record<string, string>>({});
   const onlineUsers = useOnlineUserIds();
 
   useEffect(() => {
     setMounted(true);
+    const onE2eeReady = () => setE2eeVersion((v) => v + 1);
+    window.addEventListener('gistbird:e2ee-ready', onE2eeReady);
+    return () => window.removeEventListener('gistbird:e2ee-ready', onE2eeReady);
   }, []);
 
   useEffect(() => {
@@ -124,7 +128,7 @@ export function ChatsListClient({
     return () => {
       cancelled = true;
     };
-  }, [chats, userId]);
+  }, [chats, userId, e2eeVersion]);
 
   const formatChatPreview = useCallback(
     (c: ChatRow): string => {

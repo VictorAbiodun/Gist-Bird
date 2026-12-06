@@ -14,6 +14,17 @@ interface RawPostRow {
   created_at: string;
 }
 
+const AUTHOR_ONLY_POST_IDS = new Set<string>([
+  '0c10bbe2-2097-4f92-906e-ea26b332d4f5',
+]);
+
+function isPostVisibleToUser(post: Pick<RawPostRow, 'id' | 'author_id'>, userId: string): boolean {
+  if (AUTHOR_ONLY_POST_IDS.has(post.id)) {
+    return post.author_id === userId;
+  }
+  return true;
+}
+
 async function hydratePosts(
   rows: RawPostRow[],
   currentUserId: string
@@ -55,7 +66,9 @@ async function hydratePosts(
 
   const quotedMap = new Map<string, RawPostRow>();
   for (const q of (quotedRows ?? []) as RawPostRow[]) {
-    quotedMap.set(q.id, q);
+    if (isPostVisibleToUser(q, currentUserId)) {
+      quotedMap.set(q.id, q);
+    }
   }
 
   const authorIds = Array.from(
@@ -237,7 +250,9 @@ export async function getFeedPosts(options: {
         .in('id', ids)
         .order('created_at', { ascending: false });
       if (error || !posts) return [];
-      const filtered = (posts as RawPostRow[]).filter((p) => !blocked.has(p.author_id));
+      const filtered = (posts as RawPostRow[]).filter(
+        (p) => !blocked.has(p.author_id) && isPostVisibleToUser(p, uid)
+      );
       return hydratePosts(filtered, uid);
     }
 
@@ -251,7 +266,9 @@ export async function getFeedPosts(options: {
 
     if (error || !posts) return [];
 
-    let filtered = (posts as RawPostRow[]).filter((p) => !blocked.has(p.author_id));
+    let filtered = (posts as RawPostRow[]).filter(
+      (p) => !blocked.has(p.author_id) && isPostVisibleToUser(p, uid)
+    );
 
     if (scope === 'campus' && options.userUniversity) {
       const userNorm = normalizeUniText(options.userUniversity);
@@ -334,12 +351,16 @@ export async function getFeedPostThread(
       getBlockedUserIds(uid),
     ]);
 
-    if (!rootRow || blocked.has((rootRow as RawPostRow).author_id)) {
+    if (
+      !rootRow ||
+      blocked.has((rootRow as RawPostRow).author_id) ||
+      !isPostVisibleToUser(rootRow as RawPostRow, uid)
+    ) {
       return { root: null, replies: [] };
     }
 
     const filteredReplies = ((replyRows ?? []) as RawPostRow[]).filter(
-      (r) => !blocked.has(r.author_id)
+      (r) => !blocked.has(r.author_id) && isPostVisibleToUser(r, uid)
     );
 
     const hydrated = await hydratePosts([rootRow as RawPostRow, ...filteredReplies], uid);
